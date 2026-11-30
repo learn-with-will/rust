@@ -1,0 +1,7 @@
+[
+  {"term": "lifetime", "aliases": ["lifetimes", "'a"], "definition": "The part of a program during which a reference may be used; the data must live at least that long.", "definedIn": "lifetimes"},
+  {"term": "lifetime annotation", "aliases": [], "definition": "A named lifetime such as 'a in a signature, describing how references relate. It is checked, never changes how long data lives.", "definedIn": "lifetimes"},
+  {"term": "lifetime elision", "aliases": ["elision rules"], "definition": "The three rules the compiler uses to fill in lifetimes, so most signatures need no annotations.", "definedIn": "lifetime-elision"},
+  {"term": "'static", "aliases": ["&'static str", "T: 'static"], "definition": "&'static: valid for the whole program, like string literals. T: 'static: the type holds no short-lived borrows.", "definedIn": "lifetime-elision"},
+  {"term": "temporary value", "aliases": ["temporary"], "definition": "A value created in an expression but not stored in a variable; dropped at the end of the statement.", "definedIn": "lifetime-errors"}
+]

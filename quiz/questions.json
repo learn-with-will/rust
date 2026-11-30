@@ -2422,5 +2422,247 @@
     ],
     "answer": "b",
     "explanation": "Variants are for code; the Display text is for people. Matching on message text breaks when the wording changes."
+  },
+  {
+    "id": "lt-01",
+    "topic": "lifetimes",
+    "lesson": "lifetimes",
+    "type": "single-choice",
+    "prompt": "What does a lifetime describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "How long a value stays in memory, which you can extend with 'a"
+      },
+      {
+        "id": "b",
+        "text": "The part of the program during which a reference may be used"
+      },
+      {
+        "id": "c",
+        "text": "How long a program runs"
+      },
+      {
+        "id": "d",
+        "text": "The time a function takes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The borrow checker makes sure every use of a reference falls inside the life of its data."
+  },
+  {
+    "id": "lt-02",
+    "topic": "lifetimes",
+    "lesson": "lifetimes",
+    "type": "single-choice",
+    "prompt": "Why does fn longer_name(a: &str, b: &str) -> &str need a lifetime annotation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every function returning &str needs one"
+      },
+      {
+        "id": "b",
+        "text": "The signature doesn't say whether the result borrows from a or b"
+      },
+      {
+        "id": "c",
+        "text": "Two parameters always need annotations"
+      },
+      {
+        "id": "d",
+        "text": "&str can't be returned"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The compiler checks callers using the signature alone, so it must say how the output relates to the inputs."
+  },
+  {
+    "id": "lt-03",
+    "topic": "lifetimes",
+    "lesson": "lifetimes",
+    "type": "single-choice",
+    "prompt": "With fn longer_name<'a>(a: &'a str, b: &'a str) -> &'a str, how long may the result be used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As long as the longer-lived input"
+      },
+      {
+        "id": "b",
+        "text": "As long as both inputs are alive: the shorter of the two lifetimes"
+      },
+      {
+        "id": "c",
+        "text": "Until the end of the program"
+      },
+      {
+        "id": "d",
+        "text": "Only inside longer_name"
+      }
+    ],
+    "answer": "b",
+    "explanation": "'a becomes the shorter of the input lifetimes, because the result might be either input."
+  },
+  {
+    "id": "lt-04",
+    "topic": "lifetimes",
+    "lesson": "lifetimes",
+    "type": "single-choice",
+    "prompt": "Does adding 'a to a signature make a value live longer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, until the end of 'a"
+      },
+      {
+        "id": "b",
+        "text": "No: annotations only describe relationships, which the compiler checks"
+      },
+      {
+        "id": "c",
+        "text": "Only for Strings"
+      },
+      {
+        "id": "d",
+        "text": "Only in release builds"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Lifetimes are checked, never changed. To make data live longer, restructure the code or own the data."
+  },
+  {
+    "id": "lt-05",
+    "topic": "lifetimes",
+    "lesson": "lifetime-elision",
+    "type": "match-pair",
+    "prompt": "Match each signature to what elision does with it.",
+    "pairs": [
+      {
+        "left": "fn trim_label(label: &str) -> &str",
+        "right": "One input lifetime: the output gets it"
+      },
+      {
+        "left": "fn first_word(&self, sep: char) -> &str",
+        "right": "The output gets self's lifetime"
+      },
+      {
+        "left": "fn longer(a: &str, b: &str) -> &str",
+        "right": "Unsettled: you must annotate"
+      },
+      {
+        "left": "fn print_label(name: &str)",
+        "right": "No output reference: nothing to settle"
+      }
+    ],
+    "explanation": "The three elision rules fill in lifetimes for the common patterns; otherwise you get E0106."
+  },
+  {
+    "id": "lt-06",
+    "topic": "lifetimes",
+    "lesson": "lifetime-elision",
+    "type": "single-choice",
+    "prompt": "Why does struct OrderNote { text: &str } fail to compile?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Structs can't hold references"
+      },
+      {
+        "id": "b",
+        "text": "A struct holding a reference needs a lifetime parameter: struct OrderNote<'a> { text: &'a str }"
+      },
+      {
+        "id": "c",
+        "text": "text must be a String"
+      },
+      {
+        "id": "d",
+        "text": "The field must be pub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The lifetime says an OrderNote can't outlive the text it borrows. Owning the text as String avoids lifetimes altogether."
+  },
+  {
+    "id": "lt-07",
+    "topic": "lifetimes",
+    "lesson": "lifetime-elision",
+    "type": "single-choice",
+    "prompt": "fn store<T: 'static>(value: T). Which call is refused?",
+    "options": [
+      {
+        "id": "a",
+        "text": "store(String::from(\"latte\"))"
+      },
+      {
+        "id": "b",
+        "text": "store(\"tea\")"
+      },
+      {
+        "id": "c",
+        "text": "store(&local), where local is a String in main"
+      },
+      {
+        "id": "d",
+        "text": "store(42)"
+      }
+    ],
+    "answer": "c",
+    "explanation": "T: 'static means the type holds no short-lived borrows. Owned values and literals qualify; a reference to a local variable doesn't."
+  },
+  {
+    "id": "lt-08",
+    "topic": "lifetimes",
+    "lesson": "lifetime-errors",
+    "type": "single-choice",
+    "prompt": "let label = String::from(\"  Latte \").trim(); then label is used on the next line. Why the error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "trim() doesn't exist on String"
+      },
+      {
+        "id": "b",
+        "text": "The String is a temporary, dropped at the end of the statement, so label would point into freed text"
+      },
+      {
+        "id": "c",
+        "text": "label must be mut"
+      },
+      {
+        "id": "d",
+        "text": "Strings can't be trimmed twice"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Error E0716. Bind the String with let first, or call .to_string() to own the trimmed text."
+  },
+  {
+    "id": "lt-09",
+    "topic": "lifetimes",
+    "lesson": "lifetime-errors",
+    "type": "single-choice",
+    "prompt": "A Vec<&str> declared before a loop collects &name for names created inside the loop. What's the usual fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add 'static to the vector's type"
+      },
+      {
+        "id": "b",
+        "text": "Make it a Vec<String> and push the owned names"
+      },
+      {
+        "id": "c",
+        "text": "Clone the vector"
+      },
+      {
+        "id": "d",
+        "text": "Use a longer loop"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each name is dropped at the end of its round. Owning the data keeps it alive as long as the vector."
   }
 ]

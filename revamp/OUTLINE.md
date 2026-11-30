@@ -107,9 +107,9 @@ _How the compiler proves that every reference points at live data._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 9.1 | **Lifetimes** | `lifetimes` | Concept | References never outlive their data; lifetime annotations in signatures; what 'a promises. | Book 10.3 | ⬜ |
-| 9.2 | **Lifetime elision and 'static** | `lifetime-elision` | Concept | Structs holding references; the three elision rules; what 'static really means. | Book 10.3; Reference: lifetime elision | ⬜ |
-| 9.3 | **Lifetime errors** | `lifetime-errors` | Fix it | Missing lifetime specifier, does not live long enough, returning a reference to a local; owning the data instead. | Book 10.3; Compiler Error Index | ⬜ |
+| 9.1 | **Lifetimes** | `lifetimes` | Concept | References never outlive their data; lifetime annotations in signatures; what 'a promises. | Book 10.3 | ✅ |
+| 9.2 | **Lifetime elision and 'static** | `lifetime-elision` | Concept | Structs holding references; the three elision rules; what 'static really means. | Book 10.3; Reference: lifetime elision | ✅ |
+| 9.3 | **Lifetime errors** | `lifetime-errors` | Fix it | Missing lifetime specifier, does not live long enough, returning a reference to a local; owning the data instead. | Book 10.3; Compiler Error Index | ✅ |
 
 ### 10. Closures and iterators
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 34 written.
+**20 chapters, 70 lessons**, 37 written.

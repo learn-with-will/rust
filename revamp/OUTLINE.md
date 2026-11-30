@@ -127,8 +127,8 @@ _Automated tests for the till: unit, integration and documentation tests._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 11.1 | **Unit tests** | `unit-tests` | How-to | #[cfg(test)], #[test], assert!, assert_eq!, should_panic, Result tests; running some tests, --show-output, #[ignore]. | Book 11.1, 11.2 | ⬜ |
-| 11.2 | **Integration and documentation tests** | `integration-and-doc-tests` | How-to | The tests/ folder; a thin main.rs; /// examples run by cargo test; cargo doc. | Book 11.3, 14.2; rustdoc book | ⬜ |
+| 11.1 | **Unit tests** | `unit-tests` | How-to | #[cfg(test)], #[test], assert!, assert_eq!, should_panic, Result tests; running some tests, --show-output, #[ignore]. | Book 11.1, 11.2 | ✅ |
+| 11.2 | **Integration and documentation tests** | `integration-and-doc-tests` | How-to | The tests/ folder; a thin main.rs; /// examples run by cargo test; cargo doc. | Book 11.3, 14.2; rustdoc book | ✅ |
 
 ### 12. Tooling
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 40 written.
+**20 chapters, 70 lessons**, 42 written.

@@ -2923,5 +2923,220 @@
       }
     ],
     "explanation": "any, all and find stop early once the answer is known."
+  },
+  {
+    "id": "te-01",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "When does a #[test] function fail?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When it panics (or returns an Err, if it returns Result)"
+      },
+      {
+        "id": "b",
+        "text": "When it prints something"
+      },
+      {
+        "id": "c",
+        "text": "When it takes longer than a second"
+      },
+      {
+        "id": "d",
+        "text": "Only when assert_eq! is used"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A test passes if it returns normally. assert macros fail a test by panicking."
+  },
+  {
+    "id": "te-02",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "What does #[cfg(test)] above mod tests do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compiles the module only when running cargo test"
+      },
+      {
+        "id": "b",
+        "text": "Makes the tests run faster"
+      },
+      {
+        "id": "c",
+        "text": "Marks each function as a test"
+      },
+      {
+        "id": "d",
+        "text": "Hides the module from the documentation"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Test code is left out of the real program. Each test function still needs #[test]."
+  },
+  {
+    "id": "te-03",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "assert_eq!(split_bill(630, 4), 158) fails with left: 157, right: 158. What does left show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The expected value"
+      },
+      {
+        "id": "b",
+        "text": "The first argument: here, what split_bill returned"
+      },
+      {
+        "id": "c",
+        "text": "The number of failed tests"
+      },
+      {
+        "id": "d",
+        "text": "The line number"
+      }
+    ],
+    "answer": "b",
+    "explanation": "left is the first argument, right the second. 630 / 4 is 157 with integer division."
+  },
+  {
+    "id": "te-04",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "match-pair",
+    "prompt": "Match each command to what it runs.",
+    "pairs": [
+      {
+        "left": "cargo test split",
+        "right": "Tests whose name contains split"
+      },
+      {
+        "left": "cargo test -- --ignored",
+        "right": "Only tests marked #[ignore]"
+      },
+      {
+        "left": "cargo test -- --show-output",
+        "right": "All tests, showing the output of passing ones too"
+      },
+      {
+        "left": "cargo test -- --test-threads=1",
+        "right": "All tests, one at a time"
+      }
+    ],
+    "explanation": "Arguments after -- go to the test program rather than to Cargo."
+  },
+  {
+    "id": "te-05",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "Why should #[should_panic] usually include expected = \"...\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Without it, the test passes on any panic, including the wrong one"
+      },
+      {
+        "id": "b",
+        "text": "It's required syntax"
+      },
+      {
+        "id": "c",
+        "text": "It makes the test run first"
+      },
+      {
+        "id": "d",
+        "text": "It prints the panic message"
+      }
+    ],
+    "answer": "a",
+    "explanation": "expected checks that the panic message contains the given text."
+  },
+  {
+    "id": "te-06",
+    "topic": "testing",
+    "lesson": "integration-and-doc-tests",
+    "type": "single-choice",
+    "prompt": "What can a test in tests/bill.rs use from the cafe library?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Everything, including private functions"
+      },
+      {
+        "id": "b",
+        "text": "Only pub items, through the crate's name"
+      },
+      {
+        "id": "c",
+        "text": "Only functions in main.rs"
+      },
+      {
+        "id": "d",
+        "text": "Nothing without #[cfg(test)]"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each integration test file is a separate crate that uses the library like any outside user."
+  },
+  {
+    "id": "te-07",
+    "topic": "testing",
+    "lesson": "integration-and-doc-tests",
+    "type": "single-choice",
+    "prompt": "Why does the café keep its logic in src/lib.rs and main.rs thin?",
+    "options": [
+      {
+        "id": "a",
+        "text": "main.rs can't contain functions"
+      },
+      {
+        "id": "b",
+        "text": "Integration tests can only use a library crate, not a binary"
+      },
+      {
+        "id": "c",
+        "text": "lib.rs compiles faster"
+      },
+      {
+        "id": "d",
+        "text": "Doc comments only work in main.rs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A binary offers nothing to import, so logic in main.rs can't be tested from tests/."
+  },
+  {
+    "id": "te-08",
+    "topic": "testing",
+    "lesson": "integration-and-doc-tests",
+    "type": "single-choice",
+    "prompt": "A /// comment has an example in a code fence. Someone renames the function and forgets the comment. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing; comments are ignored"
+      },
+      {
+        "id": "b",
+        "text": "cargo test fails, because doc examples are compiled and run as tests"
+      },
+      {
+        "id": "c",
+        "text": "cargo build fails"
+      },
+      {
+        "id": "d",
+        "text": "The example is deleted"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Doc tests keep documentation examples correct as the code changes."
   }
 ]

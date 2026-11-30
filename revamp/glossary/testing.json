@@ -1,0 +1,7 @@
+[
+  {"term": "unit test", "aliases": ["unit tests", "#[test]"], "definition": "A function marked #[test] that runs a small piece of code and checks the result; usually in a #[cfg(test)] module.", "definedIn": "unit-tests"},
+  {"term": "assert_eq!", "aliases": ["assert!", "assertion"], "definition": "Macros that panic, failing the test, when two values differ (assert_eq!) or a condition is false (assert!).", "definedIn": "unit-tests"},
+  {"term": "integration test", "aliases": ["integration tests"], "definition": "A test in the tests folder: a separate crate that uses the library's public items only.", "definedIn": "integration-and-doc-tests"},
+  {"term": "documentation comment", "aliases": ["doc comment", "///"], "definition": "A /// comment above an item, written in Markdown; cargo doc turns it into web pages.", "definedIn": "integration-and-doc-tests"},
+  {"term": "doc test", "aliases": ["doc tests", "documentation test"], "definition": "A code example in a documentation comment that cargo test compiles and runs.", "definedIn": "integration-and-doc-tests"}
+]

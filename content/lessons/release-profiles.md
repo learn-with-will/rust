@@ -27,11 +27,9 @@ recompile it a hundred times a day.
 
 > **Key idea:** `--release` turns on **optimizations** and turns off some **debug checks**.
 
-| Command | Profile | Program in |
-|---|---|---|
-| `cargo build`, `cargo run` | `dev` | `target/debug` |
-| `cargo build --release`, `cargo run --release` | `release` | `target/release` |
-| `cargo test` | `test` (based on `dev`) | under `target/debug` |
+- `cargo build` and `cargo run` use **`dev`** and put the program in `target/debug`.
+- `cargo build --release` and `cargo run --release` use **`release`** and put it in `target/release`.
+- `cargo test` uses **`test`**, a profile based on `dev`, with its programs under `target/debug`.
 
 The Cargo Book lists every default setting. The ones that differ most:
 

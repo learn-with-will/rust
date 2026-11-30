@@ -106,6 +106,8 @@ edition = "2024"
 cafe-core = { path = "../cafe-core" }
 ```
 
+and uses it in its `main`:
+
 ```rust
 // cafe-cli/src/main.rs
 fn main() {
@@ -113,6 +115,8 @@ fn main() {
     println!("Manager tool: {total} cents");
 }
 ```
+
+For comparison, the library's own `Cargo.toml`, as `cargo new` wrote it:
 
 ```toml
 # cafe-core/Cargo.toml

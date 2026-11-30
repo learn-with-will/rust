@@ -160,12 +160,9 @@ Total     630
 
 > **Key idea:** the file's place **mirrors** the module's path.
 
-| Module path | File |
-|---|---|
-| `crate` | `src/lib.rs` |
-| `crate::menu` | `src/menu.rs` |
-| `crate::order` | `src/order.rs` |
-| `crate::order::receipt` | `src/order/receipt.rs` |
+- `crate` is `src/lib.rs`;
+- `crate::menu` is `src/menu.rs`, and `crate::order` is `src/order.rs`;
+- `crate::order::receipt` is `src/order/receipt.rs`.
 
 The compiler finds each file only because a `mod` line declares it. A file that no `mod` mentions is
 simply not part of the crate, and Rust ignores it.

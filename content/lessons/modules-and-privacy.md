@@ -134,12 +134,9 @@ Total: 630 cents
 
 The crate now forms a tree:
 
-| Path | What it is |
-|---|---|
-| `crate` | the root of the library (`src/lib.rs`) |
-| `crate::menu` | the `menu` module |
-| `crate::menu::MenuItem` | the struct inside it |
-| `crate::order::total_cents` | the function in `order` |
+- `crate` is the root of the library (`src/lib.rs`);
+- `crate::menu` is the `menu` module, and `crate::menu::MenuItem` the struct inside it;
+- `crate::order::total_cents` is the function in `order`.
 
 Paths start in one of these ways:
 

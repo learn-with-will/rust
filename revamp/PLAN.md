@@ -41,6 +41,18 @@ comes from a real run (decision 1 in §7).
   Learned while writing: the derived `Debug` doesn't count as reading a field (dead-code warning,
   now taught in 4.1); rustc widens the error gutter when a message reaches line 10+; lesson 6.2
   delivers the "ask again" loop promised in 2.6. Waiting at step 4 (check-in).
+- **Track 2 written (2026-11-30, "Continue Track 2"):** chapters 7–13, 22 lessons; 47 lessons and
+  135 quiz questions in total; one commit per chapter. `validate` passes; all 22 pages fit at 375 px
+  (three tables became lists, one group of file blocks split). New checker `rust-lab/check.py`
+  handles multi-file lessons: it writes every file block, runs the `cargo` command shown before each
+  output block (`cargo test`, `cargo clippy`, `cargo run -- args`, `VAR=1 cargo ...`) and normalizes
+  timings, thread ids, build hashes and the project folder; 160 outputs in 44 lessons match. The three
+  projects (price-calculator, cafe-till, cafe-cli) are lab programs, rustfmt- and Clippy-clean;
+  cafe-cli has unit, integration and doc tests. Corrections found by running: `cargo run menu.csv`
+  works without `--` (only options need it); Cargo 1.100 puts test binaries under
+  `target\debuguild\<pkg>/<hash>\out\`; edition 2024 prints a merged-doctests line;
+  `needless_range_loop` doesn't fire when two arrays share the index; a virtual workspace without
+  `resolver` warns; `cargo new` inside a workspace adds the member itself.
 - **Shell note:** a sequence diagram's minimum width is 9 rem per actor + 3 rem, so a 3-actor
   diagram (480 px) scrolls inside its own box on a phone (302 px column). Same in the Docker course;
   a shell change, if wanted, goes on its own branch.

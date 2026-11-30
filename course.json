@@ -25,10 +25,30 @@
     }
   ],
   "kinds": [
-    { "id": "concept", "label": "Concept", "hint": "What something is and why it exists", "tone": "violet" },
-    { "id": "task", "label": "How-to", "hint": "Steps to get one job done", "tone": "emerald" },
-    { "id": "build", "label": "Project", "hint": "Put a chapter together in a small project", "tone": "orange" },
-    { "id": "troubleshoot", "label": "Fix it", "hint": "A symptom, its cause and the fix", "tone": "blue" }
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
   ],
   "description": "Learn Rust step by step: ownership, structs and enums, error handling, then traits, lifetimes, testing and Cargo, and finally concurrency, async and a multithreaded server, with one running example, quizzes and progress tracking.",
   "brand": {
@@ -36,8 +56,20 @@
   },
   "home": {
     "badge": "A clear path from your first program to fearless concurrency",
-    "searchExamples": ["Ownership", "Borrowing", "Result"],
+    "searchExamples": [
+      "Ownership",
+      "Borrowing",
+      "Result"
+    ],
     "featuredLesson": "cargo-projects"
   },
-  "codeLanguages": ["rust", "toml", "bash", "powershell", "json", "html"]
+  "codeLanguages": [
+    "rust",
+    "toml",
+    "bash",
+    "powershell",
+    "json",
+    "html",
+    "csv"
+  ]
 }

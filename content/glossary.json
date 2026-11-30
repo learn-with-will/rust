@@ -167,6 +167,15 @@
     "definedIn": "closures"
   },
   {
+    "term": "command-line argument",
+    "aliases": [
+      "arguments",
+      "env::args"
+    ],
+    "definition": "A word typed after the program's name; read with std::env::args, where args[0] is the program itself.",
+    "definedIn": "arguments-files-and-exit-codes"
+  },
+  {
     "term": "compiler",
     "aliases": [
       "rustc"
@@ -342,6 +351,14 @@
     "definedIn": "enums"
   },
   {
+    "term": "environment variable",
+    "aliases": [
+      "env::var"
+    ],
+    "definition": "A named setting in the environment a program starts in, read with std::env::var.",
+    "definedIn": "arguments-files-and-exit-codes"
+  },
+  {
     "term": "error type",
     "aliases": [
       "std::error::Error"
@@ -356,6 +373,14 @@
     ],
     "definition": "Covering every possible value. A match must be exhaustive or it doesn't compile (E0004).",
     "definedIn": "match"
+  },
+  {
+    "term": "exit code",
+    "aliases": [
+      "process::exit"
+    ],
+    "definition": "The number a program returns when it ends: 0 for success, anything else for failure.",
+    "definedIn": "arguments-files-and-exit-codes"
   },
   {
     "term": "expression",
@@ -646,6 +671,14 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "ok_or_else",
+    "aliases": [
+      "map_err"
+    ],
+    "definition": "Option::ok_or_else turns None into an Err; Result::map_err replaces an error. Both prepare a value for ?.",
+    "definedIn": "cafe-cli"
+  },
+  {
     "term": "opt-level",
     "aliases": [],
     "definition": "How hard the compiler optimizes: 0 in dev, 3 in release by default.",
@@ -848,6 +881,15 @@
     "aliases": [],
     "definition": "An area of memory where values are added and removed last-in, first-out. Fast, but values need a size known when compiling.",
     "definedIn": "stack-and-heap"
+  },
+  {
+    "term": "standard error",
+    "aliases": [
+      "stderr",
+      "eprintln!"
+    ],
+    "definition": "The output stream for error messages, written with eprintln!; separate from standard output (println!).",
+    "definedIn": "arguments-files-and-exit-codes"
   },
   {
     "term": "statement",

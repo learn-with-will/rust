@@ -1,0 +1,81 @@
+[
+  {"id": "cl-01", "topic": "command-line-programs", "lesson": "arguments-files-and-exit-codes", "type": "single-choice",
+   "prompt": "You run cafe menu.csv. What is args[0] in let args: Vec<String> = env::args().collect();?",
+   "options": [
+     {"id": "a", "text": "menu.csv"},
+     {"id": "b", "text": "The path of the program itself"},
+     {"id": "c", "text": "An empty string"},
+     {"id": "d", "text": "The number of arguments"}
+   ],
+   "answer": "b",
+   "explanation": "The first item is the program's path; the first word you typed is args[1]."},
+  {"id": "cl-02", "topic": "command-line-programs", "lesson": "arguments-files-and-exit-codes", "type": "single-choice",
+   "prompt": "What does fs::read_to_string(\"menu.csv\") return?",
+   "options": [
+     {"id": "a", "text": "A String, or a panic if the file is missing"},
+     {"id": "b", "text": "Result<String, io::Error>"},
+     {"id": "c", "text": "Option<String>"},
+     {"id": "d", "text": "A Vec of lines"}
+   ],
+   "answer": "b",
+   "explanation": "Files can be missing or unreadable, so the caller must handle the Err."},
+  {"id": "cl-03", "topic": "command-line-programs", "lesson": "arguments-files-and-exit-codes", "type": "single-choice",
+   "prompt": "Why print errors with eprintln! instead of println!?",
+   "options": [
+     {"id": "a", "text": "eprintln! is faster"},
+     {"id": "b", "text": "It writes to standard error, so errors don't mix with real output that is redirected or saved"},
+     {"id": "c", "text": "println! can't print errors"},
+     {"id": "d", "text": "eprintln! also sets the exit code"}
+   ],
+   "answer": "b",
+   "explanation": "With > out.txt, standard output goes to the file while standard error still shows on screen."},
+  {"id": "cl-04", "topic": "command-line-programs", "lesson": "arguments-files-and-exit-codes", "type": "match-pair",
+   "prompt": "Match each way a Rust program ends to its exit code.",
+   "pairs": [
+     {"left": "main returns normally", "right": "0"},
+     {"left": "main returns an Err", "right": "1"},
+     {"left": "A panic", "right": "101"},
+     {"left": "process::exit(2)", "right": "2"}
+   ],
+   "explanation": "0 means success; scripts treat any other code as failure."},
+  {"id": "cl-05", "topic": "command-line-programs", "lesson": "arguments-files-and-exit-codes", "type": "single-choice",
+   "prompt": "Your program accepts an option --shout. Which command passes it to the program?",
+   "options": [
+     {"id": "a", "text": "cargo run --shout"},
+     {"id": "b", "text": "cargo run -- --shout"},
+     {"id": "c", "text": "cargo --shout run"},
+     {"id": "d", "text": "cargo run shout"}
+   ],
+   "answer": "b",
+   "explanation": "Without --, Cargo reads --shout as its own option and stops with unexpected argument."},
+  {"id": "cl-06", "topic": "command-line-programs", "lesson": "cafe-cli", "type": "single-choice",
+   "prompt": "line.split_once(',').ok_or_else(bad_line)? What does ok_or_else do here?",
+   "options": [
+     {"id": "a", "text": "Turns the Option into a Result, calling bad_line to make the error for None"},
+     {"id": "b", "text": "Ignores lines without a comma"},
+     {"id": "c", "text": "Panics on None"},
+     {"id": "d", "text": "Splits the line again"}
+   ],
+   "answer": "a",
+   "explanation": "Then ? can return the error from parse_menu."},
+  {"id": "cl-07", "topic": "command-line-programs", "lesson": "cafe-cli", "type": "single-choice",
+   "prompt": "price.trim().parse().map_err(|_| bad_line())? Why map_err?",
+   "options": [
+     {"id": "a", "text": "To replace the ParseIntError with the library's own CafeError before ? returns it"},
+     {"id": "b", "text": "To parse the price twice"},
+     {"id": "c", "text": "To print the error"},
+     {"id": "d", "text": "map_err is required by parse"}
+   ],
+   "answer": "a",
+   "explanation": "The function returns Result<_, CafeError>, so the parse error is turned into a BadLine error that names the line."},
+  {"id": "cl-08", "topic": "command-line-programs", "lesson": "cafe-cli", "type": "single-choice",
+   "prompt": "Why does main call run() and print the error itself, instead of returning the Result from main?",
+   "options": [
+     {"id": "a", "text": "main can't return a Result"},
+     {"id": "b", "text": "Returning it from main prints the error's Debug form; printing it with {} shows the friendly Display message"},
+     {"id": "c", "text": "To get exit code 101"},
+     {"id": "d", "text": "run() is faster"}
+   ],
+   "answer": "b",
+   "explanation": "main prints cafe: and the Display text to standard error, then exits with code 1."}
+]

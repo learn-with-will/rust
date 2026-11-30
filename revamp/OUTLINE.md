@@ -146,8 +146,8 @@ _Arguments, files, standard error and exit codes, and the café's command-line t
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 13.1 | **Arguments, files and exit codes** | `arguments-files-and-exit-codes` | How-to | std::env::args; fs::read_to_string; env::var; eprintln!; process::exit. | Book 12.1-12.6; std env, fs, process | ⬜ |
-| 13.2 | **Project: the café command-line tool** | `cafe-cli` | Project | cafe menu and cafe bill: a library with a thin binary, a menu file, custom errors, tests, no Clippy warnings. | Book 12 | ⬜ |
+| 13.1 | **Arguments, files and exit codes** | `arguments-files-and-exit-codes` | How-to | std::env::args; fs::read_to_string; env::var; eprintln!; process::exit. | Book 12.1-12.6; std env, fs, process | ✅ |
+| 13.2 | **Project: the café command-line tool** | `cafe-cli` | Project | cafe menu and cafe bill: a library with a thin binary, a menu file, custom errors, tests, no Clippy warnings. | Book 12 | ✅ |
 
 ## Track: Advanced Rust (advanced)
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 45 written.
+**20 chapters, 70 lessons**, 47 written.

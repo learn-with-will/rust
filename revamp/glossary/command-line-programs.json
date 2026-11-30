@@ -1,0 +1,7 @@
+[
+  {"term": "command-line argument", "aliases": ["arguments", "env::args"], "definition": "A word typed after the program's name; read with std::env::args, where args[0] is the program itself.", "definedIn": "arguments-files-and-exit-codes"},
+  {"term": "environment variable", "aliases": ["env::var"], "definition": "A named setting in the environment a program starts in, read with std::env::var.", "definedIn": "arguments-files-and-exit-codes"},
+  {"term": "standard error", "aliases": ["stderr", "eprintln!"], "definition": "The output stream for error messages, written with eprintln!; separate from standard output (println!).", "definedIn": "arguments-files-and-exit-codes"},
+  {"term": "exit code", "aliases": ["process::exit"], "definition": "The number a program returns when it ends: 0 for success, anything else for failure.", "definedIn": "arguments-files-and-exit-codes"},
+  {"term": "ok_or_else", "aliases": ["map_err"], "definition": "Option::ok_or_else turns None into an Err; Result::map_err replaces an error. Both prepare a value for ?.", "definedIn": "cafe-cli"}
+]

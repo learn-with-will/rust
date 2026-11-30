@@ -1,0 +1,100 @@
+[
+  {"id": "pm-01", "topic": "packages-and-modules", "lesson": "packages-and-crates", "type": "match-pair",
+   "prompt": "Match each file to the crate it is the root of.",
+   "pairs": [
+     {"left": "src/main.rs", "right": "The binary crate named after the package"},
+     {"left": "src/lib.rs", "right": "The library crate named after the package"},
+     {"left": "src/bin/receipt.rs", "right": "An extra binary crate called receipt"},
+     {"left": "Cargo.toml", "right": "Not a crate root: it describes the package"}
+   ],
+   "explanation": "Cargo finds crate roots by these conventions; a package has at most one library and any number of binaries."},
+  {"id": "pm-02", "topic": "packages-and-modules", "lesson": "packages-and-crates", "type": "single-choice",
+   "prompt": "In a package named cafe, how does src/main.rs call pub fn total_cents in src/lib.rs?",
+   "options": [
+     {"id": "a", "text": "crate::total_cents(...)"},
+     {"id": "b", "text": "cafe::total_cents(...)"},
+     {"id": "c", "text": "lib::total_cents(...)"},
+     {"id": "d", "text": "It can't: binaries can't use libraries"}
+   ],
+   "answer": "b",
+   "explanation": "The binary and the library are separate crates; the binary reaches the library by the package's name. crate:: would mean the binary itself."},
+  {"id": "pm-03", "topic": "packages-and-modules", "lesson": "packages-and-crates", "type": "single-choice",
+   "prompt": "A package has src/main.rs and src/bin/receipt.rs. What does a plain cargo run do?",
+   "options": [
+     {"id": "a", "text": "Runs both programs"},
+     {"id": "b", "text": "Runs the one in src/main.rs"},
+     {"id": "c", "text": "Stops: it can't determine which binary to run, use --bin"},
+     {"id": "d", "text": "Runs receipt, the newest file"}
+   ],
+   "answer": "c",
+   "explanation": "With two binaries, choose with cargo run --bin name, or set default-run in Cargo.toml."},
+  {"id": "pm-04", "topic": "packages-and-modules", "lesson": "modules-and-privacy", "type": "single-choice",
+   "prompt": "pub struct MenuItem { pub name: String, price_cents: u32 } lives in a module. What can code outside the module do?",
+   "options": [
+     {"id": "a", "text": "Read and change both fields"},
+     {"id": "b", "text": "Use name, but not price_cents, and not build a MenuItem with { } directly"},
+     {"id": "c", "text": "Nothing: the struct is private"},
+     {"id": "d", "text": "Change price_cents but not read it"}
+   ],
+   "answer": "b",
+   "explanation": "Fields are private unless marked pub. A struct with a private field can only be created inside its module, for example by a pub fn new."},
+  {"id": "pm-05", "topic": "packages-and-modules", "lesson": "modules-and-privacy", "type": "match-pair",
+   "prompt": "Match each path start to where it begins.",
+   "pairs": [
+     {"left": "crate::", "right": "The root of the current crate"},
+     {"left": "super::", "right": "The parent module"},
+     {"left": "self::", "right": "The current module"},
+     {"left": "cafe::", "right": "The root of another crate called cafe"}
+   ],
+   "explanation": "Paths name items by their place in the module tree, much like file paths."},
+  {"id": "pm-06", "topic": "packages-and-modules", "lesson": "modules-and-privacy", "type": "single-choice",
+   "prompt": "What does pub use menu::MenuItem; at the top of lib.rs do?",
+   "options": [
+     {"id": "a", "text": "Moves MenuItem into lib.rs"},
+     {"id": "b", "text": "Re-exports it, so users can write use cafe::MenuItem;"},
+     {"id": "c", "text": "Makes every field of MenuItem public"},
+     {"id": "d", "text": "Nothing outside the crate"}
+   ],
+   "answer": "b",
+   "explanation": "pub use makes a name available at a new, shorter path, while the code stays in its module."},
+  {"id": "pm-07", "topic": "packages-and-modules", "lesson": "modules-in-files", "type": "single-choice",
+   "prompt": "lib.rs contains pub mod order; and order.rs contains pub mod receipt;. Where does the receipt module's code go?",
+   "options": [
+     {"id": "a", "text": "src/receipt.rs"},
+     {"id": "b", "text": "src/order/receipt.rs"},
+     {"id": "c", "text": "src/lib/order/receipt.rs"},
+     {"id": "d", "text": "Anywhere; the compiler searches"}
+   ],
+   "answer": "b",
+   "explanation": "A child module's file goes in a folder named after its parent module."},
+  {"id": "pm-08", "topic": "packages-and-modules", "lesson": "modules-in-files", "type": "single-choice",
+   "prompt": "You created src/stock.rs, but no mod stock; line exists anywhere. What happens?",
+   "options": [
+     {"id": "a", "text": "The compiler loads it automatically"},
+     {"id": "b", "text": "The file isn't part of the crate and is ignored"},
+     {"id": "c", "text": "A compile error"},
+     {"id": "d", "text": "It becomes an extra binary"}
+   ],
+   "answer": "b",
+   "explanation": "Only files declared with mod are part of the module tree. mod declares; use only shortens paths."},
+  {"id": "pm-09", "topic": "packages-and-modules", "lesson": "dependencies", "type": "single-choice",
+   "prompt": "Cargo.toml says rand = \"0.10.4\". Which versions may cargo update pick?",
+   "options": [
+     {"id": "a", "text": "Exactly 0.10.4"},
+     {"id": "b", "text": "0.10.4 and up, below 0.11.0"},
+     {"id": "c", "text": "Any newer version, including 1.0"},
+     {"id": "d", "text": "0.10.4 and up, below 1.0.0"}
+   ],
+   "answer": "b",
+   "explanation": "For 0.x versions the minor number signals breaking changes, so the default requirement stays below 0.11.0."},
+  {"id": "pm-10", "topic": "packages-and-modules", "lesson": "dependencies", "type": "single-choice",
+   "prompt": "A new rand 0.10.5 appears on crates.io. Your project's Cargo.lock pins 0.10.4. What does cargo build use?",
+   "options": [
+     {"id": "a", "text": "0.10.5, automatically"},
+     {"id": "b", "text": "0.10.4, until you run cargo update"},
+     {"id": "c", "text": "It fails until you choose"},
+     {"id": "d", "text": "Both versions"}
+   ],
+   "answer": "b",
+   "explanation": "Cargo.lock pins exact versions so every build uses the same code; cargo update moves to newer compatible ones."}
+]

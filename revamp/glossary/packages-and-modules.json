@@ -1,0 +1,83 @@
+[
+ {
+  "term": "crate",
+  "aliases": [
+   "crates",
+   "binary crate",
+   "library crate"
+  ],
+  "definition": "What the compiler builds at once: a binary crate (a program with main) or a library crate (code for other crates).",
+  "definedIn": "packages-and-crates"
+ },
+ {
+  "term": "crate root",
+  "aliases": [],
+  "definition": "The file a crate starts from: src/main.rs, src/lib.rs or src/bin/name.rs.",
+  "definedIn": "packages-and-crates"
+ },
+ {
+  "term": "package",
+  "aliases": [],
+  "definition": "A Cargo.toml and the crates it builds: at most one library and any number of binaries.",
+  "definedIn": "packages-and-crates"
+ },
+ {
+  "term": "pub keyword",
+  "aliases": [],
+  "definition": "Marks an item or field as public. Without it, items are private to their module.",
+  "definedIn": "packages-and-crates"
+ },
+ {
+  "term": "module",
+  "aliases": [
+   "mod"
+  ],
+  "definition": "A named group of items inside a crate, declared with mod, with its own privacy boundary.",
+  "definedIn": "modules-and-privacy"
+ },
+ {
+  "term": "module path",
+  "aliases": [],
+  "definition": "The name of an item by its place in the module tree, such as crate::menu::MenuItem.",
+  "definedIn": "modules-and-privacy"
+ },
+ {
+  "term": "use declaration",
+  "aliases": [
+   "pub use"
+  ],
+  "definition": "Creates a short name for a path in the current module; pub use also re-exports it.",
+  "definedIn": "modules-and-privacy"
+ },
+ {
+  "term": "dependency",
+  "aliases": [
+   "dependencies"
+  ],
+  "definition": "Another crate your package uses, listed under [dependencies] in Cargo.toml.",
+  "definedIn": "dependencies"
+ },
+ {
+  "term": "crates.io",
+  "aliases": [
+   "docs.rs"
+  ],
+  "definition": "Rust's official public crate registry. docs.rs hosts the documentation of every published crate.",
+  "definedIn": "dependencies"
+ },
+ {
+  "term": "semantic versioning",
+  "aliases": [
+   "SemVer",
+   "version requirement"
+  ],
+  "definition": "MAJOR.MINOR.PATCH versions where breaking changes raise the major (or, before 1.0, the minor) number.",
+  "definedIn": "dependencies"
+ },
+ {
+  "term": "crate feature",
+  "aliases": [],
+  "definition": "An optional part of a crate that can be switched on or off in Cargo.toml.",
+  "definedIn": "dependencies"
+ }
+]

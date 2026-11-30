@@ -151,10 +151,48 @@
     "definedIn": "ownership"
   },
   {
+    "term": "crate",
+    "aliases": [
+      "crates",
+      "binary crate",
+      "library crate"
+    ],
+    "definition": "What the compiler builds at once: a binary crate (a program with main) or a library crate (code for other crates).",
+    "definedIn": "packages-and-crates"
+  },
+  {
+    "term": "crate feature",
+    "aliases": [],
+    "definition": "An optional part of a crate that can be switched on or off in Cargo.toml.",
+    "definedIn": "dependencies"
+  },
+  {
+    "term": "crate root",
+    "aliases": [],
+    "definition": "The file a crate starts from: src/main.rs, src/lib.rs or src/bin/name.rs.",
+    "definedIn": "packages-and-crates"
+  },
+  {
+    "term": "crates.io",
+    "aliases": [
+      "docs.rs"
+    ],
+    "definition": "Rust's official public crate registry. docs.rs hosts the documentation of every published crate.",
+    "definedIn": "dependencies"
+  },
+  {
     "term": "dangling reference",
     "aliases": [],
     "definition": "A reference to memory that has been freed. Rust refuses to compile code that would create one.",
     "definedIn": "references-and-borrowing"
+  },
+  {
+    "term": "dependency",
+    "aliases": [
+      "dependencies"
+    ],
+    "definition": "Another crate your package uses, listed under [dependencies] in Cargo.toml.",
+    "definedIn": "dependencies"
   },
   {
     "term": "dereference",
@@ -365,6 +403,20 @@
     "definedIn": "methods"
   },
   {
+    "term": "module",
+    "aliases": [
+      "mod"
+    ],
+    "definition": "A named group of items inside a crate, declared with mod, with its own privacy boundary.",
+    "definedIn": "modules-and-privacy"
+  },
+  {
+    "term": "module path",
+    "aliases": [],
+    "definition": "The name of an item by its place in the module tree, such as crate::menu::MenuItem.",
+    "definedIn": "modules-and-privacy"
+  },
+  {
     "term": "move",
     "aliases": [
       "moved"
@@ -397,6 +449,12 @@
     "definedIn": "ownership"
   },
   {
+    "term": "package",
+    "aliases": [],
+    "definition": "A Cargo.toml and the crates it builds: at most one library and any number of binaries.",
+    "definedIn": "packages-and-crates"
+  },
+  {
     "term": "panic",
     "aliases": [
       "panic!",
@@ -426,6 +484,12 @@
     "aliases": [],
     "definition": "A value that holds the address of other data in memory.",
     "definedIn": "stack-and-heap"
+  },
+  {
+    "term": "pub keyword",
+    "aliases": [],
+    "definition": "Marks an item or field as public. Without it, items are private to their module.",
+    "definedIn": "packages-and-crates"
   },
   {
     "term": "range",
@@ -506,6 +570,15 @@
     ],
     "definition": "The value a method was called on. Self (capital S) is the type the impl block is for.",
     "definedIn": "methods"
+  },
+  {
+    "term": "semantic versioning",
+    "aliases": [
+      "SemVer",
+      "version requirement"
+    ],
+    "definition": "MAJOR.MINOR.PATCH versions where breaking changes raise the major (or, before 1.0, the minor) number.",
+    "definedIn": "dependencies"
   },
   {
     "term": "shadowing",
@@ -620,6 +693,14 @@
     ],
     "definition": "Methods of Option and Result that give the value inside or panic; expect adds your own message.",
     "definedIn": "panics"
+  },
+  {
+    "term": "use declaration",
+    "aliases": [
+      "pub use"
+    ],
+    "definition": "Creates a short name for a path in the current module; pub use also re-exports it.",
+    "definedIn": "modules-and-privacy"
   },
   {
     "term": "UTF-8",

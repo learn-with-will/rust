@@ -84,10 +84,10 @@ _Organizing code into crates, modules and files, and using other people's crates
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 7.1 | **Packages and crates** | `packages-and-crates` | Concept | Binary and library crates, packages, the crate root; src/lib.rs next to src/main.rs. | Book 7.1 | ⬜ |
-| 7.2 | **Modules and privacy** | `modules-and-privacy` | Concept | mod; private by default and pub; crate::, super::, self:: paths; struct fields vs. enum variants; use, as, pub use. | Book 7.2-7.4 | ⬜ |
-| 7.3 | **Modules in files** | `modules-in-files` | How-to | Moving modules into files; folders for nested modules; mod declares, it doesn't import. | Book 7.5; Reference: modules | ⬜ |
-| 7.4 | **Dependencies** | `dependencies` | How-to | crates.io and docs.rs; cargo add rand; version requirements, Cargo.lock, cargo update; features; publishing in brief. | Book 2, 14.2; Cargo Book | ⬜ |
+| 7.1 | **Packages and crates** | `packages-and-crates` | Concept | Binary and library crates, packages, the crate root; src/lib.rs next to src/main.rs. | Book 7.1 | ✅ |
+| 7.2 | **Modules and privacy** | `modules-and-privacy` | Concept | mod; private by default and pub; crate::, super::, self:: paths; struct fields vs. enum variants; use, as, pub use. | Book 7.2-7.4 | ✅ |
+| 7.3 | **Modules in files** | `modules-in-files` | How-to | Moving modules into files; folders for nested modules; mod declares, it doesn't import. | Book 7.5; Reference: modules | ✅ |
+| 7.4 | **Dependencies** | `dependencies` | How-to | crates.io and docs.rs; cargo add rand; version requirements, Cargo.lock, cargo update; features; publishing in brief. | Book 2, 14.2; Cargo Book | ✅ |
 
 ### 8. Generics and traits
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 25 written.
+**20 chapters, 70 lessons**, 29 written.

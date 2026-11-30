@@ -1,0 +1,694 @@
+{
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "level": "beginner",
+      "blurb": "From installing Rust to the café's till program: values, ownership, structs, enums, collections and errors. Read in order."
+    },
+    {
+      "id": "real-programs",
+      "title": "Real programs",
+      "level": "intermediate",
+      "blurb": "Split the till into a library and a command-line tool, make it generic, test it, and use the Rust toolchain the way professionals do."
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced Rust",
+      "level": "advanced",
+      "blurb": "Deep dives, picked as you need them: smart pointers, concurrency, async, trait objects, macros and unsafe code, then the final project."
+    }
+  ],
+  "chapters": [
+    {
+      "n": 1,
+      "id": "rust",
+      "track": "foundations",
+      "title": "Rust",
+      "blurb": "What Rust is, how to install it, and your first Cargo project.",
+      "lessons": [
+        {
+          "slug": "rust",
+          "title": "Rust",
+          "kind": "concept",
+          "content": "A compiled language; memory safety without a garbage collector; the compiler as a strict helper; editions and the six-week release train.",
+          "source": "Book Introduction, App. E, App. G"
+        },
+        {
+          "slug": "installing-rust",
+          "title": "Installing Rust",
+          "kind": "task",
+          "content": "rustup on Windows (Visual Studio C++ build tools), macOS and Linux; rustc --version, cargo --version; rustup update, rustup doc; rust-analyzer.",
+          "source": "Book 1.1; rust-lang.org/tools/install; rustup book"
+        },
+        {
+          "slug": "cargo-projects",
+          "title": "Cargo projects",
+          "kind": "task",
+          "content": "cargo new; Cargo.toml and src/main.rs; fn main and println!; cargo run, build, check; target/ and Cargo.lock; rustc on its own.",
+          "source": "Book 1.2, 1.3; Cargo Book"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "basics",
+      "track": "foundations",
+      "title": "Basics",
+      "blurb": "Variables, types, functions and control flow: the building blocks of every Rust program.",
+      "lessons": [
+        {
+          "slug": "variables-and-mutability",
+          "title": "Variables and mutability",
+          "kind": "concept",
+          "content": "let, immutable by default; mut; the error when you forget it; constants; shadowing vs. mut.",
+          "source": "Book 3.1"
+        },
+        {
+          "slug": "scalar-types",
+          "title": "Numbers, booleans and characters",
+          "kind": "concept",
+          "content": "Integer types; prices in cents, not floats; overflow (debug panics, release wraps); as casts; bool; char; type inference.",
+          "source": "Book 3.2; std primitive types"
+        },
+        {
+          "slug": "tuples-and-arrays",
+          "title": "Tuples and arrays",
+          "kind": "concept",
+          "content": "Tuples and destructuring; fixed-length arrays; indexing and the out-of-bounds panic.",
+          "source": "Book 3.2"
+        },
+        {
+          "slug": "functions",
+          "title": "Functions",
+          "kind": "concept",
+          "content": "fn, typed parameters, return types; statements vs. expressions; the mismatched-types error from an extra semicolon; comments.",
+          "source": "Book 3.3, 3.4"
+        },
+        {
+          "slug": "control-flow",
+          "title": "Control flow",
+          "kind": "concept",
+          "content": "if as an expression; loop with a break value, while, for over ranges and arrays; loop labels.",
+          "source": "Book 3.5"
+        },
+        {
+          "slug": "price-calculator",
+          "title": "Project: the price calculator",
+          "kind": "build",
+          "content": "Print the menu, read an item number and a quantity from the keyboard, print the price.",
+          "source": "Book 2"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "id": "ownership",
+      "track": "foundations",
+      "title": "Ownership",
+      "blurb": "How Rust frees memory without a garbage collector: ownership, borrowing and slices.",
+      "lessons": [
+        {
+          "slug": "stack-and-heap",
+          "title": "The stack and the heap",
+          "kind": "concept",
+          "content": "Why a language must decide when memory is freed; stack and heap in plain words; String vs. a string literal.",
+          "source": "Book 4.1"
+        },
+        {
+          "slug": "ownership",
+          "title": "Ownership",
+          "kind": "concept",
+          "content": "The three ownership rules; scope and dropping; moves and the borrow-of-moved-value error; clone; Copy types; ownership through function calls.",
+          "source": "Book 4.1"
+        },
+        {
+          "slug": "references-and-borrowing",
+          "title": "References and borrowing",
+          "kind": "concept",
+          "content": "& and &mut; many readers or one writer; the bug this prevents; dangling references refused at compile time.",
+          "source": "Book 4.2"
+        },
+        {
+          "slug": "slices",
+          "title": "Slices",
+          "kind": "concept",
+          "content": "A view into part of a collection; &str and &[T]; ranges count bytes; why functions take &str.",
+          "source": "Book 4.3"
+        },
+        {
+          "slug": "borrow-checker-errors",
+          "title": "Borrow checker errors",
+          "kind": "troubleshoot",
+          "content": "Reading a Rust error; use after move, mutable borrow while reading, two mutable borrows, returning a reference to a local, assigning twice.",
+          "source": "Book 4; Compiler Error Index"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "id": "structs-and-enums",
+      "track": "foundations",
+      "title": "Structs and enums",
+      "blurb": "Your own types: structs with methods, enums with data, and pattern matching.",
+      "lessons": [
+        {
+          "slug": "structs",
+          "title": "Structs",
+          "kind": "concept",
+          "content": "struct MenuItem; field init shorthand, update syntax; tuple and unit structs; derive(Debug), {:?}, {:#?}, dbg!.",
+          "source": "Book 5.1, 5.2"
+        },
+        {
+          "slug": "methods",
+          "title": "Methods",
+          "kind": "concept",
+          "content": "impl blocks; &self, &mut self, self; associated functions; Self; automatic referencing.",
+          "source": "Book 5.3"
+        },
+        {
+          "slug": "enums",
+          "title": "Enums",
+          "kind": "concept",
+          "content": "enum Size; variants with data; methods on enums; Option<T> instead of null.",
+          "source": "Book 6.1"
+        },
+        {
+          "slug": "match",
+          "title": "The match expression",
+          "kind": "concept",
+          "content": "Exhaustive matching and the non-exhaustive-patterns error; binding variant data; matching Option; _ as a catch-all.",
+          "source": "Book 6.2"
+        },
+        {
+          "slug": "if-let-and-let-else",
+          "title": "if let and let else",
+          "kind": "concept",
+          "content": "Short forms when one case matters; let ... else for early returns; let chains (Rust 1.88+, edition 2024).",
+          "source": "Book 6.3; Rust 1.88 release notes"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "id": "collections",
+      "track": "foundations",
+      "title": "Collections",
+      "blurb": "Vectors, strings and hash maps: storing many values that can grow.",
+      "lessons": [
+        {
+          "slug": "vectors",
+          "title": "Vectors",
+          "kind": "concept",
+          "content": "Vec<T>; vec!, push, [i] vs. get; looping with & and &mut; why pushing while holding a reference is refused; an enum for mixed values.",
+          "source": "Book 8.1"
+        },
+        {
+          "slug": "strings",
+          "title": "Strings",
+          "kind": "concept",
+          "content": "String vs. &str; push_str, +, format!; UTF-8 (Café = 4 characters, 5 bytes); no indexing; chars() and bytes(); slicing inside a character panics.",
+          "source": "Book 8.2; std String"
+        },
+        {
+          "slug": "hash-maps",
+          "title": "Hash maps",
+          "kind": "concept",
+          "content": "HashMap for stock; insert, get, the entry API; ownership of keys and values; iteration order is not fixed.",
+          "source": "Book 8.3; std HashMap"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "id": "error-handling",
+      "track": "foundations",
+      "title": "Error handling",
+      "blurb": "Panics for bugs, Result for everything that can go wrong, and the till project.",
+      "lessons": [
+        {
+          "slug": "panics",
+          "title": "Panics",
+          "kind": "concept",
+          "content": "panic! and what happens; RUST_BACKTRACE=1; panics already met; when panicking is right.",
+          "source": "Book 9.1, 9.3"
+        },
+        {
+          "slug": "result-and-question-mark",
+          "title": "Result and the ? operator",
+          "kind": "concept",
+          "content": "Result<T, E>; match on Ok and Err; unwrap and expect; ? to pass errors up; ? with Option; main returning Result.",
+          "source": "Book 9.2"
+        },
+        {
+          "slug": "cafe-till",
+          "title": "Project: the café till",
+          "kind": "build",
+          "content": "Track 1 in one program: menu, sizes, stock, orders from the keyboard, errors as Result, an aligned receipt.",
+          "source": "Book 2-9"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "id": "packages-and-modules",
+      "track": "real-programs",
+      "title": "Packages and modules",
+      "blurb": "Organizing code into crates, modules and files, and using other people's crates.",
+      "lessons": [
+        {
+          "slug": "packages-and-crates",
+          "title": "Packages and crates",
+          "kind": "concept",
+          "content": "Binary and library crates, packages, the crate root; src/lib.rs next to src/main.rs.",
+          "source": "Book 7.1"
+        },
+        {
+          "slug": "modules-and-privacy",
+          "title": "Modules and privacy",
+          "kind": "concept",
+          "content": "mod; private by default and pub; crate::, super::, self:: paths; struct fields vs. enum variants; use, as, pub use.",
+          "source": "Book 7.2-7.4"
+        },
+        {
+          "slug": "modules-in-files",
+          "title": "Modules in files",
+          "kind": "task",
+          "content": "Moving modules into files; folders for nested modules; mod declares, it doesn't import.",
+          "source": "Book 7.5; Reference: modules"
+        },
+        {
+          "slug": "dependencies",
+          "title": "Dependencies",
+          "kind": "task",
+          "content": "crates.io and docs.rs; cargo add rand; version requirements, Cargo.lock, cargo update; features; publishing in brief.",
+          "source": "Book 2, 14.2; Cargo Book"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "id": "generics-and-traits",
+      "track": "real-programs",
+      "title": "Generics and traits",
+      "blurb": "Writing code once for many types, and describing shared behaviour.",
+      "lessons": [
+        {
+          "slug": "generics",
+          "title": "Generics",
+          "kind": "concept",
+          "content": "Generic functions, structs, enums and methods; no run-time cost.",
+          "source": "Book 10.1"
+        },
+        {
+          "slug": "traits",
+          "title": "Traits",
+          "kind": "concept",
+          "content": "A Priced trait; implementing it; default methods; the orphan rule.",
+          "source": "Book 10.2"
+        },
+        {
+          "slug": "trait-bounds",
+          "title": "Trait bounds",
+          "kind": "concept",
+          "content": "impl Trait parameters, <T: Trait>, +, where; returning impl Trait; blanket implementations.",
+          "source": "Book 10.2"
+        },
+        {
+          "slug": "standard-traits",
+          "title": "Standard library traits",
+          "kind": "concept",
+          "content": "Display, Debug, Clone and Copy, PartialEq/Eq, PartialOrd/Ord, Hash, Default, From and Into; derive.",
+          "source": "Book 10.2, App. C; std docs"
+        },
+        {
+          "slug": "custom-error-types",
+          "title": "Custom error types",
+          "kind": "concept",
+          "content": "An OrderError enum; Display and std::error::Error; From for ?; Box<dyn Error> in short.",
+          "source": "Book 9.2; std Error"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "id": "lifetimes",
+      "track": "real-programs",
+      "title": "Lifetimes",
+      "blurb": "How the compiler proves that every reference points at live data.",
+      "lessons": [
+        {
+          "slug": "lifetimes",
+          "title": "Lifetimes",
+          "kind": "concept",
+          "content": "References never outlive their data; lifetime annotations in signatures; what 'a promises.",
+          "source": "Book 10.3"
+        },
+        {
+          "slug": "lifetime-elision",
+          "title": "Lifetime elision and 'static",
+          "kind": "concept",
+          "content": "Structs holding references; the three elision rules; what 'static really means.",
+          "source": "Book 10.3; Reference: lifetime elision"
+        },
+        {
+          "slug": "lifetime-errors",
+          "title": "Lifetime errors",
+          "kind": "troubleshoot",
+          "content": "Missing lifetime specifier, does not live long enough, returning a reference to a local; owning the data instead.",
+          "source": "Book 10.3; Compiler Error Index"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "id": "closures-and-iterators",
+      "track": "real-programs",
+      "title": "Closures and iterators",
+      "blurb": "Functions as values, and processing collections step by step.",
+      "lessons": [
+        {
+          "slug": "closures",
+          "title": "Closures",
+          "kind": "concept",
+          "content": "Capturing by reference, mutable reference and move; Fn, FnMut, FnOnce; sort_by_key.",
+          "source": "Book 13.1"
+        },
+        {
+          "slug": "iterators",
+          "title": "Iterators",
+          "kind": "concept",
+          "content": "The Iterator trait and next; iter, iter_mut, into_iter; laziness; adapters vs. consumers.",
+          "source": "Book 13.2"
+        },
+        {
+          "slug": "iterator-adapters",
+          "title": "Iterator adapters",
+          "kind": "task",
+          "content": "The bill with map, filter, sum; enumerate, zip, rev, take, fold; collect; any, all, find; loops vs. iterators.",
+          "source": "Book 13.2-13.4; std Iterator"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "id": "testing",
+      "track": "real-programs",
+      "title": "Testing",
+      "blurb": "Automated tests for the till: unit, integration and documentation tests.",
+      "lessons": [
+        {
+          "slug": "unit-tests",
+          "title": "Unit tests",
+          "kind": "task",
+          "content": "#[cfg(test)], #[test], assert!, assert_eq!, should_panic, Result tests; running some tests, --show-output, #[ignore].",
+          "source": "Book 11.1, 11.2"
+        },
+        {
+          "slug": "integration-and-doc-tests",
+          "title": "Integration and documentation tests",
+          "kind": "task",
+          "content": "The tests/ folder; a thin main.rs; /// examples run by cargo test; cargo doc.",
+          "source": "Book 11.3, 14.2; rustdoc book"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "id": "tooling",
+      "track": "real-programs",
+      "title": "Tooling",
+      "blurb": "Build profiles, workspaces, formatting and linting.",
+      "lessons": [
+        {
+          "slug": "release-profiles",
+          "title": "Release profiles",
+          "kind": "concept",
+          "content": "dev and release; cargo build --release; opt-level; overflow checks; [profile.*].",
+          "source": "Book 14.1; Cargo Book: profiles"
+        },
+        {
+          "slug": "workspaces",
+          "title": "Workspaces",
+          "kind": "task",
+          "content": "cafe-core, cafe-cli and cafe-server in one workspace; one Cargo.lock and target/; path dependencies; cargo install.",
+          "source": "Book 14.3, 14.4"
+        },
+        {
+          "slug": "rustfmt-and-clippy",
+          "title": "rustfmt and Clippy",
+          "kind": "task",
+          "content": "cargo fmt; cargo clippy and lints; fixing real warnings; allowing a lint on purpose; rust-analyzer.",
+          "source": "Book App. D; Clippy docs; rustc book: lints"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "id": "command-line-programs",
+      "track": "real-programs",
+      "title": "Command-line programs",
+      "blurb": "Arguments, files, standard error and exit codes, and the café's command-line tool.",
+      "lessons": [
+        {
+          "slug": "arguments-files-and-exit-codes",
+          "title": "Arguments, files and exit codes",
+          "kind": "task",
+          "content": "std::env::args; fs::read_to_string; env::var; eprintln!; process::exit.",
+          "source": "Book 12.1-12.6; std env, fs, process"
+        },
+        {
+          "slug": "cafe-cli",
+          "title": "Project: the café command-line tool",
+          "kind": "build",
+          "content": "cafe menu and cafe bill: a library with a thin binary, a menu file, custom errors, tests, no Clippy warnings.",
+          "source": "Book 12"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "id": "smart-pointers",
+      "track": "advanced",
+      "title": "Smart pointers",
+      "blurb": "Box, Drop, Rc, Weak and RefCell: ownership beyond one owner and one scope.",
+      "lessons": [
+        {
+          "slug": "box-and-deref",
+          "title": "Box and Deref",
+          "kind": "concept",
+          "content": "Box<T> on the heap; recursive types; the Deref trait and deref coercion.",
+          "source": "Book 15.1, 15.2"
+        },
+        {
+          "slug": "drop-trait",
+          "title": "The Drop trait",
+          "kind": "concept",
+          "content": "Code that runs at the end of scope; drop order; std::mem::drop.",
+          "source": "Book 15.3"
+        },
+        {
+          "slug": "rc-and-weak",
+          "title": "Rc and Weak",
+          "kind": "concept",
+          "content": "Several owners with Rc<T>; the reference count; cycles leak; Weak<T>.",
+          "source": "Book 15.4, 15.6"
+        },
+        {
+          "slug": "refcell",
+          "title": "RefCell and interior mutability",
+          "kind": "concept",
+          "content": "Changing data behind a shared reference; borrow rules checked at run time; Rc<RefCell<T>>; Cell.",
+          "source": "Book 15.5"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "id": "concurrency",
+      "track": "advanced",
+      "title": "Concurrency",
+      "blurb": "Threads, channels and shared state, checked by the compiler.",
+      "lessons": [
+        {
+          "slug": "threads",
+          "title": "Threads",
+          "kind": "concept",
+          "content": "thread::spawn, join, move closures; scoped threads.",
+          "source": "Book 16.1; std thread"
+        },
+        {
+          "slug": "channels",
+          "title": "Channels",
+          "kind": "task",
+          "content": "mpsc::channel from the till to the kitchen; several senders; the loop ends when senders are dropped.",
+          "source": "Book 16.2"
+        },
+        {
+          "slug": "mutex-and-arc",
+          "title": "Mutex and Arc",
+          "kind": "concept",
+          "content": "Arc<Mutex<...>> for shared stock; lock guards; deadlocks; atomics in brief.",
+          "source": "Book 16.3; std sync"
+        },
+        {
+          "slug": "send-and-sync",
+          "title": "Send and Sync",
+          "kind": "concept",
+          "content": "Why Rc can't cross threads and Arc can; the marker traits; data races vs. race conditions.",
+          "source": "Book 16.4; Rustonomicon: races"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "id": "async",
+      "track": "advanced",
+      "title": "Async",
+      "blurb": "Waiting for many things at once without a thread for each.",
+      "lessons": [
+        {
+          "slug": "futures-and-async-await",
+          "title": "Futures and async/await",
+          "kind": "concept",
+          "content": "async fn and .await; futures are lazy; no runtime in std; concurrency vs. parallelism.",
+          "source": "Book 17.1, 17.6; Async Book"
+        },
+        {
+          "slug": "async-with-tokio",
+          "title": "Async with Tokio",
+          "kind": "task",
+          "content": "#[tokio::main], tokio::spawn, join!, sleep and timeout; blocking calls and spawn_blocking.",
+          "source": "Book 17.2, 17.3; Tokio docs"
+        },
+        {
+          "slug": "future-trait",
+          "title": "The Future trait",
+          "kind": "concept",
+          "content": "Future and poll; Pin in plain words; streams; async functions in traits.",
+          "source": "Book 17.4, 17.5"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "id": "trait-objects-and-patterns",
+      "track": "advanced",
+      "title": "Trait objects and patterns",
+      "blurb": "Values of different types behind one trait, and every kind of pattern.",
+      "lessons": [
+        {
+          "slug": "trait-objects",
+          "title": "Trait objects",
+          "kind": "concept",
+          "content": "Is Rust object-oriented?; Vec<Box<dyn Priced>>; static vs. dynamic dispatch; dyn compatibility; generics or trait objects.",
+          "source": "Book 18.1, 18.2; Reference: traits"
+        },
+        {
+          "slug": "patterns",
+          "title": "Patterns",
+          "kind": "concept",
+          "content": "Every place patterns appear; refutable and irrefutable; destructuring; ranges, |, guards, @, ..",
+          "source": "Book 19"
+        },
+        {
+          "slug": "state-pattern",
+          "title": "The state pattern",
+          "kind": "concept",
+          "content": "An order's life as trait-object states and as types the compiler checks; trade-offs.",
+          "source": "Book 18.3"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "id": "advanced-features",
+      "track": "advanced",
+      "title": "Advanced features",
+      "blurb": "Advanced traits and types, macros, and unsafe Rust.",
+      "lessons": [
+        {
+          "slug": "advanced-traits",
+          "title": "Advanced traits",
+          "kind": "concept",
+          "content": "Associated types; operator overloading; supertraits; the newtype pattern; fully qualified syntax.",
+          "source": "Book 20.2"
+        },
+        {
+          "slug": "advanced-types-and-functions",
+          "title": "Advanced types and functions",
+          "kind": "concept",
+          "content": "Type aliases; the never type (stable since 1.100); DSTs and Sized; function pointers; returning closures.",
+          "source": "Book 20.3, 20.4; Rust 1.100 release notes"
+        },
+        {
+          "slug": "macros",
+          "title": "Macros",
+          "kind": "concept",
+          "content": "Macros vs. functions; macro_rules!; derive, attribute and function-like procedural macros.",
+          "source": "Book 20.5; Reference: macros"
+        },
+        {
+          "slug": "unsafe-rust",
+          "title": "Unsafe Rust",
+          "kind": "concept",
+          "content": "What unsafe allows and doesn't switch off; raw pointers; unsafe extern blocks; safe APIs around unsafe code; Miri.",
+          "source": "Book 20.1; Rustonomicon; Edition Guide"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "id": "popular-crates",
+      "track": "advanced",
+      "title": "Popular crates",
+      "blurb": "Two crates almost every Rust program uses: Serde and Clap.",
+      "lessons": [
+        {
+          "slug": "serde",
+          "title": "Serde",
+          "kind": "task",
+          "content": "derive(Serialize, Deserialize); the menu as JSON with serde_json; renamed fields; errors from bad JSON.",
+          "source": "serde.rs; docs.rs serde_json"
+        },
+        {
+          "slug": "clap",
+          "title": "Clap",
+          "kind": "task",
+          "content": "The command-line tool rebuilt with clap's derive API: subcommands, options, generated --help.",
+          "source": "docs.rs clap"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "id": "final-project",
+      "track": "advanced",
+      "title": "Final project",
+      "blurb": "A multithreaded order server for the café, built with the standard library only.",
+      "lessons": [
+        {
+          "slug": "single-threaded-server",
+          "title": "A single-threaded web server",
+          "kind": "task",
+          "content": "TcpListener; reading the request line; sending the menu page; why one slow request blocks everyone.",
+          "source": "Book 21.1"
+        },
+        {
+          "slug": "thread-pool",
+          "title": "A thread pool",
+          "kind": "task",
+          "content": "Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request.",
+          "source": "Book 21.2"
+        },
+        {
+          "slug": "cafe-order-server",
+          "title": "Project: the café order server",
+          "kind": "build",
+          "content": "Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser.",
+          "source": "Book 21.3"
+        }
+      ]
+    }
+  ]
+}

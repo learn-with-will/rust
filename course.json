@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "rust",
+  "name": "Rust Learn",
+  "subject": "Rust",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From installing Rust to the café's till program: values, ownership, structs, enums, collections and errors. Read in order.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-programs",
+      "title": "Real programs",
+      "blurb": "Split the till into a library and a command-line tool, make it generic, test it, and use the Rust toolchain the way professionals do.",
+      "level": "intermediate"
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced Rust",
+      "blurb": "Deep dives, picked as you need them: smart pointers, concurrency, async, trait objects, macros and unsafe code, then the final project.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    { "id": "concept", "label": "Concept", "hint": "What something is and why it exists", "tone": "violet" },
+    { "id": "task", "label": "How-to", "hint": "Steps to get one job done", "tone": "emerald" },
+    { "id": "build", "label": "Project", "hint": "Put a chapter together in a small project", "tone": "orange" },
+    { "id": "troubleshoot", "label": "Fix it", "hint": "A symptom, its cause and the fix", "tone": "blue" }
+  ],
+  "description": "Learn Rust step by step: ownership, structs and enums, error handling, then traits, lifetimes, testing and Cargo, and finally concurrency, async and a multithreaded server, with one running example, quizzes and progress tracking.",
+  "brand": {
+    "color": "#B7410E"
+  },
+  "home": {
+    "badge": "A clear path from your first program to fearless concurrency",
+    "searchExamples": ["Ownership", "Borrowing", "Result"],
+    "featuredLesson": "cargo-projects"
+  },
+  "codeLanguages": ["rust", "toml", "bash", "powershell", "json", "html"]
+}

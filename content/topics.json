@@ -1,0 +1,252 @@
+[
+  {
+    "id": "rust",
+    "title": "Rust",
+    "blurb": "What Rust is, how to install it, and your first Cargo project.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "rust",
+      "installing-rust",
+      "cargo-projects"
+    ]
+  },
+  {
+    "id": "basics",
+    "title": "Basics",
+    "blurb": "Variables, types, functions and control flow: the building blocks of every Rust program.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "variables-and-mutability",
+      "scalar-types",
+      "tuples-and-arrays",
+      "functions",
+      "control-flow",
+      "price-calculator"
+    ]
+  },
+  {
+    "id": "ownership",
+    "title": "Ownership",
+    "blurb": "How Rust frees memory without a garbage collector: ownership, borrowing and slices.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "stack-and-heap",
+      "ownership",
+      "references-and-borrowing",
+      "slices",
+      "borrow-checker-errors"
+    ]
+  },
+  {
+    "id": "structs-and-enums",
+    "title": "Structs and enums",
+    "blurb": "Your own types: structs with methods, enums with data, and pattern matching.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "structs",
+      "methods",
+      "enums",
+      "match",
+      "if-let-and-let-else"
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Collections",
+    "blurb": "Vectors, strings and hash maps: storing many values that can grow.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "vectors",
+      "strings",
+      "hash-maps"
+    ]
+  },
+  {
+    "id": "error-handling",
+    "title": "Error handling",
+    "blurb": "Panics for bugs, Result for everything that can go wrong, and the till project.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "panics",
+      "result-and-question-mark",
+      "cafe-till"
+    ]
+  },
+  {
+    "id": "packages-and-modules",
+    "title": "Packages and modules",
+    "blurb": "Organizing code into crates, modules and files, and using other people's crates.",
+    "order": 7,
+    "track": "real-programs",
+    "lessons": [
+      "packages-and-crates",
+      "modules-and-privacy",
+      "modules-in-files",
+      "dependencies"
+    ]
+  },
+  {
+    "id": "generics-and-traits",
+    "title": "Generics and traits",
+    "blurb": "Writing code once for many types, and describing shared behaviour.",
+    "order": 8,
+    "track": "real-programs",
+    "lessons": [
+      "generics",
+      "traits",
+      "trait-bounds",
+      "standard-traits",
+      "custom-error-types"
+    ]
+  },
+  {
+    "id": "lifetimes",
+    "title": "Lifetimes",
+    "blurb": "How the compiler proves that every reference points at live data.",
+    "order": 9,
+    "track": "real-programs",
+    "lessons": [
+      "lifetimes",
+      "lifetime-elision",
+      "lifetime-errors"
+    ]
+  },
+  {
+    "id": "closures-and-iterators",
+    "title": "Closures and iterators",
+    "blurb": "Functions as values, and processing collections step by step.",
+    "order": 10,
+    "track": "real-programs",
+    "lessons": [
+      "closures",
+      "iterators",
+      "iterator-adapters"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing",
+    "blurb": "Automated tests for the till: unit, integration and documentation tests.",
+    "order": 11,
+    "track": "real-programs",
+    "lessons": [
+      "unit-tests",
+      "integration-and-doc-tests"
+    ]
+  },
+  {
+    "id": "tooling",
+    "title": "Tooling",
+    "blurb": "Build profiles, workspaces, formatting and linting.",
+    "order": 12,
+    "track": "real-programs",
+    "lessons": [
+      "release-profiles",
+      "workspaces",
+      "rustfmt-and-clippy"
+    ]
+  },
+  {
+    "id": "command-line-programs",
+    "title": "Command-line programs",
+    "blurb": "Arguments, files, standard error and exit codes, and the café's command-line tool.",
+    "order": 13,
+    "track": "real-programs",
+    "lessons": [
+      "arguments-files-and-exit-codes",
+      "cafe-cli"
+    ]
+  },
+  {
+    "id": "smart-pointers",
+    "title": "Smart pointers",
+    "blurb": "Box, Drop, Rc, Weak and RefCell: ownership beyond one owner and one scope.",
+    "order": 14,
+    "track": "advanced",
+    "lessons": [
+      "box-and-deref",
+      "drop-trait",
+      "rc-and-weak",
+      "refcell"
+    ]
+  },
+  {
+    "id": "concurrency",
+    "title": "Concurrency",
+    "blurb": "Threads, channels and shared state, checked by the compiler.",
+    "order": 15,
+    "track": "advanced",
+    "lessons": [
+      "threads",
+      "channels",
+      "mutex-and-arc",
+      "send-and-sync"
+    ]
+  },
+  {
+    "id": "async",
+    "title": "Async",
+    "blurb": "Waiting for many things at once without a thread for each.",
+    "order": 16,
+    "track": "advanced",
+    "lessons": [
+      "futures-and-async-await",
+      "async-with-tokio",
+      "future-trait"
+    ]
+  },
+  {
+    "id": "trait-objects-and-patterns",
+    "title": "Trait objects and patterns",
+    "blurb": "Values of different types behind one trait, and every kind of pattern.",
+    "order": 17,
+    "track": "advanced",
+    "lessons": [
+      "trait-objects",
+      "patterns",
+      "state-pattern"
+    ]
+  },
+  {
+    "id": "advanced-features",
+    "title": "Advanced features",
+    "blurb": "Advanced traits and types, macros, and unsafe Rust.",
+    "order": 18,
+    "track": "advanced",
+    "lessons": [
+      "advanced-traits",
+      "advanced-types-and-functions",
+      "macros",
+      "unsafe-rust"
+    ]
+  },
+  {
+    "id": "popular-crates",
+    "title": "Popular crates",
+    "blurb": "Two crates almost every Rust program uses: Serde and Clap.",
+    "order": 19,
+    "track": "advanced",
+    "lessons": [
+      "serde",
+      "clap"
+    ]
+  },
+  {
+    "id": "final-project",
+    "title": "Final project",
+    "blurb": "A multithreaded order server for the café, built with the standard library only.",
+    "order": 20,
+    "track": "advanced",
+    "lessons": [
+      "single-threaded-server",
+      "thread-pool",
+      "cafe-order-server"
+    ]
+  }
+]

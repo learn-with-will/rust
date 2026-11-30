@@ -145,6 +145,14 @@
     "definedIn": "strings"
   },
   {
+    "term": "Clippy",
+    "aliases": [
+      "cargo clippy"
+    ],
+    "definition": "A tool with hundreds of extra checks (lints) for common mistakes and clumsy code, run with cargo clippy.",
+    "definedIn": "rustfmt-and-clippy"
+  },
+  {
     "term": "clone",
     "aliases": [],
     "definition": "Making a real copy of a value, including its heap data, by calling .clone().",
@@ -563,6 +571,15 @@
     "definedIn": "installing-rust"
   },
   {
+    "term": "lint",
+    "aliases": [
+      "lints",
+      "lint level"
+    ],
+    "definition": "A named check that warns about likely problems; its level is allow, warn, deny or forbid.",
+    "definedIn": "rustfmt-and-clippy"
+  },
+  {
     "term": "loop label",
     "aliases": [
       "label"
@@ -629,6 +646,12 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "opt-level",
+    "aliases": [],
+    "definition": "How hard the compiler optimizes: 0 in dev, 3 in release by default.",
+    "definedIn": "release-profiles"
+  },
+  {
     "term": "Option<T>",
     "aliases": [
       "Some(value)"
@@ -674,6 +697,12 @@
     "definedIn": "functions"
   },
   {
+    "term": "path dependency",
+    "aliases": [],
+    "definition": "A dependency on a local package, written name = { path = \"../name\" }.",
+    "definedIn": "workspaces"
+  },
+  {
     "term": "pattern",
     "aliases": [
       "patterns"
@@ -686,6 +715,16 @@
     "aliases": [],
     "definition": "A value that holds the address of other data in memory.",
     "definedIn": "stack-and-heap"
+  },
+  {
+    "term": "profile",
+    "aliases": [
+      "release profile",
+      "dev profile",
+      "[profile.release]"
+    ],
+    "definition": "A named set of build settings: dev by default, release with --release. Customized in a [profile.name] section.",
+    "definedIn": "release-profiles"
   },
   {
     "term": "pub keyword",
@@ -750,6 +789,14 @@
     "aliases": [],
     "definition": "A command that prints a longer explanation of an error code such as E0382, with examples.",
     "definedIn": "borrow-checker-errors"
+  },
+  {
+    "term": "rustfmt",
+    "aliases": [
+      "cargo fmt"
+    ],
+    "definition": "The standard Rust formatter, run with cargo fmt.",
+    "definedIn": "rustfmt-and-clippy"
   },
   {
     "term": "rustup",
@@ -970,6 +1017,15 @@
     ],
     "definition": "Vec<T>, a growable list of values of one type stored next to each other on the heap.",
     "definedIn": "vectors"
+  },
+  {
+    "term": "workspace",
+    "aliases": [
+      "workspaces",
+      "[workspace]"
+    ],
+    "definition": "Several packages sharing one Cargo.lock and target folder, listed under [workspace] members in a root Cargo.toml.",
+    "definedIn": "workspaces"
   },
   {
     "term": "zero-cost abstraction",

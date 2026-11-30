@@ -3138,5 +3138,235 @@
     ],
     "answer": "b",
     "explanation": "Doc tests keep documentation examples correct as the code changes."
+  },
+  {
+    "id": "to-01",
+    "topic": "tooling",
+    "lesson": "release-profiles",
+    "type": "match-pair",
+    "prompt": "Match each release-profile default to what it means.",
+    "pairs": [
+      {
+        "left": "opt-level = 3",
+        "right": "The compiler optimizes as hard as it can"
+      },
+      {
+        "left": "overflow-checks = false",
+        "right": "Integer overflow wraps around instead of panicking"
+      },
+      {
+        "left": "debug = false",
+        "right": "No debugging information in the program"
+      },
+      {
+        "left": "incremental = false",
+        "right": "No reuse of partial work from earlier builds"
+      }
+    ],
+    "explanation": "The dev profile has the opposite: opt-level 0, overflow checks, debug info and incremental builds on."
+  },
+  {
+    "id": "to-02",
+    "topic": "tooling",
+    "lesson": "release-profiles",
+    "type": "single-choice",
+    "prompt": "A u8 total of 200 + 60 is computed while the program runs. With default settings, what does cargo run --release print?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A panic: attempt to add with overflow"
+      },
+      {
+        "id": "b",
+        "text": "Total cups: 4 (the value wrapped around)"
+      },
+      {
+        "id": "c",
+        "text": "Total cups: 260"
+      },
+      {
+        "id": "d",
+        "text": "A compile error"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Release builds have overflow-checks = false by default. Set it to true in [profile.release] to panic instead."
+  },
+  {
+    "id": "to-03",
+    "topic": "tooling",
+    "lesson": "release-profiles",
+    "type": "single-choice",
+    "prompt": "Where do you measure how fast the till really is?",
+    "options": [
+      {
+        "id": "a",
+        "text": "With cargo run, the debug build"
+      },
+      {
+        "id": "b",
+        "text": "With a release build (--release), the optimized one"
+      },
+      {
+        "id": "c",
+        "text": "With cargo check"
+      },
+      {
+        "id": "d",
+        "text": "With cargo test"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Debug builds are unoptimized; their speed says little about the real program."
+  },
+  {
+    "id": "to-04",
+    "topic": "tooling",
+    "lesson": "workspaces",
+    "type": "single-choice",
+    "prompt": "cafe-cli and cafe-core are members of one workspace. How does cafe-cli use cafe-core?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automatically, because they share a workspace"
+      },
+      {
+        "id": "b",
+        "text": "With a path dependency: cafe-core = { path = \"../cafe-core\" }"
+      },
+      {
+        "id": "c",
+        "text": "By copying lib.rs into cafe-cli"
+      },
+      {
+        "id": "d",
+        "text": "With mod cafe_core;"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Members share a lock file and target folder, but each declares the members it uses as dependencies."
+  },
+  {
+    "id": "to-05",
+    "topic": "tooling",
+    "lesson": "workspaces",
+    "type": "multiple-choice",
+    "prompt": "What do all members of a workspace share? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "One Cargo.lock"
+      },
+      {
+        "id": "b",
+        "text": "One target folder"
+      },
+      {
+        "id": "c",
+        "text": "The profiles set in the root Cargo.toml"
+      },
+      {
+        "id": "d",
+        "text": "One src/main.rs"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Each member keeps its own Cargo.toml and src; dependency versions, build output and profiles are shared."
+  },
+  {
+    "id": "to-06",
+    "topic": "tooling",
+    "lesson": "workspaces",
+    "type": "fill-blank",
+    "prompt": "From the workspace root, cargo run ___ cafe-cli runs the cafe-cli member.",
+    "answer": [
+      "-p",
+      "--package"
+    ],
+    "explanation": "-p (or --package) picks one member; without it, build and test cover every member."
+  },
+  {
+    "id": "to-07",
+    "topic": "tooling",
+    "lesson": "rustfmt-and-clippy",
+    "type": "match-pair",
+    "prompt": "Match each command to what it does.",
+    "pairs": [
+      {
+        "left": "cargo fmt",
+        "right": "Rewrites the code in the standard style"
+      },
+      {
+        "left": "cargo fmt --check",
+        "right": "Only reports what would change"
+      },
+      {
+        "left": "cargo clippy",
+        "right": "Runs extra lints for mistakes and clumsy code"
+      },
+      {
+        "left": "cargo clippy -- -D warnings",
+        "right": "Fails if there is any warning"
+      }
+    ],
+    "explanation": "Both tools come with the default rustup installation."
+  },
+  {
+    "id": "to-08",
+    "topic": "tooling",
+    "lesson": "rustfmt-and-clippy",
+    "type": "single-choice",
+    "prompt": "What's the difference between #[allow(lint)] and #[expect(lint)]?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None"
+      },
+      {
+        "id": "b",
+        "text": "expect also warns when the lint stops firing, so the exception doesn't outlive its reason"
+      },
+      {
+        "id": "c",
+        "text": "expect turns the warning into an error"
+      },
+      {
+        "id": "d",
+        "text": "allow only works for Clippy lints"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An unfulfilled expectation produces the unfulfilled_lint_expectations warning. #[expect] is stable since Rust 1.81."
+  },
+  {
+    "id": "to-09",
+    "topic": "tooling",
+    "lesson": "rustfmt-and-clippy",
+    "type": "single-choice",
+    "prompt": "Clippy warns: writing &Vec instead of &[_]. What does it suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take a slice, &[String], which accepts more callers"
+      },
+      {
+        "id": "b",
+        "text": "Clone the vector"
+      },
+      {
+        "id": "c",
+        "text": "Use an array"
+      },
+      {
+        "id": "d",
+        "text": "Return a Vec"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The same advice as lesson 3.4: functions that only read should take slices."
   }
 ]

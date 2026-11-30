@@ -136,9 +136,9 @@ _Build profiles, workspaces, formatting and linting._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 12.1 | **Release profiles** | `release-profiles` | Concept | dev and release; cargo build --release; opt-level; overflow checks; [profile.*]. | Book 14.1; Cargo Book: profiles | ⬜ |
-| 12.2 | **Workspaces** | `workspaces` | How-to | cafe-core, cafe-cli and cafe-server in one workspace; one Cargo.lock and target/; path dependencies; cargo install. | Book 14.3, 14.4 | ⬜ |
-| 12.3 | **rustfmt and Clippy** | `rustfmt-and-clippy` | How-to | cargo fmt; cargo clippy and lints; fixing real warnings; allowing a lint on purpose; rust-analyzer. | Book App. D; Clippy docs; rustc book: lints | ⬜ |
+| 12.1 | **Release profiles** | `release-profiles` | Concept | dev and release; cargo build --release; opt-level; overflow checks; [profile.*]. | Book 14.1; Cargo Book: profiles | ✅ |
+| 12.2 | **Workspaces** | `workspaces` | How-to | cafe-core, cafe-cli and cafe-server in one workspace; one Cargo.lock and target/; path dependencies; cargo install. | Book 14.3, 14.4 | ✅ |
+| 12.3 | **rustfmt and Clippy** | `rustfmt-and-clippy` | How-to | cargo fmt; cargo clippy and lints; fixing real warnings; allowing a lint on purpose; rust-analyzer. | Book App. D; Clippy docs; rustc book: lints | ✅ |
 
 ### 13. Command-line programs
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 42 written.
+**20 chapters, 70 lessons**, 45 written.

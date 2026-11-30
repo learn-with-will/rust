@@ -3,7 +3,7 @@ slug: traits
 title: "Traits"
 topic: generics-and-traits
 kind: concept
-summary: "Describe shared behaviour with a trait: a Priced trait for menu items and combos, required and default methods, and the rule about whose traits you may implement."
+summary: "Describe shared behaviour with a trait: a Priced trait for menu items and combos, required and default methods, and whose traits you may implement."
 goal: "Define a trait, implement it for several types, write and override default methods, and explain the orphan rule."
 requires: [generics, methods]
 api: ["trait", "impl Trait for Type", "default method"]

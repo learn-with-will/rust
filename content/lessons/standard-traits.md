@@ -3,7 +3,7 @@ slug: standard-traits
 title: "Standard library traits"
 topic: generics-and-traits
 kind: concept
-summary: "The traits every Rust type meets: Display for printing, Debug, Clone and Copy, comparing and sorting, Hash, Default, and From/Into, and which ones derive can write."
+summary: "The traits every Rust type meets: Display, Debug, Clone and Copy, comparing and sorting, Hash, Default, From/Into, and which ones derive can write."
 goal: "Implement Display, derive Debug, Clone, Copy, PartialEq, Ord, Hash and Default, choose Clone or Copy, and convert values with From and Into."
 requires: [trait-bounds, structs, hash-maps]
 api: ["impl fmt::Display", "#[derive(...)]", "From / Into"]
@@ -67,8 +67,6 @@ derive `Display`, because only you know how your type should look to a customer.
 
 ```rust
 // src/main.rs
-use std::collections::HashMap;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
 struct Cents(u32);
 
@@ -88,7 +86,7 @@ fn main() {
     println!("{a:?} {b:?} equal: {}", a == b);
     println!("{:?} {}", Cents::default(), Size::Small < Size::Medium);
 
-    let mut sold = HashMap::new();
+    let mut sold = std::collections::HashMap::new();
     sold.insert(Size::Large, 2);
     sold.insert(Size::Large, 3);
     println!("{sold:?}");

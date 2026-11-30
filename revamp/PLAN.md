@@ -32,6 +32,15 @@ comes from a real run (decision 1 in §7).
   block compiled and run with 1.100.1, and every output and error block matches the run
   (`check_lesson.py`). Both pages have no sideways scroll at 375 px. `validate` reports only the
   missing quiz (written per chapter in step 3).
+- **Track 1 written (2026-11-30, "Continue Track 1"):** chapters 1–6, 25 lessons, 69 quiz questions,
+  about 100 glossary terms, one commit per chapter. `validate` passes; all 25 pages fit at 375 px
+  (one table in 1.1 narrowed). Every `// src/main.rs` block re-run by `rust-lab/check_lesson.py`,
+  which now also fails on compiler warnings the lesson doesn't show and ignores panic thread ids.
+  The two projects are lab programs (`rust-lab/price-calculator`, `rust-lab/cafe-till`), rustfmt- and
+  Clippy-clean, run with typed input; lesson code is generated from / compared with those files.
+  Learned while writing: the derived `Debug` doesn't count as reading a field (dead-code warning,
+  now taught in 4.1); rustc widens the error gutter when a message reaches line 10+; lesson 6.2
+  delivers the "ask again" loop promised in 2.6. Waiting at step 4 (check-in).
 - **Shell note:** a sequence diagram's minimum width is 9 rem per actor + 3 rem, so a 3-actor
   diagram (480 px) scrolls inside its own box on a phone (302 px column). Same in the Docker course;
   a shell change, if wanted, goes on its own branch.

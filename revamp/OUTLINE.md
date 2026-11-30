@@ -60,9 +60,9 @@ _Vectors, strings and hash maps: storing many values that can grow._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 5.1 | **Vectors** | `vectors` | Concept | Vec<T>; vec!, push, [i] vs. get; looping with & and &mut; why pushing while holding a reference is refused; an enum for mixed values. | Book 8.1 | ⬜ |
-| 5.2 | **Strings** | `strings` | Concept | String vs. &str; push_str, +, format!; UTF-8 (Café = 4 characters, 5 bytes); no indexing; chars() and bytes(); slicing inside a character panics. | Book 8.2; std String | ⬜ |
-| 5.3 | **Hash maps** | `hash-maps` | Concept | HashMap for stock; insert, get, the entry API; ownership of keys and values; iteration order is not fixed. | Book 8.3; std HashMap | ⬜ |
+| 5.1 | **Vectors** | `vectors` | Concept | Vec<T>; vec!, push, [i] vs. get; looping with & and &mut; why pushing while holding a reference is refused; an enum for mixed values. | Book 8.1 | ✅ |
+| 5.2 | **Strings** | `strings` | Concept | String vs. &str; push_str, +, format!; UTF-8 (Café = 4 characters, 5 bytes); no indexing; chars() and bytes(); slicing inside a character panics. | Book 8.2; std String | ✅ |
+| 5.3 | **Hash maps** | `hash-maps` | Concept | HashMap for stock; insert, get, the entry API; ownership of keys and values; iteration order is not fixed. | Book 8.3; std HashMap | ✅ |
 
 ### 6. Error handling
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 19 written.
+**20 chapters, 70 lessons**, 22 written.

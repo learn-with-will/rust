@@ -50,6 +50,12 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "BTreeMap",
+    "aliases": [],
+    "definition": "A map from the standard library that keeps its keys in sorted order.",
+    "definedIn": "hash-maps"
+  },
+  {
     "term": "Cargo",
     "aliases": [
       "cargo"
@@ -76,6 +82,12 @@
     ],
     "definition": "One Unicode character in single quotes, such as 'M' or 'é'. Always 4 bytes.",
     "definedIn": "scalar-types"
+  },
+  {
+    "term": "chars()",
+    "aliases": [],
+    "definition": "A String method that goes through the text one char at a time.",
+    "definedIn": "strings"
   },
   {
     "term": "clone",
@@ -123,6 +135,15 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "dereference",
+    "aliases": [
+      "dereferencing",
+      "*"
+    ],
+    "definition": "Reaching the value a reference points to with *, as in *price += 20.",
+    "definedIn": "vectors"
+  },
+  {
     "term": "destructuring",
     "aliases": [],
     "definition": "Splitting a compound value into separate variables by its shape, as in let (name, price) = latte;.",
@@ -143,6 +164,15 @@
     ],
     "definition": "A set of language rules a project opts in to in Cargo.toml: 2015, 2018, 2021 or 2024.",
     "definedIn": "rust"
+  },
+  {
+    "term": "entry API",
+    "aliases": [
+      "entry",
+      "or_insert"
+    ],
+    "definition": "map.entry(key).or_insert(start): returns a mutable reference to the value, inserting start if the key is missing.",
+    "definedIn": "hash-maps"
   },
   {
     "term": "enum",
@@ -185,12 +215,27 @@
     "definedIn": "scalar-types"
   },
   {
+    "term": "format!",
+    "aliases": [],
+    "definition": "A macro that builds a String the way println! prints, taking its arguments by reference.",
+    "definedIn": "strings"
+  },
+  {
     "term": "garbage collector",
     "aliases": [
       "garbage collection"
     ],
     "definition": "A helper that runs alongside a program and frees memory nobody uses any more. Rust doesn't have one.",
     "definedIn": "rust"
+  },
+  {
+    "term": "hash map",
+    "aliases": [
+      "HashMap",
+      "HashMap<K, V>"
+    ],
+    "definition": "HashMap<K, V>, a collection that stores values under keys and finds a value from its key quickly.",
+    "definedIn": "hash-maps"
   },
   {
     "term": "heap",
@@ -511,6 +556,12 @@
     "definedIn": "tuples-and-arrays"
   },
   {
+    "term": "UTF-8",
+    "aliases": [],
+    "definition": "The standard way to store Unicode text as bytes; a character takes 1 to 4 bytes. Rust strings are always UTF-8.",
+    "definedIn": "strings"
+  },
+  {
     "term": "variable",
     "aliases": [
       "binding",
@@ -526,5 +577,15 @@
     ],
     "definition": "One of the possible values of an enum, such as Size::Large, possibly carrying data.",
     "definedIn": "enums"
+  },
+  {
+    "term": "vector",
+    "aliases": [
+      "Vec",
+      "Vec<T>",
+      "vec!"
+    ],
+    "definition": "Vec<T>, a growable list of values of one type stored next to each other on the heap.",
+    "definedIn": "vectors"
   }
 ]

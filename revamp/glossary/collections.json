@@ -1,0 +1,10 @@
+[
+  {"term": "vector", "aliases": ["Vec", "Vec<T>", "vec!"], "definition": "Vec<T>, a growable list of values of one type stored next to each other on the heap.", "definedIn": "vectors"},
+  {"term": "dereference", "aliases": ["dereferencing", "*"], "definition": "Reaching the value a reference points to with *, as in *price += 20.", "definedIn": "vectors"},
+  {"term": "UTF-8", "aliases": [], "definition": "The standard way to store Unicode text as bytes; a character takes 1 to 4 bytes. Rust strings are always UTF-8.", "definedIn": "strings"},
+  {"term": "format!", "aliases": [], "definition": "A macro that builds a String the way println! prints, taking its arguments by reference.", "definedIn": "strings"},
+  {"term": "chars()", "aliases": [], "definition": "A String method that goes through the text one char at a time.", "definedIn": "strings"},
+  {"term": "hash map", "aliases": ["HashMap", "HashMap<K, V>"], "definition": "HashMap<K, V>, a collection that stores values under keys and finds a value from its key quickly.", "definedIn": "hash-maps"},
+  {"term": "entry API", "aliases": ["entry", "or_insert"], "definition": "map.entry(key).or_insert(start): returns a mutable reference to the value, inserting start if the key is missing.", "definedIn": "hash-maps"},
+  {"term": "BTreeMap", "aliases": [], "definition": "A map from the standard library that keeps its keys in sorted order.", "definedIn": "hash-maps"}
+]

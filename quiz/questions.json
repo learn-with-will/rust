@@ -1285,5 +1285,274 @@
       "b"
     ],
     "explanation": "Let chains became stable in Rust 1.88 and only work in the 2024 edition, which cargo new uses."
+  },
+  {
+    "id": "co-01",
+    "topic": "collections",
+    "lesson": "vectors",
+    "type": "single-choice",
+    "prompt": "A customer asks about line 6 of a 3-line order. Which read lets the till answer politely instead of crashing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "order[5]"
+      },
+      {
+        "id": "b",
+        "text": "order.get(5), which returns None"
+      },
+      {
+        "id": "c",
+        "text": "order.pop()"
+      },
+      {
+        "id": "d",
+        "text": "order[6]"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Indexing with [i] panics on a bad index; get returns an Option, so the None case can be handled."
+  },
+  {
+    "id": "co-02",
+    "topic": "collections",
+    "lesson": "vectors",
+    "type": "single-choice",
+    "prompt": "Why is push refused while let first = &order[0]; is still in use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vectors can't grow after a reference is taken, ever"
+      },
+      {
+        "id": "b",
+        "text": "push may move all values to a bigger heap block, leaving first pointing at freed memory"
+      },
+      {
+        "id": "c",
+        "text": "push only works on empty vectors"
+      },
+      {
+        "id": "d",
+        "text": "first must be declared mut"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A vector keeps its values next to each other and may reallocate when it grows. The borrowing rules prevent the dangling reference."
+  },
+  {
+    "id": "co-03",
+    "topic": "collections",
+    "lesson": "vectors",
+    "type": "single-choice",
+    "prompt": "How do you raise every price in a Vec by 20 cents in a for loop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "for price in prices { price += 20; }"
+      },
+      {
+        "id": "b",
+        "text": "for price in &prices { price += 20; }"
+      },
+      {
+        "id": "c",
+        "text": "for price in &mut prices { *price += 20; }"
+      },
+      {
+        "id": "d",
+        "text": "Vectors can't be changed in a loop"
+      }
+    ],
+    "answer": "c",
+    "explanation": "&mut prices gives a mutable reference to each value, and * reaches the value it points to."
+  },
+  {
+    "id": "co-04",
+    "topic": "collections",
+    "lesson": "vectors",
+    "type": "single-choice",
+    "prompt": "An order holds drinks with cup counts, food and notes. How can one Vec store all three?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It can't: a Vec holds one type"
+      },
+      {
+        "id": "b",
+        "text": "Wrap them in an enum with one variant per kind of line"
+      },
+      {
+        "id": "c",
+        "text": "Store them all as numbers"
+      },
+      {
+        "id": "d",
+        "text": "Use three nested vectors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The vector then holds one type, the enum, and a match handles each kind of line."
+  },
+  {
+    "id": "co-05",
+    "topic": "collections",
+    "lesson": "strings",
+    "type": "single-choice",
+    "prompt": "What does String::from(\"Café\").len() return?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't compile"
+      }
+    ],
+    "answer": "b",
+    "explanation": "len() counts bytes in UTF-8: C, a, f take one byte each and é takes two. chars().count() gives 4."
+  },
+  {
+    "id": "co-06",
+    "topic": "collections",
+    "lesson": "strings",
+    "type": "single-choice",
+    "prompt": "Why doesn't let first = name[0]; compile for a String?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Strings are immutable"
+      },
+      {
+        "id": "b",
+        "text": "In UTF-8 it's unclear whether position 0 means a byte or a character, so Rust refuses to guess"
+      },
+      {
+        "id": "c",
+        "text": "Indexes start at 1 for strings"
+      },
+      {
+        "id": "d",
+        "text": "name must be a &str"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Use chars().nth(0) for the first character or bytes().nth(0) for the first byte."
+  },
+  {
+    "id": "co-07",
+    "topic": "collections",
+    "lesson": "strings",
+    "type": "single-choice",
+    "prompt": "let line = header + &receipt; Which variable can't be used afterwards?",
+    "options": [
+      {
+        "id": "a",
+        "text": "receipt"
+      },
+      {
+        "id": "b",
+        "text": "header"
+      },
+      {
+        "id": "c",
+        "text": "line"
+      },
+      {
+        "id": "d",
+        "text": "Both header and receipt"
+      }
+    ],
+    "answer": "b",
+    "explanation": "+ takes the left String by value (it reuses its memory) and only borrows the right side. format! moves nothing."
+  },
+  {
+    "id": "co-08",
+    "topic": "collections",
+    "lesson": "hash-maps",
+    "type": "single-choice",
+    "prompt": "Which line counts a sale of item in counts: HashMap<&str, i32>, adding the item if it's new?",
+    "options": [
+      {
+        "id": "a",
+        "text": "*counts.entry(item).or_insert(0) += 1;"
+      },
+      {
+        "id": "b",
+        "text": "counts[item] += 1;"
+      },
+      {
+        "id": "c",
+        "text": "counts.insert(item, 1);"
+      },
+      {
+        "id": "d",
+        "text": "counts.get(item) + 1;"
+      }
+    ],
+    "answer": "a",
+    "explanation": "entry(item).or_insert(0) creates the entry if needed and returns a mutable reference to the count."
+  },
+  {
+    "id": "co-09",
+    "topic": "collections",
+    "lesson": "hash-maps",
+    "type": "single-choice",
+    "prompt": "You print every entry of a HashMap twice, in two runs of the program. What can you expect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Insertion order every time"
+      },
+      {
+        "id": "b",
+        "text": "Alphabetical order"
+      },
+      {
+        "id": "c",
+        "text": "An unspecified order that may differ between runs"
+      },
+      {
+        "id": "d",
+        "text": "The order of the values"
+      }
+    ],
+    "answer": "c",
+    "explanation": "HashMap uses a randomly seeded hash by default. Sort the keys, or use BTreeMap, when order matters."
+  },
+  {
+    "id": "co-10",
+    "topic": "collections",
+    "lesson": "hash-maps",
+    "type": "match-pair",
+    "prompt": "Match each HashMap operation to what it does.",
+    "pairs": [
+      {
+        "left": "insert(k, v)",
+        "right": "Adds the entry, or replaces the old value"
+      },
+      {
+        "left": "get(&k)",
+        "right": "Returns Some(&value) or None"
+      },
+      {
+        "left": "map[k]",
+        "right": "Returns the value or panics if the key is missing"
+      },
+      {
+        "left": "entry(k).or_insert(v)",
+        "right": "Returns a mutable reference, inserting v first if needed"
+      }
+    ],
+    "explanation": "Prefer get and entry where a key may be missing; map[k] is for keys that must exist."
   }
 ]

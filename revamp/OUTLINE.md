@@ -36,11 +36,11 @@ _How Rust frees memory without a garbage collector: ownership, borrowing and sli
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 3.1 | **The stack and the heap** | `stack-and-heap` | Concept | Why a language must decide when memory is freed; stack and heap in plain words; String vs. a string literal. | Book 4.1 | ⬜ |
+| 3.1 | **The stack and the heap** | `stack-and-heap` | Concept | Why a language must decide when memory is freed; stack and heap in plain words; String vs. a string literal. | Book 4.1 | ✅ |
 | 3.2 | **Ownership** | `ownership` | Concept | The three ownership rules; scope and dropping; moves and the borrow-of-moved-value error; clone; Copy types; ownership through function calls. | Book 4.1 | ✅ |
-| 3.3 | **References and borrowing** | `references-and-borrowing` | Concept | & and &mut; many readers or one writer; the bug this prevents; dangling references refused at compile time. | Book 4.2 | ⬜ |
-| 3.4 | **Slices** | `slices` | Concept | A view into part of a collection; &str and &[T]; ranges count bytes; why functions take &str. | Book 4.3 | ⬜ |
-| 3.5 | **Borrow checker errors** | `borrow-checker-errors` | Fix it | Reading a Rust error; use after move, mutable borrow while reading, two mutable borrows, returning a reference to a local, assigning twice. | Book 4; Compiler Error Index | ⬜ |
+| 3.3 | **References and borrowing** | `references-and-borrowing` | Concept | & and &mut; many readers or one writer; the bug this prevents; dangling references refused at compile time. | Book 4.2 | ✅ |
+| 3.4 | **Slices** | `slices` | Concept | A view into part of a collection; &str and &[T]; ranges count bytes; why functions take &str. | Book 4.3 | ✅ |
+| 3.5 | **Borrow checker errors** | `borrow-checker-errors` | Fix it | Reading a Rust error; use after move, mutable borrow while reading, two mutable borrows, returning a reference to a local, assigning twice. | Book 4; Compiler Error Index | ✅ |
 
 ### 4. Structs and enums
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 10 written.
+**20 chapters, 70 lessons**, 14 written.

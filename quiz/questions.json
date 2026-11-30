@@ -677,5 +677,288 @@
     ],
     "answer": "b",
     "explanation": "parse can produce many types. Rust infers the one needed from where the result is used: here the function returns a u32."
+  },
+  {
+    "id": "ow-01",
+    "topic": "ownership",
+    "lesson": "stack-and-heap",
+    "type": "single-choice",
+    "prompt": "Why can't a customer's order text be stored directly on the stack?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The stack only holds numbers"
+      },
+      {
+        "id": "b",
+        "text": "Its length is only known while the program runs, and stack values need a size known when compiling"
+      },
+      {
+        "id": "c",
+        "text": "The stack is too slow for text"
+      },
+      {
+        "id": "d",
+        "text": "Text is always stored in the program file"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Everything on the stack has a fixed, known size. Text that can grow goes on the heap; the String on the stack keeps a pointer, length and capacity."
+  },
+  {
+    "id": "ow-02",
+    "topic": "ownership",
+    "lesson": "stack-and-heap",
+    "type": "match-pair",
+    "prompt": "Match each part of a String to where it lives.",
+    "pairs": [
+      {
+        "left": "The pointer",
+        "right": "On the stack"
+      },
+      {
+        "left": "The length and capacity",
+        "right": "On the stack, next to the pointer"
+      },
+      {
+        "left": "The text itself",
+        "right": "On the heap"
+      },
+      {
+        "left": "The text of a string literal",
+        "right": "Inside the program file"
+      }
+    ],
+    "explanation": "A String is a small fixed-size handle on the stack pointing to its text on the heap. A literal's text is built into the program."
+  },
+  {
+    "id": "ow-03",
+    "topic": "ownership",
+    "lesson": "ownership",
+    "type": "multiple-choice",
+    "prompt": "Which are Rust's ownership rules? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each value has an owner"
+      },
+      {
+        "id": "b",
+        "text": "There is only one owner at a time"
+      },
+      {
+        "id": "c",
+        "text": "When the owner goes out of scope, the value is dropped"
+      },
+      {
+        "id": "d",
+        "text": "A garbage collector frees values nobody owns"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The three rules are checked by the compiler; Rust has no garbage collector."
+  },
+  {
+    "id": "ow-04",
+    "topic": "ownership",
+    "lesson": "ownership",
+    "type": "single-choice",
+    "prompt": "let order1 = String::from(\"flat white\"); let order2 = order1; What happens to the text on the heap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is copied, so both variables own a copy"
+      },
+      {
+        "id": "b",
+        "text": "Nothing is copied: ownership moves to order2 and order1 can't be used"
+      },
+      {
+        "id": "c",
+        "text": "It is freed immediately"
+      },
+      {
+        "id": "d",
+        "text": "Both variables own the same text"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only the pointer, length and capacity are copied, and order1 is treated as moved, so the text is freed exactly once."
+  },
+  {
+    "id": "ow-05",
+    "topic": "ownership",
+    "lesson": "ownership",
+    "type": "single-choice",
+    "prompt": "let price1: u32 = 340; let price2 = price1; Can price1 still be used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, it was moved"
+      },
+      {
+        "id": "b",
+        "text": "Yes: u32 is a Copy type, so the value is copied"
+      },
+      {
+        "id": "c",
+        "text": "Only after calling clone"
+      },
+      {
+        "id": "d",
+        "text": "Only inside a block"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Simple fixed-size types like integers, floats, bool and char are Copy: assignment copies them and both stay valid."
+  },
+  {
+    "id": "ow-06",
+    "topic": "ownership",
+    "lesson": "references-and-borrowing",
+    "type": "single-choice",
+    "prompt": "Which combination of references to one value can be in use at the same time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One &mut and several &"
+      },
+      {
+        "id": "b",
+        "text": "Two &mut"
+      },
+      {
+        "id": "c",
+        "text": "Any number of &, or exactly one &mut"
+      },
+      {
+        "id": "d",
+        "text": "Only one reference of any kind"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Many readers or one writer, never both. That's what stops code from changing a value while other code reads it."
+  },
+  {
+    "id": "ow-07",
+    "topic": "ownership",
+    "lesson": "references-and-borrowing",
+    "type": "single-choice",
+    "prompt": "let receipt = &order; println!(\"{receipt}\"); let till = &mut order; Does this compile (order is mut)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: receipt's borrow ends at its last use, before till starts"
+      },
+      {
+        "id": "b",
+        "text": "No: a & and a &mut can never exist in one function"
+      },
+      {
+        "id": "c",
+        "text": "No: receipt lives until the end of main"
+      },
+      {
+        "id": "d",
+        "text": "Only in a release build"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A borrow lasts until the reference is last used. Read first, then write, is fine."
+  },
+  {
+    "id": "ow-08",
+    "topic": "ownership",
+    "lesson": "slices",
+    "type": "single-choice",
+    "prompt": "Why does &name[0..4] panic when name is \"Café au lait\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Slices can't start at 0"
+      },
+      {
+        "id": "b",
+        "text": "Positions count bytes, and byte 4 is in the middle of the two-byte é"
+      },
+      {
+        "id": "c",
+        "text": "The text is too short"
+      },
+      {
+        "id": "d",
+        "text": "String slices only work on literals"
+      }
+    ],
+    "answer": "b",
+    "explanation": "String ranges are byte positions. é takes bytes 3 and 4, so ending at 4 would cut it in half; &name[0..5] gives Café."
+  },
+  {
+    "id": "ow-09",
+    "topic": "ownership",
+    "lesson": "slices",
+    "type": "single-choice",
+    "prompt": "Which parameter type lets a function accept a String, part of a String, and a string literal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "String"
+      },
+      {
+        "id": "b",
+        "text": "&String"
+      },
+      {
+        "id": "c",
+        "text": "&str"
+      },
+      {
+        "id": "d",
+        "text": "char"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A &String converts to &str automatically, slices and literals already are &str, so &str accepts all of them."
+  },
+  {
+    "id": "ow-10",
+    "topic": "ownership",
+    "lesson": "borrow-checker-errors",
+    "type": "match-pair",
+    "prompt": "Match each error to its usual fix.",
+    "pairs": [
+      {
+        "left": "E0382 use of moved value",
+        "right": "Borrow with & instead of moving"
+      },
+      {
+        "left": "E0596 not declared as mutable",
+        "right": "Add mut to the let"
+      },
+      {
+        "left": "E0515 reference to a local variable",
+        "right": "Return the owned value"
+      },
+      {
+        "left": "E0499 two mutable borrows",
+        "right": "Use one after the other"
+      }
+    ],
+    "explanation": "Most ownership errors are fixed by asking whether the code needs to read, change or own the value."
+  },
+  {
+    "id": "ow-11",
+    "topic": "ownership",
+    "lesson": "borrow-checker-errors",
+    "type": "fill-blank",
+    "prompt": "To read a longer explanation of error E0382, run rustc ___ E0382.",
+    "answer": [
+      "--explain"
+    ],
+    "explanation": "rustc --explain prints a description of any error code with examples of the error and its fix."
   }
 ]

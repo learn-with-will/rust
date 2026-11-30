@@ -1,0 +1,20 @@
+[
+  {"term": "stack", "aliases": [], "definition": "An area of memory where values are added and removed last-in, first-out. Fast, but values need a size known when compiling.", "definedIn": "stack-and-heap"},
+  {"term": "heap", "aliases": [], "definition": "An area of memory that gives out blocks of any size while the program runs, returning a pointer to each.", "definedIn": "stack-and-heap"},
+  {"term": "pointer", "aliases": [], "definition": "A value that holds the address of other data in memory.", "definedIn": "stack-and-heap"},
+  {"term": "String", "aliases": [], "definition": "Rust's growable text type: a pointer, length and capacity on the stack, with the text on the heap.", "definedIn": "stack-and-heap"},
+  {"term": "string literal", "aliases": [], "definition": "Text in double quotes in the code, stored inside the program file. Its type is &str and it can't change.", "definedIn": "stack-and-heap"},
+  {"term": "ownership", "aliases": ["owner"], "definition": "Rust's rules: each value has one owner, and the value is dropped when its owner goes out of scope. Checked by the compiler.", "definedIn": "ownership"},
+  {"term": "scope", "aliases": [], "definition": "The part of a program where a variable is valid: from its let to the end of the enclosing block.", "definedIn": "ownership"},
+  {"term": "move", "aliases": ["moved"], "definition": "Handing ownership of a value to another variable or function; the old variable can't be used afterwards.", "definedIn": "ownership"},
+  {"term": "drop", "aliases": ["dropped"], "definition": "Freeing a value when its owner goes out of scope. Rust does it automatically at the closing bracket.", "definedIn": "ownership"},
+  {"term": "clone", "aliases": [], "definition": "Making a real copy of a value, including its heap data, by calling .clone().", "definedIn": "ownership"},
+  {"term": "Copy", "aliases": ["Copy type"], "definition": "Types such as integers, floats, bool and char that are copied, not moved, when assigned or passed.", "definedIn": "ownership"},
+  {"term": "reference", "aliases": ["&", "borrow", "borrowing"], "definition": "A value that points to another value without owning it, written &value. Creating one is borrowing.", "definedIn": "references-and-borrowing"},
+  {"term": "mutable reference", "aliases": ["&mut"], "definition": "A reference that may change the value it points to, written &mut value. Only one may be in use at a time.", "definedIn": "references-and-borrowing"},
+  {"term": "borrow checker", "aliases": [], "definition": "The part of the compiler that checks the borrowing rules: many readers or one writer, and no reference outliving its value.", "definedIn": "references-and-borrowing"},
+  {"term": "dangling reference", "aliases": [], "definition": "A reference to memory that has been freed. Rust refuses to compile code that would create one.", "definedIn": "references-and-borrowing"},
+  {"term": "slice", "aliases": ["&[T]"], "definition": "A reference to a run of elements in a collection, such as &prices[0..3]. It owns nothing.", "definedIn": "slices"},
+  {"term": "&str", "aliases": ["string slice", "str"], "definition": "A string slice: a reference to UTF-8 text. String literals are &str.", "definedIn": "slices"},
+  {"term": "rustc --explain", "aliases": [], "definition": "The code in an error message, such as E0382. rustc --explain with the code prints a longer explanation.", "definedIn": "borrow-checker-errors"}
+]

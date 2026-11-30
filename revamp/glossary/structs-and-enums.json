@@ -1,0 +1,22 @@
+[
+  {"term": "struct", "aliases": ["structs"], "definition": "A type you define that groups named fields, such as MenuItem with name and price_cents.", "definedIn": "structs"},
+  {"term": "field", "aliases": ["fields"], "definition": "One named value inside a struct (or a struct-like enum variant), read with a dot: latte.name.", "definedIn": "structs"},
+  {"term": "instance", "aliases": [], "definition": "One value created from a struct definition, giving every field a value.", "definedIn": "structs"},
+  {"term": "struct update syntax", "aliases": ["..other"], "definition": "Filling the remaining fields of a new instance from another with ..other. It moves the fields it takes.", "definedIn": "structs"},
+  {"term": "tuple struct", "aliases": [], "definition": "A struct with a name but unnamed fields, such as struct Cents(u32); read with .0.", "definedIn": "structs"},
+  {"term": "attribute", "aliases": ["#[derive(Debug)]", "derive"], "definition": "An annotation in #[...] that gives the compiler extra instructions, such as #[derive(Debug)].", "definedIn": "structs"},
+  {"term": "compiler warning", "aliases": ["warning", "dead_code"], "definition": "A message about code that compiles but is probably a mistake, such as a field that is never read.", "definedIn": "structs"},
+  {"term": "method", "aliases": ["methods"], "definition": "A function defined in an impl block whose first parameter is self, called with a dot.", "definedIn": "methods"},
+  {"term": "impl block", "aliases": ["impl"], "definition": "The block impl Type { ... } that holds the methods and associated functions of a type.", "definedIn": "methods"},
+  {"term": "self", "aliases": ["&self", "&mut self", "Self"], "definition": "The value a method was called on. Self (capital S) is the type the impl block is for.", "definedIn": "methods"},
+  {"term": "associated function", "aliases": [], "definition": "A function in an impl block without self, called on the type with ::, such as MenuItem::new.", "definedIn": "methods"},
+  {"term": "enum", "aliases": ["enums"], "definition": "A type whose value is exactly one of a listed set of variants.", "definedIn": "enums"},
+  {"term": "variant", "aliases": ["variants"], "definition": "One of the possible values of an enum, such as Size::Large, possibly carrying data.", "definedIn": "enums"},
+  {"term": "Option", "aliases": ["Some", "None", "Option<T>"], "definition": "The standard enum for a value that may be missing: Some(value) or None. Rust has no null.", "definedIn": "enums"},
+  {"term": "match", "aliases": [], "definition": "An expression that compares a value against patterns and runs the first arm that fits. It must cover every case.", "definedIn": "match"},
+  {"term": "pattern", "aliases": ["patterns"], "definition": "A shape a value is compared against, such as Some(price) or Size::Large, which can bind parts to names.", "definedIn": "match"},
+  {"term": "exhaustive", "aliases": ["non-exhaustive"], "definition": "Covering every possible value. A match must be exhaustive or it doesn't compile (E0004).", "definedIn": "match"},
+  {"term": "if let", "aliases": [], "definition": "Runs a block only if a value fits one pattern: if let Some(price) = find_price(name) { ... }.", "definedIn": "if-let-and-let-else"},
+  {"term": "let else", "aliases": ["let ... else"], "definition": "Unpacks a value with a pattern for the rest of the function, or runs an else block that must leave.", "definedIn": "if-let-and-let-else"},
+  {"term": "let chains", "aliases": ["let chain"], "definition": "if let patterns and conditions joined with &&. Rust 1.88+ and the 2024 edition.", "definedIn": "if-let-and-let-else"}
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "se-01", "topic": "structs-and-enums", "lesson": "structs", "type": "single-choice",
+    "prompt": "You want to change tea.price_cents. What must be true?",
+    "options": [
+      {"id": "a", "text": "Only the price_cents field must be declared mut"},
+      {"id": "b", "text": "The whole instance must be declared with let mut"},
+      {"id": "c", "text": "The struct must derive Debug"},
+      {"id": "d", "text": "Fields can never be changed after creation"}
+    ],
+    "answer": "b",
+    "explanation": "Rust has no mutable single fields: let mut tea makes every field changeable."
+  },
+  {
+    "id": "se-02", "topic": "structs-and-enums", "lesson": "structs", "type": "single-choice",
+    "prompt": "let iced = MenuItem { name: String::from(\"Iced latte\"), ..latte }; takes only a u32 and a bool from latte. Can latte still be used?",
+    "options": [
+      {"id": "a", "text": "Yes: the fields taken are Copy, and latte keeps its own name"},
+      {"id": "b", "text": "No: update syntax always moves the whole instance"},
+      {"id": "c", "text": "Only latte.name can be used"},
+      {"id": "d", "text": "No: the struct must be cloned first"}
+    ],
+    "answer": "a",
+    "explanation": "..latte works like an assignment field by field. Copy fields are copied; only a String field taken from latte would move."
+  },
+  {
+    "id": "se-03", "topic": "structs-and-enums", "lesson": "structs", "type": "match-pair",
+    "prompt": "Match each way of printing to what it does.",
+    "pairs": [
+      {"left": "{:?}", "right": "Debug output on one line"},
+      {"left": "{:#?}", "right": "Debug output, one field per line"},
+      {"left": "dbg!(x)", "right": "Prints file, line, expression and value, then returns the value"},
+      {"left": "#[derive(Debug)]", "right": "Asks the compiler to write the Debug printing code"}
+    ],
+    "explanation": "These are for programmers checking values; customer-facing {} printing needs Display (lesson 8.4)."
+  },
+  {
+    "id": "se-04", "topic": "structs-and-enums", "lesson": "methods", "type": "match-pair",
+    "prompt": "Match each first parameter to what the method may do.",
+    "pairs": [
+      {"left": "&self", "right": "Read the value; the caller keeps it"},
+      {"left": "&mut self", "right": "Change the value; the caller keeps it"},
+      {"left": "self", "right": "Take ownership; the caller can't use it afterwards"},
+      {"left": "no self", "right": "An associated function, called as Type::name"}
+    ],
+    "explanation": "The first parameter states the method's relationship to the value, and the borrowing rules apply to it."
+  },
+  {
+    "id": "se-05", "topic": "structs-and-enums", "lesson": "methods", "type": "single-choice",
+    "prompt": "How do you call fn new(name: &str, price_cents: u32) -> Self defined in impl MenuItem?",
+    "options": [
+      {"id": "a", "text": "MenuItem::new(\"Tea\", 220)"},
+      {"id": "b", "text": "new MenuItem(\"Tea\", 220)"},
+      {"id": "c", "text": "latte.new(\"Tea\", 220)"},
+      {"id": "d", "text": "MenuItem.new(\"Tea\", 220)"}
+    ],
+    "answer": "a",
+    "explanation": "new has no self, so it's an associated function, called on the type with ::. Rust has no new keyword."
+  },
+  {
+    "id": "se-06", "topic": "structs-and-enums", "lesson": "enums", "type": "single-choice",
+    "prompt": "An order is placed, paid, ready or cancelled, and each state carries different data. Which type fits best?",
+    "options": [
+      {"id": "a", "text": "A struct with a field for every possible piece of data"},
+      {"id": "b", "text": "An enum with one variant per state, each with its own data"},
+      {"id": "c", "text": "A String holding the state's name"},
+      {"id": "d", "text": "A tuple of four bools"}
+    ],
+    "answer": "b",
+    "explanation": "A value that is one of several possibilities is an enum, and each variant can carry exactly the data it needs."
+  },
+  {
+    "id": "se-07", "topic": "structs-and-enums", "lesson": "enums", "type": "single-choice",
+    "prompt": "let price: Option<u32> = Some(350); let with_milk = price + 50; What happens?",
+    "options": [
+      {"id": "a", "text": "with_milk is 400"},
+      {"id": "b", "text": "with_milk is Some(400)"},
+      {"id": "c", "text": "A compile error: you can't add a number to an Option<u32>"},
+      {"id": "d", "text": "A panic if price is None"}
+    ],
+    "answer": "c",
+    "explanation": "An Option<u32> is not a u32. The None case must be handled (with match, if let or let else) before the number can be used."
+  },
+  {
+    "id": "se-08", "topic": "structs-and-enums", "lesson": "match", "type": "single-choice",
+    "prompt": "The café adds Size::ExtraLarge. What happens to a match over Size that has no arm for it and no catch-all?",
+    "options": [
+      {"id": "a", "text": "It silently returns 0 for extra large"},
+      {"id": "b", "text": "It panics when an extra large drink is ordered"},
+      {"id": "c", "text": "It stops compiling: non-exhaustive patterns, ExtraLarge not covered"},
+      {"id": "d", "text": "Nothing, the last arm is used"}
+    ],
+    "answer": "c",
+    "explanation": "A match must be exhaustive, so the compiler lists every match that doesn't handle the new variant yet (error E0004)."
+  },
+  {
+    "id": "se-09", "topic": "structs-and-enums", "lesson": "match", "type": "single-choice",
+    "prompt": "In the arm OrderStatus::Paid(cents) => format!(\"paid {cents} cents\"), what is cents?",
+    "options": [
+      {"id": "a", "text": "A new variable holding the data stored in the Paid variant"},
+      {"id": "b", "text": "A constant that must be defined elsewhere"},
+      {"id": "c", "text": "The name of a field in the struct"},
+      {"id": "d", "text": "A type"}
+    ],
+    "answer": "a",
+    "explanation": "Patterns can bind the data inside a variant to a name, which exists only in that arm."
+  },
+  {
+    "id": "se-10", "topic": "structs-and-enums", "lesson": "match", "type": "single-choice",
+    "prompt": "What's the difference between _ => ... and other => ... as the last arm?",
+    "options": [
+      {"id": "a", "text": "_ only matches None"},
+      {"id": "b", "text": "Both match anything; other also stores the value for the arm to use"},
+      {"id": "c", "text": "other must be a variant called Other"},
+      {"id": "d", "text": "There is no difference"}
+    ],
+    "answer": "b",
+    "explanation": "Both are catch-alls. A name binds the value; _ ignores it. Either must come last."
+  },
+  {
+    "id": "se-11", "topic": "structs-and-enums", "lesson": "if-let-and-let-else", "type": "single-choice",
+    "prompt": "let Some(price) = find_price(name) else { ... }; What must the else block do?",
+    "options": [
+      {"id": "a", "text": "Give price a default value"},
+      {"id": "b", "text": "Diverge: return, break, continue or panic"},
+      {"id": "c", "text": "Nothing; it can be empty"},
+      {"id": "d", "text": "Call find_price again"}
+    ],
+    "answer": "b",
+    "explanation": "After a let ... else, price must exist, so the else path may not continue. Otherwise it's error E0308: else clause does not diverge."
+  },
+  {
+    "id": "se-12", "topic": "structs-and-enums", "lesson": "if-let-and-let-else", "type": "multiple-choice",
+    "prompt": "What do let chains like if is_member && let Some(price) = find_price(name) && price >= 300 need? Select all that apply.",
+    "options": [
+      {"id": "a", "text": "Rust 1.88 or later"},
+      {"id": "b", "text": "edition = \"2024\" in Cargo.toml"},
+      {"id": "c", "text": "The nightly channel"},
+      {"id": "d", "text": "A match around them"}
+    ],
+    "answer": ["a", "b"],
+    "explanation": "Let chains became stable in Rust 1.88 and only work in the 2024 edition, which cargo new uses."
+  }
+]

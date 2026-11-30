@@ -48,11 +48,11 @@ _Your own types: structs with methods, enums with data, and pattern matching._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 4.1 | **Structs** | `structs` | Concept | struct MenuItem; field init shorthand, update syntax; tuple and unit structs; derive(Debug), {:?}, {:#?}, dbg!. | Book 5.1, 5.2 | ⬜ |
-| 4.2 | **Methods** | `methods` | Concept | impl blocks; &self, &mut self, self; associated functions; Self; automatic referencing. | Book 5.3 | ⬜ |
-| 4.3 | **Enums** | `enums` | Concept | enum Size; variants with data; methods on enums; Option<T> instead of null. | Book 6.1 | ⬜ |
-| 4.4 | **The match expression** | `match` | Concept | Exhaustive matching and the non-exhaustive-patterns error; binding variant data; matching Option; _ as a catch-all. | Book 6.2 | ⬜ |
-| 4.5 | **if let and let else** | `if-let-and-let-else` | Concept | Short forms when one case matters; let ... else for early returns; let chains (Rust 1.88+, edition 2024). | Book 6.3; Rust 1.88 release notes | ⬜ |
+| 4.1 | **Structs** | `structs` | Concept | struct MenuItem; field init shorthand, update syntax; tuple and unit structs; derive(Debug), {:?}, {:#?}, dbg!. | Book 5.1, 5.2 | ✅ |
+| 4.2 | **Methods** | `methods` | Concept | impl blocks; &self, &mut self, self; associated functions; Self; automatic referencing. | Book 5.3 | ✅ |
+| 4.3 | **Enums** | `enums` | Concept | enum Size; variants with data; methods on enums; Option<T> instead of null. | Book 6.1 | ✅ |
+| 4.4 | **The match expression** | `match` | Concept | Exhaustive matching and the non-exhaustive-patterns error; binding variant data; matching Option; _ as a catch-all. | Book 6.2 | ✅ |
+| 4.5 | **if let and let else** | `if-let-and-let-else` | Concept | Short forms when one case matters; let ... else for early returns; let chains (Rust 1.88+, edition 2024). | Book 6.3; Rust 1.88 release notes | ✅ |
 
 ### 5. Collections
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 14 written.
+**20 chapters, 70 lessons**, 19 written.

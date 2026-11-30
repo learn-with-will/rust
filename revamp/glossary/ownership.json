@@ -16,5 +16,5 @@
   {"term": "dangling reference", "aliases": [], "definition": "A reference to memory that has been freed. Rust refuses to compile code that would create one.", "definedIn": "references-and-borrowing"},
   {"term": "slice", "aliases": ["&[T]"], "definition": "A reference to a run of elements in a collection, such as &prices[0..3]. It owns nothing.", "definedIn": "slices"},
   {"term": "&str", "aliases": ["string slice", "str"], "definition": "A string slice: a reference to UTF-8 text. String literals are &str.", "definedIn": "slices"},
-  {"term": "rustc --explain", "aliases": [], "definition": "The code in an error message, such as E0382. rustc --explain with the code prints a longer explanation.", "definedIn": "borrow-checker-errors"}
+  {"term": "rustc --explain", "aliases": [], "definition": "A command that prints a longer explanation of an error code such as E0382, with examples.", "definedIn": "borrow-checker-errors"}
 ]

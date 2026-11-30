@@ -15,6 +15,21 @@
     "definedIn": "tuples-and-arrays"
   },
   {
+    "term": "associated function",
+    "aliases": [],
+    "definition": "A function in an impl block without self, called on the type with ::, such as MenuItem::new.",
+    "definedIn": "methods"
+  },
+  {
+    "term": "attribute",
+    "aliases": [
+      "#[derive(Debug)]",
+      "derive"
+    ],
+    "definition": "An annotation in #[...] that gives the compiler extra instructions, such as #[derive(Debug)].",
+    "definedIn": "structs"
+  },
+  {
     "term": "binary package",
     "aliases": [],
     "definition": "A Cargo package that builds a program you can run, starting from fn main in src/main.rs.",
@@ -77,6 +92,15 @@
     "definedIn": "rust"
   },
   {
+    "term": "compiler warning",
+    "aliases": [
+      "warning",
+      "dead_code"
+    ],
+    "definition": "A message about code that compiles but is probably a mistake, such as a field that is never read.",
+    "definedIn": "structs"
+  },
+  {
     "term": "constant",
     "aliases": [
       "const"
@@ -121,10 +145,34 @@
     "definedIn": "rust"
   },
   {
+    "term": "enum",
+    "aliases": [
+      "enums"
+    ],
+    "definition": "A type whose value is exactly one of a listed set of variants.",
+    "definedIn": "enums"
+  },
+  {
+    "term": "exhaustive",
+    "aliases": [
+      "non-exhaustive"
+    ],
+    "definition": "Covering every possible value. A match must be exhaustive or it doesn't compile (E0004).",
+    "definedIn": "match"
+  },
+  {
     "term": "expression",
     "aliases": [],
     "definition": "Code that produces a value, such as 350, price + 50 or a block whose last line has no semicolon.",
     "definedIn": "functions"
+  },
+  {
+    "term": "field",
+    "aliases": [
+      "fields"
+    ],
+    "definition": "One named value inside a struct (or a struct-like enum variant), read with a dot: latte.name.",
+    "definedIn": "structs"
   },
   {
     "term": "floating-point number",
@@ -151,6 +199,12 @@
     "definedIn": "stack-and-heap"
   },
   {
+    "term": "if let",
+    "aliases": [],
+    "definition": "Runs a block only if a value fits one pattern: if let Some(price) = find_price(name) { ... }.",
+    "definedIn": "if-let-and-let-else"
+  },
+  {
     "term": "immutable",
     "aliases": [
       "mutable",
@@ -158,6 +212,20 @@
     ],
     "definition": "Immutable: can't be changed after it is set, the default for Rust variables. Mutable (let mut) can be changed.",
     "definedIn": "variables-and-mutability"
+  },
+  {
+    "term": "impl block",
+    "aliases": [
+      "impl"
+    ],
+    "definition": "The block impl Type { ... } that holds the methods and associated functions of a type.",
+    "definedIn": "methods"
+  },
+  {
+    "term": "instance",
+    "aliases": [],
+    "definition": "One value created from a struct definition, giving every field a value.",
+    "definedIn": "structs"
   },
   {
     "term": "integer",
@@ -176,6 +244,22 @@
     ],
     "definition": "A result too big or small for its type. Debug builds panic; release builds wrap around.",
     "definedIn": "scalar-types"
+  },
+  {
+    "term": "let chains",
+    "aliases": [
+      "let chain"
+    ],
+    "definition": "if let patterns and conditions joined with &&. Rust 1.88+ and the 2024 edition.",
+    "definedIn": "if-let-and-let-else"
+  },
+  {
+    "term": "let else",
+    "aliases": [
+      "let ... else"
+    ],
+    "definition": "Unpacks a value with a pattern for the rest of the function, or runs an else block that must leave.",
+    "definedIn": "if-let-and-let-else"
   },
   {
     "term": "linker",
@@ -200,6 +284,20 @@
     "definedIn": "cargo-projects"
   },
   {
+    "term": "match",
+    "aliases": [],
+    "definition": "An expression that compares a value against patterns and runs the first arm that fits. It must cover every case.",
+    "definedIn": "match"
+  },
+  {
+    "term": "method",
+    "aliases": [
+      "methods"
+    ],
+    "definition": "A function defined in an impl block whose first parameter is self, called with a dot.",
+    "definedIn": "methods"
+  },
+  {
     "term": "move",
     "aliases": [
       "moved"
@@ -216,6 +314,16 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "Option",
+    "aliases": [
+      "Some",
+      "None",
+      "Option<T>"
+    ],
+    "definition": "The standard enum for a value that may be missing: Some(value) or None. Rust has no null.",
+    "definedIn": "enums"
+  },
+  {
     "term": "ownership",
     "aliases": [
       "owner"
@@ -230,6 +338,14 @@
     ],
     "definition": "A variable in a function's definition that receives a value when called. The value passed in is the argument.",
     "definedIn": "functions"
+  },
+  {
+    "term": "pattern",
+    "aliases": [
+      "patterns"
+    ],
+    "definition": "A shape a value is compared against, such as Some(price) or Size::Large, which can bind parts to names.",
+    "definedIn": "match"
   },
   {
     "term": "pointer",
@@ -282,7 +398,7 @@
   {
     "term": "rustc --explain",
     "aliases": [],
-    "definition": "The code in an error message, such as E0382. rustc --explain with the code prints a longer explanation.",
+    "definition": "A command that prints a longer explanation of an error code such as E0382, with examples.",
     "definedIn": "borrow-checker-errors"
   },
   {
@@ -296,6 +412,16 @@
     "aliases": [],
     "definition": "The part of a program where a variable is valid: from its let to the end of the enclosing block.",
     "definedIn": "ownership"
+  },
+  {
+    "term": "self",
+    "aliases": [
+      "&self",
+      "&mut self",
+      "Self"
+    ],
+    "definition": "The value a method was called on. Self (capital S) is the type the impl block is for.",
+    "definedIn": "methods"
   },
   {
     "term": "shadowing",
@@ -336,6 +462,22 @@
     "definedIn": "stack-and-heap"
   },
   {
+    "term": "struct",
+    "aliases": [
+      "structs"
+    ],
+    "definition": "A type you define that groups named fields, such as MenuItem with name and price_cents.",
+    "definedIn": "structs"
+  },
+  {
+    "term": "struct update syntax",
+    "aliases": [
+      "..other"
+    ],
+    "definition": "Filling the remaining fields of a new instance from another with ..other. It moves the fields it takes.",
+    "definedIn": "structs"
+  },
+  {
     "term": "toolchain",
     "aliases": [],
     "definition": "A matching set of Rust tools for one version: rustc, Cargo, the standard library, its docs, rustfmt and Clippy.",
@@ -346,6 +488,12 @@
     "aliases": [],
     "definition": "A fixed group of values that may have different types, such as (\"Latte\", 350). Read with .0, .1 or by destructuring.",
     "definedIn": "tuples-and-arrays"
+  },
+  {
+    "term": "tuple struct",
+    "aliases": [],
+    "definition": "A struct with a name but unnamed fields, such as struct Cents(u32); read with .0.",
+    "definedIn": "structs"
   },
   {
     "term": "type",
@@ -370,5 +518,13 @@
     ],
     "definition": "A name for a value, created with let. Immutable unless declared with let mut.",
     "definedIn": "variables-and-mutability"
+  },
+  {
+    "term": "variant",
+    "aliases": [
+      "variants"
+    ],
+    "definition": "One of the possible values of an enum, such as Size::Large, possibly carrying data.",
+    "definedIn": "enums"
   }
 ]

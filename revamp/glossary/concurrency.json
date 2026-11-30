@@ -1,0 +1,12 @@
+[
+  {"term": "thread", "aliases": ["threads", "thread::spawn"], "definition": "An independent sequence of instructions in a program, running at the same time as others.", "definedIn": "threads"},
+  {"term": "JoinHandle", "aliases": ["join"], "definition": "What thread::spawn returns; join() waits for the thread and returns its result.", "definedIn": "threads"},
+  {"term": "scoped thread", "aliases": ["thread::scope"], "definition": "A thread started inside thread::scope; all of them end before the scope returns, so they may borrow local data.", "definedIn": "threads"},
+  {"term": "channel", "aliases": ["mpsc", "message passing"], "definition": "A one-way connection between threads: a sender puts values in, a receiver takes them out in order.", "definedIn": "channels"},
+  {"term": "mutex", "aliases": ["Mutex", "lock guard"], "definition": "A lock around data: lock() waits for exclusive access and returns a guard that unlocks when dropped.", "definedIn": "mutex-and-arc"},
+  {"term": "Arc<T>", "aliases": ["Arc"], "definition": "The thread-safe, atomically reference-counted version of Rc.", "definedIn": "mutex-and-arc"},
+  {"term": "deadlock", "aliases": [], "definition": "Threads waiting for each other's locks forever. The compiler doesn't detect it.", "definedIn": "mutex-and-arc"},
+  {"term": "atomic type", "aliases": ["AtomicU32", "atomics"], "definition": "A type such as AtomicU32 whose operations happen in one indivisible step, safe across threads without a lock.", "definedIn": "mutex-and-arc"},
+  {"term": "Send and Sync", "aliases": ["Send", "Sync", "marker trait"], "definition": "Marker traits: Send means a value may move to another thread; Sync means references to it may be shared between threads.", "definedIn": "send-and-sync"},
+  {"term": "data race", "aliases": ["race condition"], "definition": "Data race: threads accessing the same memory at once, one writing, without synchronization; impossible in safe Rust. A race condition (timing-dependent logic) is still possible.", "definedIn": "send-and-sync"}
+]

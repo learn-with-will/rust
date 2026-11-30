@@ -170,10 +170,10 @@ _Threads, channels and shared state, checked by the compiler._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 15.1 | **Threads** | `threads` | Concept | thread::spawn, join, move closures; scoped threads. | Book 16.1; std thread | ⬜ |
-| 15.2 | **Channels** | `channels` | How-to | mpsc::channel from the till to the kitchen; several senders; the loop ends when senders are dropped. | Book 16.2 | ⬜ |
-| 15.3 | **Mutex and Arc** | `mutex-and-arc` | Concept | Arc<Mutex<...>> for shared stock; lock guards; deadlocks; atomics in brief. | Book 16.3; std sync | ⬜ |
-| 15.4 | **Send and Sync** | `send-and-sync` | Concept | Why Rc can't cross threads and Arc can; the marker traits; data races vs. race conditions. | Book 16.4; Rustonomicon: races | ⬜ |
+| 15.1 | **Threads** | `threads` | Concept | thread::spawn, join, move closures; scoped threads. | Book 16.1; std thread | ✅ |
+| 15.2 | **Channels** | `channels` | How-to | mpsc::channel from the till to the kitchen; several senders; the loop ends when senders are dropped. | Book 16.2 | ✅ |
+| 15.3 | **Mutex and Arc** | `mutex-and-arc` | Concept | Arc<Mutex<...>> for shared stock; lock guards; deadlocks; atomics in brief. | Book 16.3; std sync | ✅ |
+| 15.4 | **Send and Sync** | `send-and-sync` | Concept | Why Rc can't cross threads and Arc can; the marker traits; data races vs. race conditions. | Book 16.4; Rustonomicon: races | ✅ |
 
 ### 16. Async
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 51 written.
+**20 chapters, 70 lessons**, 55 written.

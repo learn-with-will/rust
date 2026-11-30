@@ -3825,5 +3825,274 @@
       }
     ],
     "explanation": "Rc<RefCell<T>> combines shared ownership with interior mutability, in one thread."
+  },
+  {
+    "id": "cc-01",
+    "topic": "concurrency",
+    "lesson": "threads",
+    "type": "single-choice",
+    "prompt": "Two threads print lines in a loop. Why does the order of their lines change between runs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rust randomizes threads on purpose"
+      },
+      {
+        "id": "b",
+        "text": "The operating system decides when each thread runs, and that varies"
+      },
+      {
+        "id": "c",
+        "text": "println! is broken in threads"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't change"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only join gives a fixed point: code after handle.join() runs after the thread has finished."
+  },
+  {
+    "id": "cc-02",
+    "topic": "concurrency",
+    "lesson": "threads",
+    "type": "single-choice",
+    "prompt": "thread::spawn(|| println!(\"{}\", orders.len())) fails with E0373. What's the usual fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Write move || so the thread owns orders"
+      },
+      {
+        "id": "b",
+        "text": "Make orders mut"
+      },
+      {
+        "id": "c",
+        "text": "Call join twice"
+      },
+      {
+        "id": "d",
+        "text": "Use a bigger vector"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A spawned thread may outlive the function, so it can't borrow its locals. thread::scope is the alternative when borrowing is wanted."
+  },
+  {
+    "id": "cc-03",
+    "topic": "concurrency",
+    "lesson": "threads",
+    "type": "single-choice",
+    "prompt": "Why may threads started inside thread::scope borrow local variables?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They run on the main thread"
+      },
+      {
+        "id": "b",
+        "text": "scope waits for all of them before returning, so the borrows can't outlive the data"
+      },
+      {
+        "id": "c",
+        "text": "They copy the data"
+      },
+      {
+        "id": "d",
+        "text": "They are not real threads"
+      }
+    ],
+    "answer": "b",
+    "explanation": "thread::scope has been stable since Rust 1.63."
+  },
+  {
+    "id": "cc-04",
+    "topic": "concurrency",
+    "lesson": "channels",
+    "type": "single-choice",
+    "prompt": "The kitchen loops with for ticket in rx. The program hangs after the last ticket. What's the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A sender still exists, often the original tx in main, so the channel never closes"
+      },
+      {
+        "id": "b",
+        "text": "Channels can only hold three messages"
+      },
+      {
+        "id": "c",
+        "text": "The receiver was cloned"
+      },
+      {
+        "id": "d",
+        "text": "send returned an error"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The loop ends only when every sender has been dropped; add drop(tx)."
+  },
+  {
+    "id": "cc-05",
+    "topic": "concurrency",
+    "lesson": "channels",
+    "type": "single-choice",
+    "prompt": "After till.send(ticket), the till tries to print ticket. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It prints the ticket"
+      },
+      {
+        "id": "b",
+        "text": "A compile error: ticket was moved to the other thread"
+      },
+      {
+        "id": "c",
+        "text": "It prints an empty string"
+      },
+      {
+        "id": "d",
+        "text": "The kitchen gets a copy"
+      }
+    ],
+    "answer": "b",
+    "explanation": "send takes ownership, so the sending thread can't change a value the receiver is using."
+  },
+  {
+    "id": "cc-06",
+    "topic": "concurrency",
+    "lesson": "mutex-and-arc",
+    "type": "single-choice",
+    "prompt": "When is a Mutex's lock released?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When you call unlock()"
+      },
+      {
+        "id": "b",
+        "text": "When the guard returned by lock() is dropped"
+      },
+      {
+        "id": "c",
+        "text": "After one second"
+      },
+      {
+        "id": "d",
+        "text": "When the thread ends"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The guard's Drop releases the lock, so you can't forget. Keep guards short-lived."
+  },
+  {
+    "id": "cc-07",
+    "topic": "concurrency",
+    "lesson": "mutex-and-arc",
+    "type": "match-pair",
+    "prompt": "Match each single-thread type to its thread-safe counterpart.",
+    "pairs": [
+      {
+        "left": "Rc<T>",
+        "right": "Arc<T>"
+      },
+      {
+        "left": "RefCell<T>",
+        "right": "Mutex<T>"
+      },
+      {
+        "left": "Cell<u32>",
+        "right": "AtomicU32"
+      },
+      {
+        "left": "Rc<RefCell<T>>",
+        "right": "Arc<Mutex<T>>"
+      }
+    ],
+    "explanation": "The thread-safe versions cost a little more, which is why Rust offers both."
+  },
+  {
+    "id": "cc-08",
+    "topic": "concurrency",
+    "lesson": "mutex-and-arc",
+    "type": "single-choice",
+    "prompt": "Thread A holds lock 1 and waits for lock 2; thread B holds lock 2 and waits for lock 1. What is this, and does the compiler stop it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A data race; the compiler stops it"
+      },
+      {
+        "id": "b",
+        "text": "A deadlock; the compiler doesn't detect it"
+      },
+      {
+        "id": "c",
+        "text": "Poisoning; lock() returns Err"
+      },
+      {
+        "id": "d",
+        "text": "Nothing happens"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Take several locks in the same order everywhere to avoid deadlocks."
+  },
+  {
+    "id": "cc-09",
+    "topic": "concurrency",
+    "lesson": "send-and-sync",
+    "type": "single-choice",
+    "prompt": "Why is Rc<T> not Send?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's too large"
+      },
+      {
+        "id": "b",
+        "text": "Two threads could update its reference count at the same time without synchronization"
+      },
+      {
+        "id": "c",
+        "text": "It can't be cloned"
+      },
+      {
+        "id": "d",
+        "text": "It's on the heap"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Arc uses atomic operations for its count, so it is Send."
+  },
+  {
+    "id": "cc-10",
+    "topic": "concurrency",
+    "lesson": "send-and-sync",
+    "type": "single-choice",
+    "prompt": "What does safe Rust guarantee about concurrency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No bugs of any kind"
+      },
+      {
+        "id": "b",
+        "text": "No data races; race conditions and deadlocks are still possible"
+      },
+      {
+        "id": "c",
+        "text": "No deadlocks"
+      },
+      {
+        "id": "d",
+        "text": "Threads always run in order"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The Rustonomicon: safe Rust guarantees an absence of data races, but does not prevent general race conditions."
   }
 ]

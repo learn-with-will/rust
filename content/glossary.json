@@ -26,6 +26,14 @@
     "definedIn": "result-and-question-mark"
   },
   {
+    "term": "Arc<T>",
+    "aliases": [
+      "Arc"
+    ],
+    "definition": "The thread-safe, atomically reference-counted version of Rc.",
+    "definedIn": "mutex-and-arc"
+  },
+  {
     "term": "array",
     "aliases": [],
     "definition": "A fixed number of values of one type, written [type; length], read by index from 0.",
@@ -45,6 +53,15 @@
     "aliases": [],
     "definition": "A function in an impl block without self, called on the type with ::, such as MenuItem::new.",
     "definedIn": "methods"
+  },
+  {
+    "term": "atomic type",
+    "aliases": [
+      "AtomicU32",
+      "atomics"
+    ],
+    "definition": "A type such as AtomicU32 whose operations happen in one indivisible step, safe across threads without a lock.",
+    "definedIn": "mutex-and-arc"
   },
   {
     "term": "attribute",
@@ -137,6 +154,15 @@
     "aliases": [],
     "definition": "A project's settings file: its name, version, edition and dependencies.",
     "definedIn": "cargo-projects"
+  },
+  {
+    "term": "channel",
+    "aliases": [
+      "mpsc",
+      "message passing"
+    ],
+    "definition": "A one-way connection between threads: a sender puts values in, a receiver takes them out in order.",
+    "definedIn": "channels"
   },
   {
     "term": "char",
@@ -261,6 +287,20 @@
     "aliases": [],
     "definition": "A reference to memory that has been freed. Rust refuses to compile code that would create one.",
     "definedIn": "references-and-borrowing"
+  },
+  {
+    "term": "data race",
+    "aliases": [
+      "race condition"
+    ],
+    "definition": "Data race: threads accessing the same memory at once, one writing, without synchronization; impossible in safe Rust. A race condition (timing-dependent logic) is still possible.",
+    "definedIn": "send-and-sync"
+  },
+  {
+    "term": "deadlock",
+    "aliases": [],
+    "definition": "Threads waiting for each other's locks forever. The compiler doesn't detect it.",
+    "definedIn": "mutex-and-arc"
   },
   {
     "term": "default method",
@@ -574,6 +614,14 @@
     "definedIn": "iterators"
   },
   {
+    "term": "JoinHandle",
+    "aliases": [
+      "join"
+    ],
+    "definition": "What thread::spawn returns; join() waits for the thread and returns its result.",
+    "definedIn": "threads"
+  },
+  {
     "term": "lazy",
     "aliases": [
       "laziness"
@@ -700,6 +748,15 @@
     ],
     "definition": "A reference that may change the value it points to, written &mut value. Only one may be in use at a time.",
     "definedIn": "references-and-borrowing"
+  },
+  {
+    "term": "mutex",
+    "aliases": [
+      "Mutex",
+      "lock guard"
+    ],
+    "definition": "A lock around data: lock() waits for exclusive access and returns a guard that unlocks when dropped.",
+    "definedIn": "mutex-and-arc"
   },
   {
     "term": "ok_or_else",
@@ -899,6 +956,14 @@
     "definedIn": "ownership"
   },
   {
+    "term": "scoped thread",
+    "aliases": [
+      "thread::scope"
+    ],
+    "definition": "A thread started inside thread::scope; all of them end before the scope returns, so they may borrow local data.",
+    "definedIn": "threads"
+  },
+  {
     "term": "self",
     "aliases": [
       "&self",
@@ -916,6 +981,16 @@
     ],
     "definition": "MAJOR.MINOR.PATCH versions where breaking changes raise the major (or, before 1.0, the minor) number.",
     "definedIn": "dependencies"
+  },
+  {
+    "term": "Send and Sync",
+    "aliases": [
+      "Send",
+      "Sync",
+      "marker trait"
+    ],
+    "definition": "Marker traits: Send means a value may move to another thread; Sync means references to it may be shared between threads.",
+    "definedIn": "send-and-sync"
   },
   {
     "term": "shadowing",
@@ -995,6 +1070,15 @@
     ],
     "definition": "A value created in an expression but not stored in a variable; dropped at the end of the statement.",
     "definedIn": "lifetime-errors"
+  },
+  {
+    "term": "thread",
+    "aliases": [
+      "threads",
+      "thread::spawn"
+    ],
+    "definition": "An independent sequence of instructions in a program, running at the same time as others.",
+    "definedIn": "threads"
   },
   {
     "term": "toolchain",

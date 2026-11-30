@@ -54,11 +54,14 @@ Every program uses the computer's memory: the till stores the current order, the
 customer's name. When a piece of data isn't needed any more, its memory has to be given back.
 Programming languages handle this in one of three ways:
 
-| Approach | Who frees memory | Examples |
-|---|---|---|
-| Garbage collector | a helper that runs with the program | Java, C#, Python, JavaScript |
-| By hand | the programmer, in code | C, C++ |
-| Ownership | rules the compiler checks | Rust |
+| Approach | Who frees memory |
+|---|---|
+| Garbage collector | a helper that runs with the program |
+| By hand | the programmer, in code |
+| Ownership | rules the compiler checks |
+
+Java, C#, Python and JavaScript use a garbage collector; C and C++ free memory by hand; Rust uses
+ownership.
 
 A **garbage collector** looks for data nobody uses any more and frees it, which costs time while
 the program runs. Freeing memory **by hand** is fast, but people make mistakes: freeing too early,

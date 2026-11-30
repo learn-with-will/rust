@@ -117,9 +117,9 @@ _Functions as values, and processing collections step by step._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 10.1 | **Closures** | `closures` | Concept | Capturing by reference, mutable reference and move; Fn, FnMut, FnOnce; sort_by_key. | Book 13.1 | ⬜ |
-| 10.2 | **Iterators** | `iterators` | Concept | The Iterator trait and next; iter, iter_mut, into_iter; laziness; adapters vs. consumers. | Book 13.2 | ⬜ |
-| 10.3 | **Iterator adapters** | `iterator-adapters` | How-to | The bill with map, filter, sum; enumerate, zip, rev, take, fold; collect; any, all, find; loops vs. iterators. | Book 13.2-13.4; std Iterator | ⬜ |
+| 10.1 | **Closures** | `closures` | Concept | Capturing by reference, mutable reference and move; Fn, FnMut, FnOnce; sort_by_key. | Book 13.1 | ✅ |
+| 10.2 | **Iterators** | `iterators` | Concept | The Iterator trait and next; iter, iter_mut, into_iter; laziness; adapters vs. consumers. | Book 13.2 | ✅ |
+| 10.3 | **Iterator adapters** | `iterator-adapters` | How-to | The bill with map, filter, sum; enumerate, zip, rev, take, fold; collect; any, all, find; loops vs. iterators. | Book 13.2-13.4; std Iterator | ✅ |
 
 ### 11. Testing
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 37 written.
+**20 chapters, 70 lessons**, 40 written.

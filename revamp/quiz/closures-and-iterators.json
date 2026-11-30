@@ -1,0 +1,97 @@
+[
+  {"id": "ci-01", "topic": "closures-and-iterators", "lesson": "closures", "type": "single-choice",
+   "prompt": "orders.sort_by_key(|order| order.total_cents); What is |order| order.total_cents?",
+   "options": [
+     {"id": "a", "text": "A closure: an anonymous function that sort_by_key calls for each order"},
+     {"id": "b", "text": "A pattern"},
+     {"id": "c", "text": "A field declaration"},
+     {"id": "d", "text": "A boolean OR"}
+   ],
+   "answer": "a",
+   "explanation": "Parameters go between the bars, then the body; sort_by_key sorts by what the closure returns."},
+  {"id": "ci-02", "topic": "closures-and-iterators", "lesson": "closures", "type": "single-choice",
+   "prompt": "fn member_price(discount: u32) -> impl Fn(u32) -> u32 { |price| price - discount } fails with E0373. What fixes it?",
+   "options": [
+     {"id": "a", "text": "Write move |price| price - discount, so the closure owns discount"},
+     {"id": "b", "text": "Make discount mut"},
+     {"id": "c", "text": "Return a String"},
+     {"id": "d", "text": "Call the closure inside member_price"}
+   ],
+   "answer": "a",
+   "explanation": "The closure outlives the function, so it can't borrow the function's variable; move gives it ownership."},
+  {"id": "ci-03", "topic": "closures-and-iterators", "lesson": "closures", "type": "match-pair",
+   "prompt": "Match each closure trait to what the closure does with its captures.",
+   "pairs": [
+     {"left": "Fn", "right": "Only reads them; callable any number of times"},
+     {"left": "FnMut", "right": "Changes them; needs a mut binding to call"},
+     {"left": "FnOnce", "right": "Moves something out; callable once"}
+   ],
+   "explanation": "Functions taking closures name the trait they need as a bound."},
+  {"id": "ci-04", "topic": "closures-and-iterators", "lesson": "iterators", "type": "single-choice",
+   "prompt": "What does an iterator's next method return when there are no items left?",
+   "options": [
+     {"id": "a", "text": "0"},
+     {"id": "b", "text": "None"},
+     {"id": "c", "text": "It panics"},
+     {"id": "d", "text": "The first item again"}
+   ],
+   "answer": "b",
+   "explanation": "next returns Some(item) while there are items, then None. A for loop stops at the first None."},
+  {"id": "ci-05", "topic": "closures-and-iterators", "lesson": "iterators", "type": "match-pair",
+   "prompt": "Match each method to the items it produces from a Vec<T>.",
+   "pairs": [
+     {"left": "iter()", "right": "&T, shared references"},
+     {"left": "iter_mut()", "right": "&mut T, mutable references"},
+     {"left": "into_iter()", "right": "T, owned values; the vector is moved"}
+   ],
+   "explanation": "for x in &v, for x in &mut v and for x in v use these three."},
+  {"id": "ci-06", "topic": "closures-and-iterators", "lesson": "iterators", "type": "single-choice",
+   "prompt": "prices.iter().map(|p| p + 50); on its own line. What happens?",
+   "options": [
+     {"id": "a", "text": "Every price is raised by 50"},
+     {"id": "b", "text": "Nothing: iterators are lazy, and the compiler warns that the Map must be used"},
+     {"id": "c", "text": "A compile error"},
+     {"id": "d", "text": "A new vector is created and dropped"}
+   ],
+   "answer": "b",
+   "explanation": "Adapters only describe work. A consumer such as collect, sum or a for loop pulls the items through."},
+  {"id": "ci-07", "topic": "closures-and-iterators", "lesson": "iterators", "type": "single-choice",
+   "prompt": "You implement Iterator for TicketNumbers by writing only next. Can you call .collect() on it?",
+   "options": [
+     {"id": "a", "text": "Yes: collect and the other adapters are default methods of the trait"},
+     {"id": "b", "text": "No, you must implement collect too"},
+     {"id": "c", "text": "Only for Vec"},
+     {"id": "d", "text": "Only after deriving Debug"}
+   ],
+   "answer": "a",
+   "explanation": "next is the only required method; dozens of default methods build on it."},
+  {"id": "ci-08", "topic": "closures-and-iterators", "lesson": "iterator-adapters", "type": "single-choice",
+   "prompt": "What does names.into_iter().zip(prices).collect::<HashMap<&str, u32>>() build?",
+   "options": [
+     {"id": "a", "text": "A map from each name to the price at the same position"},
+     {"id": "b", "text": "A vector of names"},
+     {"id": "c", "text": "A map from prices to names"},
+     {"id": "d", "text": "Nothing; zip needs equal-length vectors"}
+   ],
+   "answer": "a",
+   "explanation": "zip yields (name, price) pairs, and collect builds a HashMap from pairs. zip stops at the shorter iterator."},
+  {"id": "ci-09", "topic": "closures-and-iterators", "lesson": "iterator-adapters", "type": "single-choice",
+   "prompt": "Are iterator chains slower than equivalent for loops?",
+   "options": [
+     {"id": "a", "text": "Yes, always"},
+     {"id": "b", "text": "No: they compile to roughly the same code; the Book calls them a zero-cost abstraction"},
+     {"id": "c", "text": "Only in debug builds"},
+     {"id": "d", "text": "Only with closures"}
+   ],
+   "answer": "b",
+   "explanation": "Choose by readability; the Book's comparison found loop and iterator versions similar in speed."},
+  {"id": "ci-10", "topic": "closures-and-iterators", "lesson": "iterator-adapters", "type": "match-pair",
+   "prompt": "Match each method to the question it answers.",
+   "pairs": [
+     {"left": "any", "right": "Does at least one item match?"},
+     {"left": "all", "right": "Does every item match?"},
+     {"left": "find", "right": "Which is the first item that matches?"},
+     {"left": "fold", "right": "What do all items add up to, in a value I carry along?"}
+   ],
+   "explanation": "any, all and find stop early once the answer is known."}
+]

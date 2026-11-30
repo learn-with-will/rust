@@ -1,0 +1,10 @@
+[
+  {"term": "closure", "aliases": ["closures"], "definition": "An anonymous function written |params| body that can capture variables from where it is written.", "definedIn": "closures"},
+  {"term": "capture", "aliases": ["captures", "move closure"], "definition": "A closure using a variable from its surroundings, by reference or, with move, by taking ownership.", "definedIn": "closures"},
+  {"term": "Fn, FnMut, FnOnce", "aliases": ["Fn", "FnMut", "FnOnce"], "definition": "The traits closures implement: reading, changing, or consuming their captures.", "definedIn": "closures"},
+  {"term": "iterator", "aliases": ["iterators", "Iterator"], "definition": "A value whose next method produces items one at a time, then None.", "definedIn": "iterators"},
+  {"term": "iterator adapter", "aliases": ["adapter", "adapters"], "definition": "A lazy iterator method that returns another iterator, such as map, filter, enumerate or zip.", "definedIn": "iterators"},
+  {"term": "consumer", "aliases": ["consuming adapter", "collect", "sum"], "definition": "An iterator method that pulls the items and produces a result, such as collect, sum, count or fold.", "definedIn": "iterators"},
+  {"term": "lazy", "aliases": ["laziness"], "definition": "Doing no work until asked: iterator adapters run only when a consumer pulls items.", "definedIn": "iterators"},
+  {"term": "zero-cost abstraction", "aliases": [], "definition": "A higher-level feature, like iterators, that compiles to code as fast as the hand-written version.", "definedIn": "iterator-adapters"}
+]

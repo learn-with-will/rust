@@ -1,0 +1,90 @@
+[
+  {"id": "sp-01", "topic": "smart-pointers", "lesson": "box-and-deref", "type": "single-choice",
+   "prompt": "Why does enum Drink { Base(String, u32), Extra(String, u32, Drink) } fail to compile?",
+   "options": [
+     {"id": "a", "text": "Enums can't hold Strings"},
+     {"id": "b", "text": "A Drink inside a Drink would have infinite size; Box<Drink> has a fixed, pointer size"},
+     {"id": "c", "text": "Variants need names"},
+     {"id": "d", "text": "u32 must come first"}
+   ],
+   "answer": "b",
+   "explanation": "Error E0072: recursive types need indirection such as Box, Rc or a reference."},
+  {"id": "sp-02", "topic": "smart-pointers", "lesson": "box-and-deref", "type": "single-choice",
+   "prompt": "fn print_name(name: &str) is called with &Box<String>. Why does it compile?",
+   "options": [
+     {"id": "a", "text": "Box<String> is the same type as str"},
+     {"id": "b", "text": "Deref coercion: Rust follows Box to String to str automatically"},
+     {"id": "c", "text": "The box is copied into a new &str"},
+     {"id": "d", "text": "It doesn't compile"}
+   ],
+   "answer": "b",
+   "explanation": "Types that implement Deref are converted where a reference of the target type is expected, at compile time."},
+  {"id": "sp-03", "topic": "smart-pointers", "lesson": "drop-trait", "type": "ordering",
+   "prompt": "Three values are created in this order in main: first, second, third. Put the drop messages in the order they appear at the end of main.",
+   "items": [
+     {"id": "a", "text": "dropping third"},
+     {"id": "b", "text": "dropping second"},
+     {"id": "c", "text": "dropping first"}
+   ],
+   "answer": ["a", "b", "c"],
+   "explanation": "Values in one scope are dropped in reverse order of creation."},
+  {"id": "sp-04", "topic": "smart-pointers", "lesson": "drop-trait", "type": "single-choice",
+   "prompt": "How do you close a TillSession early, running its Drop code now?",
+   "options": [
+     {"id": "a", "text": "session.drop();"},
+     {"id": "b", "text": "drop(session);"},
+     {"id": "c", "text": "session = None;"},
+     {"id": "d", "text": "It's impossible before the end of the scope"}
+   ],
+   "answer": "b",
+   "explanation": "Calling .drop() yourself is error E0040; std::mem::drop takes ownership, so the value is dropped exactly once."},
+  {"id": "sp-05", "topic": "smart-pointers", "lesson": "rc-and-weak", "type": "single-choice",
+   "prompt": "A menu in an Rc has 3 owners. Two of them are dropped. What happens to the menu?",
+   "options": [
+     {"id": "a", "text": "It is freed"},
+     {"id": "b", "text": "It stays: the count is 1, and it's freed when the last owner is dropped"},
+     {"id": "c", "text": "It is copied for the last owner"},
+     {"id": "d", "text": "The program panics"}
+   ],
+   "answer": "b",
+   "explanation": "Rc counts its strong owners; the value lives while the count is above zero."},
+  {"id": "sp-06", "topic": "smart-pointers", "lesson": "rc-and-weak", "type": "single-choice",
+   "prompt": "Why does screen.upgrade() return an Option for a Weak<String>?",
+   "options": [
+     {"id": "a", "text": "The value may already have been dropped, since a Weak doesn't keep it alive"},
+     {"id": "b", "text": "Strings can be empty"},
+     {"id": "c", "text": "Upgrading can run out of memory"},
+     {"id": "d", "text": "Weak values are always None"}
+   ],
+   "answer": "a",
+   "explanation": "upgrade gives Some(Rc) while a strong owner exists and None afterwards."},
+  {"id": "sp-07", "topic": "smart-pointers", "lesson": "rc-and-weak", "type": "single-choice",
+   "prompt": "Can a Rust program leak memory?",
+   "options": [
+     {"id": "a", "text": "No, never"},
+     {"id": "b", "text": "Yes, for example with a cycle of Rc pointers; it's not considered unsafe"},
+     {"id": "c", "text": "Only with unsafe code"},
+     {"id": "d", "text": "Only in release builds"}
+   ],
+   "answer": "b",
+   "explanation": "Rust prevents using freed memory, not every leak. Weak references break cycles."},
+  {"id": "sp-08", "topic": "smart-pointers", "lesson": "refcell", "type": "single-choice",
+   "prompt": "Two RefCell::borrow_mut() guards for the same value are alive at once. When is the mistake found?",
+   "options": [
+     {"id": "a", "text": "When compiling"},
+     {"id": "b", "text": "While the program runs: it panics (RefCell already borrowed)"},
+     {"id": "c", "text": "Never"},
+     {"id": "d", "text": "Only with cargo clippy"}
+   ],
+   "answer": "b",
+   "explanation": "RefCell checks the borrowing rules at run time instead of compile time."},
+  {"id": "sp-09", "topic": "smart-pointers", "lesson": "refcell", "type": "match-pair",
+   "prompt": "Match each type to what it gives you.",
+   "pairs": [
+     {"left": "Box<T>", "right": "One owner, value on the heap"},
+     {"left": "Rc<T>", "right": "Several owners, read-only access"},
+     {"left": "RefCell<T>", "right": "Changes through a shared reference, checked at run time"},
+     {"left": "Cell<T>", "right": "get and set for Copy values, no borrows"}
+   ],
+   "explanation": "Rc<RefCell<T>> combines shared ownership with interior mutability, in one thread."}
+]

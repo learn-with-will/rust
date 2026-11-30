@@ -159,10 +159,10 @@ _Box, Drop, Rc, Weak and RefCell: ownership beyond one owner and one scope._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 14.1 | **Box and Deref** | `box-and-deref` | Concept | Box<T> on the heap; recursive types; the Deref trait and deref coercion. | Book 15.1, 15.2 | ⬜ |
-| 14.2 | **The Drop trait** | `drop-trait` | Concept | Code that runs at the end of scope; drop order; std::mem::drop. | Book 15.3 | ⬜ |
-| 14.3 | **Rc and Weak** | `rc-and-weak` | Concept | Several owners with Rc<T>; the reference count; cycles leak; Weak<T>. | Book 15.4, 15.6 | ⬜ |
-| 14.4 | **RefCell and interior mutability** | `refcell` | Concept | Changing data behind a shared reference; borrow rules checked at run time; Rc<RefCell<T>>; Cell. | Book 15.5 | ⬜ |
+| 14.1 | **Box and Deref** | `box-and-deref` | Concept | Box<T> on the heap; recursive types; the Deref trait and deref coercion. | Book 15.1, 15.2 | ✅ |
+| 14.2 | **The Drop trait** | `drop-trait` | Concept | Code that runs at the end of scope; drop order; std::mem::drop. | Book 15.3 | ✅ |
+| 14.3 | **Rc and Weak** | `rc-and-weak` | Concept | Several owners with Rc<T>; the reference count; cycles leak; Weak<T>. | Book 15.4, 15.6 | ✅ |
+| 14.4 | **RefCell and interior mutability** | `refcell` | Concept | Changing data behind a shared reference; borrow rules checked at run time; Rc<RefCell<T>>; Cell. | Book 15.5 | ✅ |
 
 ### 15. Concurrency
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 47 written.
+**20 chapters, 70 lessons**, 51 written.

@@ -1,0 +1,11 @@
+[
+  {"term": "smart pointer", "aliases": ["smart pointers"], "definition": "A struct that points to data and also owns and manages it, such as Box, Rc, String or Vec.", "definedIn": "box-and-deref"},
+  {"term": "Box<T>", "aliases": ["Box"], "definition": "A smart pointer that owns one value on the heap; used for recursive types, large values and trait objects.", "definedIn": "box-and-deref"},
+  {"term": "deref coercion", "aliases": ["Deref"], "definition": "Rust automatically turning a reference to a Deref type into a reference to its target, such as &Box<String> into &str.", "definedIn": "box-and-deref"},
+  {"term": "Drop trait", "aliases": ["impl Drop", "destructor"], "definition": "A trait whose drop method runs automatically when a value goes out of scope.", "definedIn": "drop-trait"},
+  {"term": "Rc<T>", "aliases": ["Rc", "reference counting"], "definition": "A reference-counted smart pointer: several owners share one value, freed when the last is dropped.", "definedIn": "rc-and-weak"},
+  {"term": "Weak<T>", "aliases": ["Weak"], "definition": "A non-owning pointer to an Rc value; upgrade() returns Some while the value exists.", "definedIn": "rc-and-weak"},
+  {"term": "reference cycle", "aliases": [], "definition": "Rc values that own each other, so their counts never reach zero and they leak.", "definedIn": "rc-and-weak"},
+  {"term": "interior mutability", "aliases": [], "definition": "Changing data through a shared reference, with the borrowing rules checked at run time.", "definedIn": "refcell"},
+  {"term": "RefCell<T>", "aliases": ["RefCell", "Cell"], "definition": "A wrapper allowing changes through &self via borrow and borrow_mut, panicking if the rules are broken. Cell does the same for Copy values with get and set.", "definedIn": "refcell"}
+]

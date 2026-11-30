@@ -1,0 +1,16 @@
+[
+  {"term": "compiler", "aliases": ["rustc"], "definition": "A program that reads source code, checks it, and translates it into a program the computer can run. Rust's is called rustc.", "definedIn": "rust"},
+  {"term": "garbage collector", "aliases": ["garbage collection"], "definition": "A helper that runs alongside a program and frees memory nobody uses any more. Rust doesn't have one.", "definedIn": "rust"},
+  {"term": "edition", "aliases": ["Rust edition"], "definition": "A set of language rules a project opts in to in Cargo.toml: 2015, 2018, 2021 or 2024.", "definedIn": "rust"},
+  {"term": "release channel", "aliases": ["stable", "beta", "nightly"], "definition": "One of Rust's three release streams: stable (every six weeks), beta (the next stable) and nightly (experimental).", "definedIn": "rust"},
+  {"term": "rustup", "aliases": [], "definition": "The official tool for installing Rust, updating it and switching between Rust versions.", "definedIn": "installing-rust"},
+  {"term": "toolchain", "aliases": [], "definition": "A matching set of Rust tools for one version: rustc, Cargo, the standard library, its docs, rustfmt and Clippy.", "definedIn": "installing-rust"},
+  {"term": "linker", "aliases": [], "definition": "A program that joins the compiler's output and the system libraries into one program file.", "definedIn": "installing-rust"},
+  {"term": "rust-analyzer", "aliases": [], "definition": "A tool editors use to understand Rust code: completion, jump-to-definition and errors while you type.", "definedIn": "installing-rust"},
+  {"term": "Cargo", "aliases": ["cargo"], "definition": "Rust's build tool and package manager: it creates projects, builds and runs them, and downloads libraries.", "definedIn": "cargo-projects"},
+  {"term": "Cargo.toml", "aliases": [], "definition": "A project's settings file: its name, version, edition and dependencies.", "definedIn": "cargo-projects"},
+  {"term": "Cargo.lock", "aliases": [], "definition": "A file Cargo writes with the exact versions of every library a project uses, so every build uses the same ones.", "definedIn": "cargo-projects"},
+  {"term": "macro", "aliases": ["macros"], "definition": "Code that writes more code when the program is compiled. Its name ends in !, as in println!.", "definedIn": "cargo-projects"},
+  {"term": "binary package", "aliases": [], "definition": "A Cargo package that builds a program you can run, starting from fn main in src/main.rs.", "definedIn": "cargo-projects"},
+  {"term": "release build", "aliases": ["--release"], "definition": "A build with optimizations, made with cargo build --release into target/release: a faster program, a slower compile.", "definedIn": "cargo-projects"}
+]

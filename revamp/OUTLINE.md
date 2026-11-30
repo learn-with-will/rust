@@ -13,8 +13,8 @@ _What Rust is, how to install it, and your first Cargo project._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 1.1 | **Rust** | `rust` | Concept | A compiled language; memory safety without a garbage collector; the compiler as a strict helper; editions and the six-week release train. | Book Introduction, App. E, App. G | ⬜ |
-| 1.2 | **Installing Rust** | `installing-rust` | How-to | rustup on Windows (Visual Studio C++ build tools), macOS and Linux; rustc --version, cargo --version; rustup update, rustup doc; rust-analyzer. | Book 1.1; rust-lang.org/tools/install; rustup book | ⬜ |
+| 1.1 | **Rust** | `rust` | Concept | A compiled language; memory safety without a garbage collector; the compiler as a strict helper; editions and the six-week release train. | Book Introduction, App. E, App. G | ✅ |
+| 1.2 | **Installing Rust** | `installing-rust` | How-to | rustup on Windows (Visual Studio C++ build tools), macOS and Linux; rustc --version, cargo --version; rustup update, rustup doc; rust-analyzer. | Book 1.1; rust-lang.org/tools/install; rustup book | ✅ |
 | 1.3 | **Cargo projects** | `cargo-projects` | How-to | cargo new; Cargo.toml and src/main.rs; fn main and println!; cargo run, build, check; target/ and Cargo.lock; rustc on its own. | Book 1.2, 1.3; Cargo Book | ✅ |
 
 ### 2. Basics
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 2 written.
+**20 chapters, 70 lessons**, 4 written.

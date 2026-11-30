@@ -1,0 +1,317 @@
+[
+  {
+    "id": "rs-01",
+    "topic": "rust",
+    "lesson": "rust",
+    "type": "single-choice",
+    "prompt": "What does Rust's compiler, rustc, produce from your .rs files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A program file the computer can run, even where Rust isn't installed"
+      },
+      {
+        "id": "b",
+        "text": "A script that a Rust interpreter reads line by line"
+      },
+      {
+        "id": "c",
+        "text": "A web page"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: it only checks the code"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Rust is compiled ahead of time: rustc turns the code into a program file you can hand to someone who has no Rust installed."
+  },
+  {
+    "id": "rs-02",
+    "topic": "rust",
+    "lesson": "rust",
+    "type": "single-choice",
+    "prompt": "How does Rust decide when a value's memory is freed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A garbage collector runs alongside the program"
+      },
+      {
+        "id": "b",
+        "text": "The programmer calls a free function by hand"
+      },
+      {
+        "id": "c",
+        "text": "Ownership rules that the compiler checks"
+      },
+      {
+        "id": "d",
+        "text": "Memory is freed only when the program ends"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Rust has no garbage collector. Ownership rules decide when each value is freed, and the compiler checks them before the program runs."
+  },
+  {
+    "id": "rs-03",
+    "topic": "rust",
+    "lesson": "rust",
+    "type": "match-pair",
+    "prompt": "Match each term to what it means.",
+    "pairs": [
+      {
+        "left": "Version",
+        "right": "The Rust compiler release you installed, such as 1.100"
+      },
+      {
+        "left": "Edition",
+        "right": "The set of language rules a project opts in to, such as 2024"
+      },
+      {
+        "left": "Stable",
+        "right": "The release channel this course uses"
+      },
+      {
+        "left": "Nightly",
+        "right": "A build made every night, with experimental features"
+      }
+    ],
+    "explanation": "A new stable version comes every six weeks; editions arrive every few years and each project chooses one in Cargo.toml."
+  },
+  {
+    "id": "rs-04",
+    "topic": "rust",
+    "lesson": "rust",
+    "type": "single-choice",
+    "prompt": "The till code gives a 10% discount where the café wanted 15%. What does the Rust compiler do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It refuses to compile the program"
+      },
+      {
+        "id": "b",
+        "text": "It compiles the program: a wrong number is a logic mistake it can't know about"
+      },
+      {
+        "id": "c",
+        "text": "It changes the number to 15%"
+      },
+      {
+        "id": "d",
+        "text": "It prints a warning about discounts"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The compiler stops many kinds of bugs, such as memory mistakes, but it can't know what the café meant. Tests catch logic mistakes."
+  },
+  {
+    "id": "rs-05",
+    "topic": "rust",
+    "lesson": "installing-rust",
+    "type": "single-choice",
+    "prompt": "You just installed Rust, but your terminal says cargo is not recognized. What is the most likely fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Install Rust a second time"
+      },
+      {
+        "id": "b",
+        "text": "Open a new terminal so it picks up the updated PATH"
+      },
+      {
+        "id": "c",
+        "text": "Switch to the nightly channel"
+      },
+      {
+        "id": "d",
+        "text": "Run rustup self uninstall"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The installer adds the .cargo/bin folder to PATH, but terminals that were already open don't see the change."
+  },
+  {
+    "id": "rs-06",
+    "topic": "rust",
+    "lesson": "installing-rust",
+    "type": "multiple-choice",
+    "prompt": "Which of these does rustup's default installation give you? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The compiler, rustc"
+      },
+      {
+        "id": "b",
+        "text": "Cargo"
+      },
+      {
+        "id": "c",
+        "text": "The offline documentation"
+      },
+      {
+        "id": "d",
+        "text": "Visual Studio Code"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "A toolchain holds rustc, Cargo, the standard library, its docs, rustfmt and Clippy. An editor is installed separately."
+  },
+  {
+    "id": "rs-07",
+    "topic": "rust",
+    "lesson": "installing-rust",
+    "type": "single-choice",
+    "prompt": "Why does Rust on Windows need the Visual Studio C++ build tools?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They provide the linker and system libraries that make the final program file"
+      },
+      {
+        "id": "b",
+        "text": "Rust code is translated to C++ first"
+      },
+      {
+        "id": "c",
+        "text": "Cargo is written in C++"
+      },
+      {
+        "id": "d",
+        "text": "They are only needed for the documentation"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The linker joins the compiler's output and the system libraries into one program. On Windows, Rust's default setup uses Microsoft's."
+  },
+  {
+    "id": "rs-08",
+    "topic": "rust",
+    "lesson": "installing-rust",
+    "type": "fill-blank",
+    "prompt": "To get the newest stable Rust after installing, run rustup ___.",
+    "answer": [
+      "update"
+    ],
+    "explanation": "rustup update installs each new release; a new stable version comes out every six weeks."
+  },
+  {
+    "id": "rs-09",
+    "topic": "rust",
+    "lesson": "cargo-projects",
+    "type": "match-pair",
+    "prompt": "Match each Cargo command to what it does.",
+    "pairs": [
+      {
+        "left": "cargo new",
+        "right": "Creates a project folder"
+      },
+      {
+        "left": "cargo build",
+        "right": "Compiles into target/debug"
+      },
+      {
+        "left": "cargo run",
+        "right": "Builds if needed, then runs"
+      },
+      {
+        "left": "cargo check",
+        "right": "Checks it compiles, makes no program"
+      }
+    ],
+    "explanation": "These four commands are most of what you type in a Rust project. Add --release for an optimized build in target/release."
+  },
+  {
+    "id": "rs-10",
+    "topic": "rust",
+    "lesson": "cargo-projects",
+    "type": "single-choice",
+    "prompt": "Why does println!(\"Hi\"); end with a ! before the bracket?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It makes the text print louder"
+      },
+      {
+        "id": "b",
+        "text": "println! is a macro, not a normal function"
+      },
+      {
+        "id": "c",
+        "text": "It marks the end of the line"
+      },
+      {
+        "id": "d",
+        "text": "It means the line may fail"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The ! marks a macro: code that writes more code when the program is compiled. Without it the compiler says it can't find a function called println."
+  },
+  {
+    "id": "rs-11",
+    "topic": "rust",
+    "lesson": "cargo-projects",
+    "type": "single-choice",
+    "prompt": "What is Cargo.lock for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stops other people from editing the project"
+      },
+      {
+        "id": "b",
+        "text": "It records the exact versions of the libraries the project uses"
+      },
+      {
+        "id": "c",
+        "text": "It holds the compiled program"
+      },
+      {
+        "id": "d",
+        "text": "You write your dependencies in it by hand"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Cargo writes Cargo.lock so every build uses the same library versions. You list dependencies in Cargo.toml and never edit Cargo.lock by hand."
+  },
+  {
+    "id": "rs-12",
+    "topic": "rust",
+    "lesson": "cargo-projects",
+    "type": "ordering",
+    "prompt": "Put the first steps with a new Rust project in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "cargo new cafe"
+      },
+      {
+        "id": "b",
+        "text": "cd cafe"
+      },
+      {
+        "id": "c",
+        "text": "Edit src/main.rs"
+      },
+      {
+        "id": "d",
+        "text": "cargo run"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Create the project, move into its folder (Cargo looks for Cargo.toml there), change the code, then build and run it."
+  }
+]

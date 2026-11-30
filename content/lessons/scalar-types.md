@@ -125,7 +125,8 @@ runs (a quantity typed by a customer). Then the result depends on the build:
   `attempt to add with overflow`. Stopping like this is called a *panic*; lesson 6.1 covers it.
 - In a **release** build (`--release`), the value **wraps around**: for a `u8`, 255 + 1 becomes 0.
 
-When you want a particular behaviour, say so with a method:
+When you want a particular behaviour, say so with a **method**: a function you call with a dot after
+a value, like `.len()` in lesson 2.1 (lesson 4.2 explains methods fully):
 
 ```rust
 // src/main.rs

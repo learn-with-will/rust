@@ -1554,5 +1554,277 @@
       }
     ],
     "explanation": "Prefer get and entry where a key may be missing; map[k] is for keys that must exist."
+  },
+  {
+    "id": "eh-01",
+    "topic": "error-handling",
+    "lesson": "panics",
+    "type": "single-choice",
+    "prompt": "Which situation is a good reason to panic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A customer typed a word instead of a number"
+      },
+      {
+        "id": "b",
+        "text": "The menu file is missing"
+      },
+      {
+        "id": "c",
+        "text": "A value breaks a rule the code depends on, such as a negative stock count"
+      },
+      {
+        "id": "d",
+        "text": "The network is slow"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Panic for bugs and broken promises in your own code; return a Result when failure is an expected part of normal use."
+  },
+  {
+    "id": "eh-02",
+    "topic": "error-handling",
+    "lesson": "panics",
+    "type": "single-choice",
+    "prompt": "What does RUST_BACKTRACE=1 add to a panic message?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The chain of function calls that led to the panic"
+      },
+      {
+        "id": "b",
+        "text": "A fix for the bug"
+      },
+      {
+        "id": "c",
+        "text": "It stops the program from panicking"
+      },
+      {
+        "id": "d",
+        "text": "The values of all variables"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A backtrace lists the calls from the panic upwards; skip the standard library entries at the top to find your own functions."
+  },
+  {
+    "id": "eh-03",
+    "topic": "error-handling",
+    "lesson": "panics",
+    "type": "match-pair",
+    "prompt": "Match each cause to the panic message it produces.",
+    "pairs": [
+      {
+        "left": "Index past the end",
+        "right": "index out of bounds: the len is 3 but the index is 5"
+      },
+      {
+        "left": "Overflow in a debug build",
+        "right": "attempt to add with overflow"
+      },
+      {
+        "left": "unwrap on None",
+        "right": "called Option::unwrap() on a None value"
+      },
+      {
+        "left": "panic! in your code",
+        "right": "Your own message"
+      }
+    ],
+    "explanation": "All of them end the program with exit code 101 and the location of the panic."
+  },
+  {
+    "id": "eh-04",
+    "topic": "error-handling",
+    "lesson": "panics",
+    "type": "single-choice",
+    "prompt": "What does Rust do by default when a panic happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unwinds: walks back up the calls and drops their values, then ends the thread"
+      },
+      {
+        "id": "b",
+        "text": "Ignores it and continues"
+      },
+      {
+        "id": "c",
+        "text": "Restarts the program"
+      },
+      {
+        "id": "d",
+        "text": "Aborts without any cleanup, always"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Unwinding is the default; panic = \"abort\" in a Cargo profile ends the program immediately instead."
+  },
+  {
+    "id": "eh-05",
+    "topic": "error-handling",
+    "lesson": "result-and-question-mark",
+    "type": "single-choice",
+    "prompt": "What does let cups: u32 = text.parse()?; do when text is \"two\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Panics"
+      },
+      {
+        "id": "b",
+        "text": "Sets cups to 0"
+      },
+      {
+        "id": "c",
+        "text": "Returns the parse error from the current function right away"
+      },
+      {
+        "id": "d",
+        "text": "Asks the user again"
+      }
+    ],
+    "answer": "c",
+    "explanation": "? gives the Ok value, or returns the Err from the enclosing function, which must itself return a Result."
+  },
+  {
+    "id": "eh-06",
+    "topic": "error-handling",
+    "lesson": "result-and-question-mark",
+    "type": "single-choice",
+    "prompt": "Why doesn't ? compile inside fn main() { ... } with no return type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "? only works on Option"
+      },
+      {
+        "id": "b",
+        "text": "? returns the error from the function, so the function must return a Result or Option"
+      },
+      {
+        "id": "c",
+        "text": "main can never use ?"
+      },
+      {
+        "id": "d",
+        "text": "? needs a semicolon after it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Give main the return type Result<(), Box<dyn Error>> and end it with Ok(()); then ? works there too."
+  },
+  {
+    "id": "eh-07",
+    "topic": "error-handling",
+    "lesson": "result-and-question-mark",
+    "type": "single-choice",
+    "prompt": "main returns Result<(), Box<dyn Error>> and a ? meets an error. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The program prints the error and exits with code 1"
+      },
+      {
+        "id": "b",
+        "text": "The program panics with exit code 101"
+      },
+      {
+        "id": "c",
+        "text": "The error is ignored"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't compile"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Returning an Err from main ends the program with Error: ... and exit code 1."
+  },
+  {
+    "id": "eh-08",
+    "topic": "error-handling",
+    "lesson": "result-and-question-mark",
+    "type": "multiple-choice",
+    "prompt": "Which of these panic when the Result is an Err? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "result.unwrap()"
+      },
+      {
+        "id": "b",
+        "text": "result.expect(\"message\")"
+      },
+      {
+        "id": "c",
+        "text": "match result { Ok(v) => ..., Err(e) => ... }"
+      },
+      {
+        "id": "d",
+        "text": "result? in a function returning Result"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "unwrap and expect panic on Err. match handles both cases and ? returns the error to the caller."
+  },
+  {
+    "id": "eh-09",
+    "topic": "error-handling",
+    "lesson": "cafe-till",
+    "type": "single-choice",
+    "prompt": "In the till, why does add_line check the menu and the stock before changing the stock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So a rejected line leaves the stock unchanged"
+      },
+      {
+        "id": "b",
+        "text": "The compiler requires checks first"
+      },
+      {
+        "id": "c",
+        "text": "HashMap can't change after a check"
+      },
+      {
+        "id": "d",
+        "text": "To make the program faster"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Every early return with Err happens before the stock is lowered, so a mistake never costs the café any portions."
+  },
+  {
+    "id": "eh-10",
+    "topic": "error-handling",
+    "lesson": "cafe-till",
+    "type": "single-choice",
+    "prompt": "What does the turbofish in cups_word.parse::<u32>() do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It says which type parse should produce"
+      },
+      {
+        "id": "b",
+        "text": "It makes parsing faster"
+      },
+      {
+        "id": "c",
+        "text": "It ignores errors"
+      },
+      {
+        "id": "d",
+        "text": "It converts the result to a string"
+      }
+    ],
+    "answer": "a",
+    "explanation": "parse can produce many types. When nothing else tells Rust which one, ::<u32> names it."
   }
 ]

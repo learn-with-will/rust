@@ -9,6 +9,14 @@
     "definedIn": "slices"
   },
   {
+    "term": "? operator",
+    "aliases": [
+      "question mark operator"
+    ],
+    "definition": "After a Result or Option: gives the value, or returns the error (or None) from the current function at once.",
+    "definedIn": "result-and-question-mark"
+  },
+  {
     "term": "array",
     "aliases": [],
     "definition": "A fixed number of values of one type, written [type; length], read by index from 0.",
@@ -30,6 +38,14 @@
     "definedIn": "structs"
   },
   {
+    "term": "backtrace",
+    "aliases": [
+      "RUST_BACKTRACE"
+    ],
+    "definition": "The list of function calls that led to a panic, shown when RUST_BACKTRACE=1 is set.",
+    "definedIn": "panics"
+  },
+  {
     "term": "binary package",
     "aliases": [],
     "definition": "A Cargo package that builds a program you can run, starting from fn main in src/main.rs.",
@@ -48,6 +64,12 @@
     "aliases": [],
     "definition": "The part of the compiler that checks the borrowing rules: many readers or one writer, and no reference outliving its value.",
     "definedIn": "references-and-borrowing"
+  },
+  {
+    "term": "Box<dyn Error>",
+    "aliases": [],
+    "definition": "A type meaning any kind of error, often used as the error type of main. Explained in lessons 8.5 and 17.1.",
+    "definedIn": "result-and-question-mark"
   },
   {
     "term": "BTreeMap",
@@ -359,11 +381,9 @@
     "definedIn": "references-and-borrowing"
   },
   {
-    "term": "Option",
+    "term": "Option<T>",
     "aliases": [
-      "Some",
-      "None",
-      "Option<T>"
+      "Some(value)"
     ],
     "definition": "The standard enum for a value that may be missing: Some(value) or None. Rust has no null.",
     "definedIn": "enums"
@@ -375,6 +395,15 @@
     ],
     "definition": "Rust's rules: each value has one owner, and the value is dropped when its owner goes out of scope. Checked by the compiler.",
     "definedIn": "ownership"
+  },
+  {
+    "term": "panic",
+    "aliases": [
+      "panic!",
+      "panicked"
+    ],
+    "definition": "Stopping the current thread with a message because something happened the code can't handle. Exit code 101.",
+    "definedIn": "panics"
   },
   {
     "term": "parameter",
@@ -433,6 +462,16 @@
     ],
     "definition": "One of Rust's three release streams: stable (every six weeks), beta (the next stable) and nightly (experimental).",
     "definedIn": "rust"
+  },
+  {
+    "term": "Result",
+    "aliases": [
+      "Ok",
+      "Err",
+      "Result<T, E>"
+    ],
+    "definition": "The standard enum for an operation that can fail: Ok(value) on success, Err(error) on failure.",
+    "definedIn": "result-and-question-mark"
   },
   {
     "term": "rust-analyzer",
@@ -541,6 +580,14 @@
     "definedIn": "structs"
   },
   {
+    "term": "turbofish",
+    "aliases": [
+      "::<>"
+    ],
+    "definition": "The ::<Type> syntax that names a type for a generic function or method, as in parse::<u32>().",
+    "definedIn": "cafe-till"
+  },
+  {
     "term": "type",
     "aliases": [],
     "definition": "What kind of value something is, which decides what you can do with it and how much memory it takes.",
@@ -554,6 +601,25 @@
     ],
     "definition": "The empty tuple (), meaning no value: what a function without a return type gives back.",
     "definedIn": "tuples-and-arrays"
+  },
+  {
+    "term": "unwinding",
+    "aliases": [
+      "unwind",
+      "abort"
+    ],
+    "definition": "What Rust does by default during a panic: walking back up the calls and dropping their values. Abort skips the cleanup.",
+    "definedIn": "panics"
+  },
+  {
+    "term": "unwrap",
+    "aliases": [
+      "expect",
+      ".unwrap()",
+      ".expect()"
+    ],
+    "definition": "Methods of Option and Result that give the value inside or panic; expect adds your own message.",
+    "definedIn": "panics"
   },
   {
     "term": "UTF-8",

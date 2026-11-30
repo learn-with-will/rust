@@ -1,0 +1,10 @@
+[
+  {"term": "panic", "aliases": ["panic!", "panicked"], "definition": "Stopping the current thread with a message because something happened the code can't handle. Exit code 101.", "definedIn": "panics"},
+  {"term": "unwinding", "aliases": ["unwind", "abort"], "definition": "What Rust does by default during a panic: walking back up the calls and dropping their values. Abort skips the cleanup.", "definedIn": "panics"},
+  {"term": "backtrace", "aliases": ["RUST_BACKTRACE"], "definition": "The list of function calls that led to a panic, shown when RUST_BACKTRACE=1 is set.", "definedIn": "panics"},
+  {"term": "unwrap", "aliases": ["expect", ".unwrap()", ".expect()"], "definition": "Methods of Option and Result that give the value inside or panic; expect adds your own message.", "definedIn": "panics"},
+  {"term": "Result", "aliases": ["Ok", "Err", "Result<T, E>"], "definition": "The standard enum for an operation that can fail: Ok(value) on success, Err(error) on failure.", "definedIn": "result-and-question-mark"},
+  {"term": "? operator", "aliases": ["question mark operator"], "definition": "After a Result or Option: gives the value, or returns the error (or None) from the current function at once.", "definedIn": "result-and-question-mark"},
+  {"term": "Box<dyn Error>", "aliases": [], "definition": "A type meaning any kind of error, often used as the error type of main. Explained in lessons 8.5 and 17.1.", "definedIn": "result-and-question-mark"},
+  {"term": "turbofish", "aliases": ["::<>"], "definition": "The ::<Type> syntax that names a type for a generic function or method, as in parse::<u32>().", "definedIn": "cafe-till"}
+]

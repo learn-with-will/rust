@@ -70,9 +70,9 @@ _Panics for bugs, Result for everything that can go wrong, and the till project.
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 6.1 | **Panics** | `panics` | Concept | panic! and what happens; RUST_BACKTRACE=1; panics already met; when panicking is right. | Book 9.1, 9.3 | ⬜ |
-| 6.2 | **Result and the ? operator** | `result-and-question-mark` | Concept | Result<T, E>; match on Ok and Err; unwrap and expect; ? to pass errors up; ? with Option; main returning Result. | Book 9.2 | ⬜ |
-| 6.3 | **Project: the café till** | `cafe-till` | Project | Track 1 in one program: menu, sizes, stock, orders from the keyboard, errors as Result, an aligned receipt. | Book 2-9 | ⬜ |
+| 6.1 | **Panics** | `panics` | Concept | panic! and what happens; RUST_BACKTRACE=1; panics already met; when panicking is right. | Book 9.1, 9.3 | ✅ |
+| 6.2 | **Result and the ? operator** | `result-and-question-mark` | Concept | Result<T, E>; match on Ok and Err; unwrap and expect; ? to pass errors up; ? with Option; main returning Result. | Book 9.2 | ✅ |
+| 6.3 | **Project: the café till** | `cafe-till` | Project | Track 1 in one program: menu, sizes, stock, orders from the keyboard, errors as Result, an aligned receipt. | Book 2-9 | ✅ |
 
 ## Track: Real programs (intermediate)
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 22 written.
+**20 chapters, 70 lessons**, 25 written.

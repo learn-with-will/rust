@@ -1,0 +1,14 @@
+[
+  {"term": "generics", "aliases": ["generic", "type parameter"], "definition": "Code with type parameters such as <T>, written once and used with many concrete types.", "definedIn": "generics"},
+  {"term": "monomorphization", "aliases": [], "definition": "The compiler writing a separate copy of generic code for each concrete type used, so generics cost nothing at run time.", "definedIn": "generics"},
+  {"term": "trait", "aliases": ["traits"], "definition": "A set of methods types can implement, describing shared behaviour, like an interface.", "definedIn": "traits"},
+  {"term": "default method", "aliases": [], "definition": "A trait method with a body; implementing types get it for free and may override it.", "definedIn": "traits"},
+  {"term": "orphan rule", "aliases": [], "definition": "You may implement a trait for a type only if the trait or the type is defined in your crate.", "definedIn": "traits"},
+  {"term": "trait bound", "aliases": ["bound", "where clause"], "definition": "A requirement on a type parameter, such as T: Priced, written in <...> or a where clause.", "definedIn": "trait-bounds"},
+  {"term": "impl Trait", "aliases": [], "definition": "As a parameter type, any type implementing the trait; as a return type, one hidden concrete type that implements it.", "definedIn": "trait-bounds"},
+  {"term": "blanket implementation", "aliases": [], "definition": "An impl for every type that meets a bound, such as impl<T: Display> ToString for T.", "definedIn": "trait-bounds"},
+  {"term": "Display", "aliases": ["fmt::Display"], "definition": "The standard trait for {} printing, always implemented by hand with a fmt method.", "definedIn": "standard-traits"},
+  {"term": "derive", "aliases": ["#[derive]"], "definition": "An attribute that asks the compiler to write standard trait implementations such as Debug, Clone or PartialEq.", "definedIn": "standard-traits"},
+  {"term": "From and Into", "aliases": ["From", "Into"], "definition": "Conversion traits: implement From<A> for B, and A gets .into() for free.", "definedIn": "standard-traits"},
+  {"term": "error type", "aliases": ["std::error::Error"], "definition": "A type, usually an enum, describing the ways an operation can fail; implements Debug, Display and std::error::Error.", "definedIn": "custom-error-types"}
+]

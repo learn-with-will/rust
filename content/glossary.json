@@ -52,6 +52,12 @@
     "definedIn": "cargo-projects"
   },
   {
+    "term": "blanket implementation",
+    "aliases": [],
+    "definition": "An impl for every type that meets a bound, such as impl<T: Display> ToString for T.",
+    "definedIn": "trait-bounds"
+  },
+  {
     "term": "bool",
     "aliases": [
       "boolean"
@@ -187,6 +193,12 @@
     "definedIn": "references-and-borrowing"
   },
   {
+    "term": "default method",
+    "aliases": [],
+    "definition": "A trait method with a body; implementing types get it for free and may override it.",
+    "definedIn": "traits"
+  },
+  {
     "term": "dependency",
     "aliases": [
       "dependencies"
@@ -204,10 +216,26 @@
     "definedIn": "vectors"
   },
   {
+    "term": "derive",
+    "aliases": [
+      "#[derive]"
+    ],
+    "definition": "An attribute that asks the compiler to write standard trait implementations such as Debug, Clone or PartialEq.",
+    "definedIn": "standard-traits"
+  },
+  {
     "term": "destructuring",
     "aliases": [],
     "definition": "Splitting a compound value into separate variables by its shape, as in let (name, price) = latte;.",
     "definedIn": "tuples-and-arrays"
+  },
+  {
+    "term": "Display",
+    "aliases": [
+      "fmt::Display"
+    ],
+    "definition": "The standard trait for {} printing, always implemented by hand with a fmt method.",
+    "definedIn": "standard-traits"
   },
   {
     "term": "drop",
@@ -241,6 +269,14 @@
     ],
     "definition": "A type whose value is exactly one of a listed set of variants.",
     "definedIn": "enums"
+  },
+  {
+    "term": "error type",
+    "aliases": [
+      "std::error::Error"
+    ],
+    "definition": "A type, usually an enum, describing the ways an operation can fail; implements Debug, Display and std::error::Error.",
+    "definedIn": "custom-error-types"
   },
   {
     "term": "exhaustive",
@@ -281,12 +317,30 @@
     "definedIn": "strings"
   },
   {
+    "term": "From and Into",
+    "aliases": [
+      "From",
+      "Into"
+    ],
+    "definition": "Conversion traits: implement From<A> for B, and A gets .into() for free.",
+    "definedIn": "standard-traits"
+  },
+  {
     "term": "garbage collector",
     "aliases": [
       "garbage collection"
     ],
     "definition": "A helper that runs alongside a program and frees memory nobody uses any more. Rust doesn't have one.",
     "definedIn": "rust"
+  },
+  {
+    "term": "generics",
+    "aliases": [
+      "generic",
+      "type parameter"
+    ],
+    "definition": "Code with type parameters such as <T>, written once and used with many concrete types.",
+    "definedIn": "generics"
   },
   {
     "term": "hash map",
@@ -325,6 +379,12 @@
     ],
     "definition": "The block impl Type { ... } that holds the methods and associated functions of a type.",
     "definedIn": "methods"
+  },
+  {
+    "term": "impl Trait",
+    "aliases": [],
+    "definition": "As a parameter type, any type implementing the trait; as a return type, one hidden concrete type that implements it.",
+    "definedIn": "trait-bounds"
   },
   {
     "term": "instance",
@@ -417,6 +477,12 @@
     "definedIn": "modules-and-privacy"
   },
   {
+    "term": "monomorphization",
+    "aliases": [],
+    "definition": "The compiler writing a separate copy of generic code for each concrete type used, so generics cost nothing at run time.",
+    "definedIn": "generics"
+  },
+  {
     "term": "move",
     "aliases": [
       "moved"
@@ -439,6 +505,12 @@
     ],
     "definition": "The standard enum for a value that may be missing: Some(value) or None. Rust has no null.",
     "definedIn": "enums"
+  },
+  {
+    "term": "orphan rule",
+    "aliases": [],
+    "definition": "You may implement a trait for a type only if the trait or the type is defined in your crate.",
+    "definedIn": "traits"
   },
   {
     "term": "ownership",
@@ -639,6 +711,23 @@
     "aliases": [],
     "definition": "A matching set of Rust tools for one version: rustc, Cargo, the standard library, its docs, rustfmt and Clippy.",
     "definedIn": "installing-rust"
+  },
+  {
+    "term": "trait",
+    "aliases": [
+      "traits"
+    ],
+    "definition": "A set of methods types can implement, describing shared behaviour, like an interface.",
+    "definedIn": "traits"
+  },
+  {
+    "term": "trait bound",
+    "aliases": [
+      "bound",
+      "where clause"
+    ],
+    "definition": "A requirement on a type parameter, such as T: Priced, written in <...> or a where clause.",
+    "definedIn": "trait-bounds"
   },
   {
     "term": "tuple",

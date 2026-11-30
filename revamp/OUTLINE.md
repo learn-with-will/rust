@@ -95,11 +95,11 @@ _Writing code once for many types, and describing shared behaviour._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 8.1 | **Generics** | `generics` | Concept | Generic functions, structs, enums and methods; no run-time cost. | Book 10.1 | ⬜ |
-| 8.2 | **Traits** | `traits` | Concept | A Priced trait; implementing it; default methods; the orphan rule. | Book 10.2 | ⬜ |
-| 8.3 | **Trait bounds** | `trait-bounds` | Concept | impl Trait parameters, <T: Trait>, +, where; returning impl Trait; blanket implementations. | Book 10.2 | ⬜ |
-| 8.4 | **Standard library traits** | `standard-traits` | Concept | Display, Debug, Clone and Copy, PartialEq/Eq, PartialOrd/Ord, Hash, Default, From and Into; derive. | Book 10.2, App. C; std docs | ⬜ |
-| 8.5 | **Custom error types** | `custom-error-types` | Concept | An OrderError enum; Display and std::error::Error; From for ?; Box<dyn Error> in short. | Book 9.2; std Error | ⬜ |
+| 8.1 | **Generics** | `generics` | Concept | Generic functions, structs, enums and methods; no run-time cost. | Book 10.1 | ✅ |
+| 8.2 | **Traits** | `traits` | Concept | A Priced trait; implementing it; default methods; the orphan rule. | Book 10.2 | ✅ |
+| 8.3 | **Trait bounds** | `trait-bounds` | Concept | impl Trait parameters, <T: Trait>, +, where; returning impl Trait; blanket implementations. | Book 10.2 | ✅ |
+| 8.4 | **Standard library traits** | `standard-traits` | Concept | Display, Debug, Clone and Copy, PartialEq/Eq, PartialOrd/Ord, Hash, Default, From and Into; derive. | Book 10.2, App. C; std docs | ✅ |
+| 8.5 | **Custom error types** | `custom-error-types` | Concept | An OrderError enum; Display and std::error::Error; From for ?; Box<dyn Error> in short. | Book 9.2; std Error | ✅ |
 
 ### 9. Lifetimes
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 29 written.
+**20 chapters, 70 lessons**, 34 written.

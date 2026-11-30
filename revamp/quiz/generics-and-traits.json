@@ -1,0 +1,122 @@
+[
+  {"id": "gt-01", "topic": "generics-and-traits", "lesson": "generics", "type": "single-choice",
+   "prompt": "fn smallest<T>(list: &[T]) -> &T uses item < smallest and fails to compile. Why?",
+   "options": [
+     {"id": "a", "text": "Generic functions can't use operators"},
+     {"id": "b", "text": "T could be any type, including ones that can't be compared; add the bound T: PartialOrd"},
+     {"id": "c", "text": "Slices can't be generic"},
+     {"id": "d", "text": "The function must return T, not &T"}
+   ],
+   "answer": "b",
+   "explanation": "The compiler checks generic code for every possible T. A trait bound promises the operation exists."},
+  {"id": "gt-02", "topic": "generics-and-traits", "lesson": "generics", "type": "single-choice",
+   "prompt": "Why does generic code run as fast as hand-written code?",
+   "options": [
+     {"id": "a", "text": "The compiler writes a separate copy for each concrete type used (monomorphization)"},
+     {"id": "b", "text": "Rust checks the type while running, very quickly"},
+     {"id": "c", "text": "Generics only work with numbers"},
+     {"id": "d", "text": "It doesn't: generics are slower"}
+   ],
+   "answer": "a",
+   "explanation": "Each generic call is compiled for one specific type, at the cost of some compile time and program size."},
+  {"id": "gt-03", "topic": "generics-and-traits", "lesson": "generics", "type": "single-choice",
+   "prompt": "What is the difference between impl<T> Labeled<T> { ... } and impl Labeled<u32> { ... }?",
+   "options": [
+     {"id": "a", "text": "None"},
+     {"id": "b", "text": "The first adds methods for every T; the second only for Labeled<u32>"},
+     {"id": "c", "text": "The second is a syntax error"},
+     {"id": "d", "text": "The first only works for numbers"}
+   ],
+   "answer": "b",
+   "explanation": "impl<T> declares a type parameter for the whole block; naming a concrete type limits the methods to it."},
+  {"id": "gt-04", "topic": "generics-and-traits", "lesson": "traits", "type": "single-choice",
+   "prompt": "In trait Priced { fn price_cents(&self) -> u32; fn label(&self) -> String { ... } }, which method must every implementing type write?",
+   "options": [
+     {"id": "a", "text": "Both"},
+     {"id": "b", "text": "Only price_cents: label has a default body"},
+     {"id": "c", "text": "Only label"},
+     {"id": "d", "text": "Neither"}
+   ],
+   "answer": "b",
+   "explanation": "Methods ending in ; are required; methods with a body are defaults that types may override."},
+  {"id": "gt-05", "topic": "generics-and-traits", "lesson": "traits", "type": "single-choice",
+   "prompt": "Why can't your crate implement std::fmt::Display for Vec<u32>?",
+   "options": [
+     {"id": "a", "text": "Vec can never be printed"},
+     {"id": "b", "text": "The orphan rule: the trait or the type must be defined in your crate"},
+     {"id": "c", "text": "Display can't be implemented by hand"},
+     {"id": "d", "text": "Vec<u32> already implements Display"}
+   ],
+   "answer": "b",
+   "explanation": "Both Display and Vec belong to the standard library. If any crate could do it, two crates could conflict."},
+  {"id": "gt-06", "topic": "generics-and-traits", "lesson": "trait-bounds", "type": "single-choice",
+   "prompt": "Which signature accepts a MenuItem and a Combo (both Priced) as its two arguments?",
+   "options": [
+     {"id": "a", "text": "fn pair<T: Priced>(a: &T, b: &T)"},
+     {"id": "b", "text": "fn pair(a: &impl Priced, b: &impl Priced)"},
+     {"id": "c", "text": "fn pair(a: &Priced, b: &Priced)"},
+     {"id": "d", "text": "fn pair(a: MenuItem, b: MenuItem)"}
+   ],
+   "answer": "b",
+   "explanation": "One type parameter T means one type. Two impl Priced parameters may be different types."},
+  {"id": "gt-07", "topic": "generics-and-traits", "lesson": "trait-bounds", "type": "single-choice",
+   "prompt": "fn todays_special() -> impl Priced returns a MenuItem on weekdays and a Combo at weekends. What happens?",
+   "options": [
+     {"id": "a", "text": "It works"},
+     {"id": "b", "text": "It doesn't compile: -> impl Trait must always return the same concrete type"},
+     {"id": "c", "text": "It panics at weekends"},
+     {"id": "d", "text": "Rust picks the larger type"}
+   ],
+   "answer": "b",
+   "explanation": "impl Trait hides one concrete type. Returning different types needs a trait object (lesson 17.1)."},
+  {"id": "gt-08", "topic": "generics-and-traits", "lesson": "standard-traits", "type": "multiple-choice",
+   "prompt": "Which traits can #[derive(...)] write for you? Select all that apply.",
+   "options": [
+     {"id": "a", "text": "Debug"},
+     {"id": "b", "text": "Display"},
+     {"id": "c", "text": "Clone"},
+     {"id": "d", "text": "PartialOrd"}
+   ],
+   "answer": ["a", "c", "d"],
+   "explanation": "Display can't be derived: only you know how your type should look to people."},
+  {"id": "gt-09", "topic": "generics-and-traits", "lesson": "standard-traits", "type": "single-choice",
+   "prompt": "Why does #[derive(Clone, Copy)] fail on a struct with a name: String field?",
+   "options": [
+     {"id": "a", "text": "String doesn't implement Copy: copying it would need a copy of heap data"},
+     {"id": "b", "text": "Copy must be derived before Clone"},
+     {"id": "c", "text": "Structs can never be Copy"},
+     {"id": "d", "text": "Copy needs Display"}
+   ],
+   "answer": "a",
+   "explanation": "Copy is only for types without heap data. Derive Clone alone and call .clone() where you need a copy."},
+  {"id": "gt-10", "topic": "generics-and-traits", "lesson": "standard-traits", "type": "single-choice",
+   "prompt": "You implemented From<u32> for Cents. What else do you get?",
+   "options": [
+     {"id": "a", "text": "Nothing"},
+     {"id": "b", "text": "Into<Cents> for u32, so let c: Cents = 280.into(); works"},
+     {"id": "c", "text": "Display for Cents"},
+     {"id": "d", "text": "Copy for Cents"}
+   ],
+   "answer": "b",
+   "explanation": "The standard library implements Into for every type pair that has From."},
+  {"id": "gt-11", "topic": "generics-and-traits", "lesson": "custom-error-types", "type": "single-choice",
+   "prompt": "cups_for returns Result<u32, OrderError> and uses text.parse()?, which fails with ParseIntError. What makes that compile?",
+   "options": [
+     {"id": "a", "text": "Nothing; ? only works with matching error types"},
+     {"id": "b", "text": "An impl From<ParseIntError> for OrderError, which ? uses to convert"},
+     {"id": "c", "text": "#[derive(Debug)] on OrderError"},
+     {"id": "d", "text": "impl Display for ParseIntError"}
+   ],
+   "answer": "b",
+   "explanation": "? passes the error through From::from before returning it."},
+  {"id": "gt-12", "topic": "generics-and-traits", "lesson": "custom-error-types", "type": "single-choice",
+   "prompt": "Why is an error enum better than String errors for a library?",
+   "options": [
+     {"id": "a", "text": "Enums print faster"},
+     {"id": "b", "text": "Callers can match on the variant to react differently to each failure"},
+     {"id": "c", "text": "Strings can't be returned in a Result"},
+     {"id": "d", "text": "The compiler requires it"}
+   ],
+   "answer": "b",
+   "explanation": "Variants are for code; the Display text is for people. Matching on message text breaks when the wording changes."}
+]

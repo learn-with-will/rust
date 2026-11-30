@@ -3,10 +3,10 @@ slug: integration-and-doc-tests
 title: "Integration and documentation tests"
 topic: testing
 kind: task
-summary: "Test the café library from the outside with the tests folder, keep main.rs thin so everything is testable, and write documentation examples that cargo test runs."
+summary: "Test the café library from outside with the tests folder, keep main.rs thin so everything is testable, and write doc examples that cargo test runs."
 goal: "Write an integration test in tests/, explain why logic belongs in lib.rs, document a function with /// and an example, and run doc tests and cargo doc."
 requires: [unit-tests, packages-and-crates]
-api: ["tests/*.rs", "/// # Examples", "cargo doc --open"]
+api: ["tests/*.rs", "/// doc comments", "cargo doc --open"]
 tags: [testing, integration-tests, doc-tests, documentation]
 related: [unit-tests, cafe-cli, workspaces]
 ---

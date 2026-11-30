@@ -23,12 +23,12 @@ _Variables, types, functions and control flow: the building blocks of every Rust
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 2.1 | **Variables and mutability** | `variables-and-mutability` | Concept | let, immutable by default; mut; the error when you forget it; constants; shadowing vs. mut. | Book 3.1 | ⬜ |
-| 2.2 | **Numbers, booleans and characters** | `scalar-types` | Concept | Integer types; prices in cents, not floats; overflow (debug panics, release wraps); as casts; bool; char; type inference. | Book 3.2; std primitive types | ⬜ |
-| 2.3 | **Tuples and arrays** | `tuples-and-arrays` | Concept | Tuples and destructuring; fixed-length arrays; indexing and the out-of-bounds panic. | Book 3.2 | ⬜ |
-| 2.4 | **Functions** | `functions` | Concept | fn, typed parameters, return types; statements vs. expressions; the mismatched-types error from an extra semicolon; comments. | Book 3.3, 3.4 | ⬜ |
-| 2.5 | **Control flow** | `control-flow` | Concept | if as an expression; loop with a break value, while, for over ranges and arrays; loop labels. | Book 3.5 | ⬜ |
-| 2.6 | **Project: the price calculator** | `price-calculator` | Project | Print the menu, read an item number and a quantity from the keyboard, print the price. | Book 2 | ⬜ |
+| 2.1 | **Variables and mutability** | `variables-and-mutability` | Concept | let, immutable by default; mut; the error when you forget it; constants; shadowing vs. mut. | Book 3.1 | ✅ |
+| 2.2 | **Numbers, booleans and characters** | `scalar-types` | Concept | Integer types; prices in cents, not floats; overflow (debug panics, release wraps); as casts; bool; char; type inference. | Book 3.2; std primitive types | ✅ |
+| 2.3 | **Tuples and arrays** | `tuples-and-arrays` | Concept | Tuples and destructuring; fixed-length arrays; indexing and the out-of-bounds panic. | Book 3.2 | ✅ |
+| 2.4 | **Functions** | `functions` | Concept | fn, typed parameters, return types; statements vs. expressions; the mismatched-types error from an extra semicolon; comments. | Book 3.3, 3.4 | ✅ |
+| 2.5 | **Control flow** | `control-flow` | Concept | if as an expression; loop with a break value, while, for over ranges and arrays; loop labels. | Book 3.5 | ✅ |
+| 2.6 | **Project: the price calculator** | `price-calculator` | Project | Print the menu, read an item number and a quantity from the keyboard, print the price. | Book 2 | ✅ |
 
 ### 3. Ownership
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 4 written.
+**20 chapters, 70 lessons**, 10 written.

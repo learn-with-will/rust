@@ -1,0 +1,21 @@
+[
+  {"term": "variable", "aliases": ["binding", "let"], "definition": "A name for a value, created with let. Immutable unless declared with let mut.", "definedIn": "variables-and-mutability"},
+  {"term": "immutable", "aliases": ["mutable", "mut"], "definition": "Immutable: can't be changed after it is set, the default for Rust variables. Mutable (let mut) can be changed.", "definedIn": "variables-and-mutability"},
+  {"term": "constant", "aliases": ["const"], "definition": "A value fixed for the whole program, declared with const, with a written type and a name in capitals.", "definedIn": "variables-and-mutability"},
+  {"term": "shadowing", "aliases": [], "definition": "Declaring a new variable with the same name as an earlier one, which hides it. The new one may have a different type.", "definedIn": "variables-and-mutability"},
+  {"term": "type", "aliases": [], "definition": "What kind of value something is, which decides what you can do with it and how much memory it takes.", "definedIn": "scalar-types"},
+  {"term": "integer", "aliases": ["u32", "i32", "usize"], "definition": "A whole number type: signed (i8 to i128, isize) or unsigned (u8 to u128, usize). The default is i32.", "definedIn": "scalar-types"},
+  {"term": "floating-point number", "aliases": ["f64", "f32", "float"], "definition": "A number with a fractional part, stored in binary as an approximation. Rust has f32 and f64.", "definedIn": "scalar-types"},
+  {"term": "integer overflow", "aliases": ["overflow"], "definition": "A result too big or small for its type. Debug builds panic; release builds wrap around.", "definedIn": "scalar-types"},
+  {"term": "char", "aliases": ["character"], "definition": "One Unicode character in single quotes, such as 'M' or 'é'. Always 4 bytes.", "definedIn": "scalar-types"},
+  {"term": "bool", "aliases": ["boolean"], "definition": "The type with two values, true and false, used for conditions.", "definedIn": "scalar-types"},
+  {"term": "tuple", "aliases": [], "definition": "A fixed group of values that may have different types, such as (\"Latte\", 350). Read with .0, .1 or by destructuring.", "definedIn": "tuples-and-arrays"},
+  {"term": "unit type", "aliases": ["()", "unit"], "definition": "The empty tuple (), meaning no value: what a function without a return type gives back.", "definedIn": "tuples-and-arrays"},
+  {"term": "array", "aliases": [], "definition": "A fixed number of values of one type, written [type; length], read by index from 0.", "definedIn": "tuples-and-arrays"},
+  {"term": "destructuring", "aliases": [], "definition": "Splitting a compound value into separate variables by its shape, as in let (name, price) = latte;.", "definedIn": "tuples-and-arrays"},
+  {"term": "parameter", "aliases": ["argument"], "definition": "A variable in a function's definition that receives a value when called. The value passed in is the argument.", "definedIn": "functions"},
+  {"term": "expression", "aliases": [], "definition": "Code that produces a value, such as 350, price + 50 or a block whose last line has no semicolon.", "definedIn": "functions"},
+  {"term": "statement", "aliases": [], "definition": "An instruction that produces no value, such as let total = 5; or any expression followed by a semicolon.", "definedIn": "functions"},
+  {"term": "range", "aliases": ["1..=3"], "definition": "A sequence of numbers: 1..3 is 1 and 2; 1..=3 includes 3.", "definedIn": "control-flow"},
+  {"term": "loop label", "aliases": ["label"], "definition": "A name such as 'tables on a loop, so break 'tables can leave that loop from inside a nested one.", "definedIn": "control-flow"}
+]

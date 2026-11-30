@@ -313,5 +313,369 @@
       "d"
     ],
     "explanation": "Create the project, move into its folder (Cargo looks for Cargo.toml there), change the code, then build and run it."
+  },
+  {
+    "id": "ba-01",
+    "topic": "basics",
+    "lesson": "variables-and-mutability",
+    "type": "single-choice",
+    "prompt": "let quantity = 2; followed later by quantity = 3; What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "quantity becomes 3"
+      },
+      {
+        "id": "b",
+        "text": "A compile error: cannot assign twice to immutable variable"
+      },
+      {
+        "id": "c",
+        "text": "The program panics when it reaches that line"
+      },
+      {
+        "id": "d",
+        "text": "A warning, then quantity becomes 3"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Variables are immutable by default. The compiler refuses the program (E0384) and suggests let mut quantity."
+  },
+  {
+    "id": "ba-02",
+    "topic": "basics",
+    "lesson": "variables-and-mutability",
+    "type": "single-choice",
+    "prompt": "let name = \"Flat white\"; let name = name.len(); Why does this compile, when the same change with let mut does not?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The second let creates a new variable, which may have a different type"
+      },
+      {
+        "id": "b",
+        "text": "len() changes the text into a number in place"
+      },
+      {
+        "id": "c",
+        "text": "Rust converts text to numbers automatically"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't compile either"
+      }
+    ],
+    "answer": "a",
+    "explanation": "This is shadowing: a new variable with the same name. A mut variable keeps its type, so assigning a usize to a &str variable is a mismatched-types error."
+  },
+  {
+    "id": "ba-03",
+    "topic": "basics",
+    "lesson": "variables-and-mutability",
+    "type": "multiple-choice",
+    "prompt": "Which are true of const MAX_ITEMS_PER_ORDER: u32 = 20; ? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The type must be written"
+      },
+      {
+        "id": "b",
+        "text": "It can be declared outside any function"
+      },
+      {
+        "id": "c",
+        "text": "It can be made mutable with mut"
+      },
+      {
+        "id": "d",
+        "text": "Its value must be known when compiling"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Constants always need a type, can live at the top of a file, are never mutable and must be computable at compile time."
+  },
+  {
+    "id": "ba-04",
+    "topic": "basics",
+    "lesson": "scalar-types",
+    "type": "single-choice",
+    "prompt": "Why does the till keep prices as whole cents in a u32 instead of euros in an f64?",
+    "options": [
+      {
+        "id": "a",
+        "text": "f64 can't hold numbers above 100"
+      },
+      {
+        "id": "b",
+        "text": "Floating-point numbers are approximations, so 0.1 + 0.2 isn't exactly 0.3"
+      },
+      {
+        "id": "c",
+        "text": "Integers print faster"
+      },
+      {
+        "id": "d",
+        "text": "Rust has no decimal numbers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Most decimal fractions can't be stored exactly in binary. Whole cents in an integer are exact."
+  },
+  {
+    "id": "ba-05",
+    "topic": "basics",
+    "lesson": "scalar-types",
+    "type": "single-choice",
+    "prompt": "A u8 holding 255 gets 1 added while the program runs. What happens in a release build (cargo run --release)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The program panics with attempt to add with overflow"
+      },
+      {
+        "id": "b",
+        "text": "The value wraps around to 0"
+      },
+      {
+        "id": "c",
+        "text": "The value becomes 256"
+      },
+      {
+        "id": "d",
+        "text": "The compiler always catches it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Debug builds check for overflow and panic; release builds wrap around unless you change that setting or use methods like saturating_add."
+  },
+  {
+    "id": "ba-06",
+    "topic": "basics",
+    "lesson": "scalar-types",
+    "type": "match-pair",
+    "prompt": "Match each value to its type.",
+    "pairs": [
+      {
+        "left": "'M'",
+        "right": "char"
+      },
+      {
+        "left": "true",
+        "right": "bool"
+      },
+      {
+        "left": "3.5",
+        "right": "f64"
+      },
+      {
+        "left": "let cups = 2;",
+        "right": "i32"
+      }
+    ],
+    "explanation": "Single quotes make a char; a decimal number defaults to f64 and a whole number to i32."
+  },
+  {
+    "id": "ba-07",
+    "topic": "basics",
+    "lesson": "tuples-and-arrays",
+    "type": "single-choice",
+    "prompt": "let opening_hours = [7, 7, 7, 7, 7, 8, 9]; Which expression gives Saturday's hour (the sixth day)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "opening_hours[6]"
+      },
+      {
+        "id": "b",
+        "text": "opening_hours[5]"
+      },
+      {
+        "id": "c",
+        "text": "opening_hours.6"
+      },
+      {
+        "id": "d",
+        "text": "opening_hours(5)"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Array indexes start at 0, so the sixth value is [5]. The .0, .1 form is for tuples."
+  },
+  {
+    "id": "ba-08",
+    "topic": "basics",
+    "lesson": "tuples-and-arrays",
+    "type": "single-choice",
+    "prompt": "An index typed by the user is past the end of an array. What does Rust do while the program runs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Returns whatever value is in memory after the array"
+      },
+      {
+        "id": "b",
+        "text": "Returns 0"
+      },
+      {
+        "id": "c",
+        "text": "Stops the program with index out of bounds"
+      },
+      {
+        "id": "d",
+        "text": "Makes the array longer"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Every index is checked. A bad index panics with a message like index out of bounds: the len is 7 but the index is 10."
+  },
+  {
+    "id": "ba-09",
+    "topic": "basics",
+    "lesson": "functions",
+    "type": "single-choice",
+    "prompt": "fn price_with_milk(price: u32) -> u32 { price + 50; } fails with expected u32, found (). Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50 is not a u32"
+      },
+      {
+        "id": "b",
+        "text": "The semicolon turns the last line into a statement, so the body returns ()"
+      },
+      {
+        "id": "c",
+        "text": "Functions need the return keyword"
+      },
+      {
+        "id": "d",
+        "text": "The parameter has no type"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A function returns the value of its last expression. With a semicolon there is no such expression, so the body gives the unit value ()."
+  },
+  {
+    "id": "ba-10",
+    "topic": "basics",
+    "lesson": "functions",
+    "type": "fill-blank",
+    "prompt": "In let total = { let a = 350; let b = 280; a + b }; the value of total is ___.",
+    "answer": [
+      "630"
+    ],
+    "explanation": "A block is an expression; its value is its last expression without a semicolon, a + b."
+  },
+  {
+    "id": "ba-11",
+    "topic": "basics",
+    "lesson": "control-flow",
+    "type": "single-choice",
+    "prompt": "let price = if is_member { 300 } else { \"full price\" }; What does the compiler say?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: price is a number or text depending on is_member"
+      },
+      {
+        "id": "b",
+        "text": "if and else have incompatible types"
+      },
+      {
+        "id": "c",
+        "text": "if can't be used after let"
+      },
+      {
+        "id": "d",
+        "text": "is_member must be a number"
+      }
+    ],
+    "answer": "b",
+    "explanation": "if is an expression, and a variable has one type, so every branch must give the same type."
+  },
+  {
+    "id": "ba-12",
+    "topic": "basics",
+    "lesson": "control-flow",
+    "type": "match-pair",
+    "prompt": "Match each loop to when you'd use it.",
+    "pairs": [
+      {
+        "left": "for",
+        "right": "Go through every value of an array or range"
+      },
+      {
+        "left": "while",
+        "right": "Repeat as long as a condition holds"
+      },
+      {
+        "left": "loop",
+        "right": "Repeat until a break, which can return a value"
+      },
+      {
+        "left": "break 'tables",
+        "right": "Leave an outer loop from inside an inner one"
+      }
+    ],
+    "explanation": "Most Rust code uses for; loop with break value and labels cover the special cases."
+  },
+  {
+    "id": "ba-13",
+    "topic": "basics",
+    "lesson": "control-flow",
+    "type": "single-choice",
+    "prompt": "How many times does for n in 1..3 run its body?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Twice: 1 and 2"
+      },
+      {
+        "id": "b",
+        "text": "Three times: 1, 2 and 3"
+      },
+      {
+        "id": "c",
+        "text": "Once"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't compile"
+      }
+    ],
+    "answer": "a",
+    "explanation": "1..3 stops before 3. Write 1..=3 to include the last number."
+  },
+  {
+    "id": "ba-14",
+    "topic": "basics",
+    "lesson": "price-calculator",
+    "type": "single-choice",
+    "prompt": "In the price calculator, line.trim().parse() turns the typed text into a number. How does Rust know to make a u32?",
+    "options": [
+      {
+        "id": "a",
+        "text": "parse always makes a u32"
+      },
+      {
+        "id": "b",
+        "text": "From the function's return type, u32, where the result goes"
+      },
+      {
+        "id": "c",
+        "text": "trim() decides the type"
+      },
+      {
+        "id": "d",
+        "text": "From what the user types"
+      }
+    ],
+    "answer": "b",
+    "explanation": "parse can produce many types. Rust infers the one needed from where the result is used: here the function returns a u32."
   }
 ]

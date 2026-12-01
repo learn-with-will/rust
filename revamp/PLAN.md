@@ -71,6 +71,13 @@ comes from a real run (decision 1 in §7).
   volatile-facts table. Browser check: home, lessons page with the three tracks, "Next" across chapter
   and track boundaries (none after the last lesson), a quick quiz, dark mode at 375 px. Only step 8
   (publish) is left, on your OK.
+- **Published 2026-12-01 (step 8):** repo `learn-with-will/rust` created under the org, `main` pushed,
+  Pages enabled (Actions); deploy run 46565155995 succeeded (build + deploy). Live at
+  https://learn-with-will.github.io/rust/ : home, deep links, file tabs with Rust highlighting and a quiz
+  checked. Portal card added in learn-with-will.github.io (6f58a49: Language category, Intermediate,
+  70 lessons, 9 h, #B7410E, custom hexagon mark) and checked live. Cleanup done: launch entry
+  `rust-dev`, worktree `course-shell-rust` (junction unlinked first), `rust-lab`; the checker now lives
+  in `revamp/tools/`. Rust 1.100.1 stays installed unless you want it removed (`rustup self uninstall`).
 - **Shell note:** a sequence diagram's minimum width is 9 rem per actor + 3 rem, so a 3-actor
   diagram (480 px) scrolls inside its own box on a phone (302 px column). Same in the Docker course;
   a shell change, if wanted, goes on its own branch.

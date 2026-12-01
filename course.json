@@ -55,13 +55,32 @@
     "color": "#B7410E"
   },
   "home": {
-    "badge": "A clear path from your first program to fearless concurrency",
+    "badge": "A clear path from your first program to a multithreaded server",
+    "headline": [
+      "Learn ",
+      "Rust",
+      " one clear step at a time."
+    ],
     "searchExamples": [
       "Ownership",
       "Borrowing",
       "Result"
     ],
-    "featuredLesson": "cargo-projects"
+    "featuredLesson": "ownership",
+    "featuredCode": {
+      "lang": "rust",
+      "code": "fn main() {\n    let order1 = String::from(\"flat white\");\n    let order2 = order1.clone();\n\n    println!(\"Order: {order1}\");\n    println!(\"Order: {order2}\");\n}"
+    },
+    "quizPreview": {
+      "topic": "Ownership",
+      "prompt": "let order2 = order1; where order1 is a String. Can order1 still be used?",
+      "options": [
+        "Yes, both own a copy of the text",
+        "No: ownership moved to order2",
+        "Only for reading"
+      ],
+      "selected": 1
+    }
   },
   "codeLanguages": [
     "rust",

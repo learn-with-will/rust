@@ -1,0 +1,16 @@
+[
+  {"term": "associated type", "aliases": ["type Item"], "definition": "A type declared in a trait with type Name; and chosen once by each implementation, like Iterator::Item.", "definedIn": "advanced-traits"},
+  {"term": "operator overloading", "aliases": ["std::ops", "Add"], "definition": "Giving an operator such as + a meaning for your type by implementing its trait from std::ops.", "definedIn": "advanced-traits"},
+  {"term": "supertrait", "aliases": [], "definition": "A trait required by another: trait A: B means every type implementing A must implement B.", "definedIn": "advanced-traits"},
+  {"term": "newtype", "aliases": ["newtype pattern"], "definition": "A one-field tuple struct wrapping another type, used for type safety or to get around the orphan rule.", "definedIn": "advanced-traits"},
+  {"term": "type alias", "aliases": [], "definition": "type Name = Type; a second name for an existing type, not a new type.", "definedIn": "advanced-types-and-functions"},
+  {"term": "never type", "aliases": ["!"], "definition": "The type ! of expressions that never produce a value, such as panic! or continue. Fully stable since Rust 1.100.", "definedIn": "advanced-types-and-functions"},
+  {"term": "dynamically sized type", "aliases": ["DST", "?Sized", "Sized"], "definition": "A type with no size known when compiling, such as str, [T] or dyn Trait; used behind pointers.", "definedIn": "advanced-types-and-functions"},
+  {"term": "function pointer", "aliases": ["fn(u32) -> u32"], "definition": "A value of type fn(Args) -> Ret pointing to a named function.", "definedIn": "advanced-types-and-functions"},
+  {"term": "macro_rules!", "aliases": ["declarative macro"], "definition": "Defines a macro by rules: patterns over code, each with a template it expands to.", "definedIn": "macros"},
+  {"term": "procedural macro", "aliases": ["proc macro"], "definition": "A macro written as a Rust function in a proc-macro crate: derive, attribute or function-like.", "definedIn": "macros"},
+  {"term": "unsafe", "aliases": ["unsafe block", "unsafe fn"], "definition": "Marks code where the programmer guarantees memory safety; allows five extra operations such as dereferencing raw pointers.", "definedIn": "unsafe-rust"},
+  {"term": "raw pointer", "aliases": ["*const T", "*mut T"], "definition": "A pointer without Rust's guarantees; safe to create, unsafe to dereference.", "definedIn": "unsafe-rust"},
+  {"term": "undefined behaviour", "aliases": ["undefined behavior"], "definition": "What happens when unsafe code breaks Rust's rules: the program may do anything, including seeming to work.", "definedIn": "unsafe-rust"},
+  {"term": "FFI", "aliases": ["unsafe extern", "foreign function interface"], "definition": "Calling code written in other languages, declared in an unsafe extern block.", "definedIn": "unsafe-rust"}
+]

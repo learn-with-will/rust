@@ -201,10 +201,10 @@ _Advanced traits and types, macros, and unsafe Rust._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 18.1 | **Advanced traits** | `advanced-traits` | Concept | Associated types; operator overloading; supertraits; the newtype pattern; fully qualified syntax. | Book 20.2 | ⬜ |
-| 18.2 | **Advanced types and functions** | `advanced-types-and-functions` | Concept | Type aliases; the never type (stable since 1.100); DSTs and Sized; function pointers; returning closures. | Book 20.3, 20.4; Rust 1.100 release notes | ⬜ |
-| 18.3 | **Macros** | `macros` | Concept | Macros vs. functions; macro_rules!; derive, attribute and function-like procedural macros. | Book 20.5; Reference: macros | ⬜ |
-| 18.4 | **Unsafe Rust** | `unsafe-rust` | Concept | What unsafe allows and doesn't switch off; raw pointers; unsafe extern blocks; safe APIs around unsafe code; Miri. | Book 20.1; Rustonomicon; Edition Guide | ⬜ |
+| 18.1 | **Advanced traits** | `advanced-traits` | Concept | Associated types; operator overloading; supertraits; the newtype pattern; fully qualified syntax. | Book 20.2 | ✅ |
+| 18.2 | **Advanced types and functions** | `advanced-types-and-functions` | Concept | Type aliases; the never type (stable since 1.100); DSTs and Sized; function pointers; returning closures. | Book 20.3, 20.4; Rust 1.100 release notes | ✅ |
+| 18.3 | **Macros** | `macros` | Concept | Macros vs. functions; macro_rules!; derive, attribute and function-like procedural macros. | Book 20.5; Reference: macros | ✅ |
+| 18.4 | **Unsafe Rust** | `unsafe-rust` | Concept | What unsafe allows and doesn't switch off; raw pointers; unsafe extern blocks; safe APIs around unsafe code; Miri. | Book 20.1; Rustonomicon; Edition Guide | ✅ |
 
 ### 19. Popular crates
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 61 written.
+**20 chapters, 70 lessons**, 65 written.

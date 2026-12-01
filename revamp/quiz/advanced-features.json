@@ -1,0 +1,100 @@
+[
+  {"id": "af-01", "topic": "advanced-features", "lesson": "advanced-traits", "type": "single-choice",
+   "prompt": "Why does Iterator use an associated type (type Item) rather than a type parameter (Iterator<T>)?",
+   "options": [
+     {"id": "a", "text": "So each type has exactly one implementation, and the item type is always known"},
+     {"id": "b", "text": "Type parameters are slower"},
+     {"id": "c", "text": "Traits can't have type parameters"},
+     {"id": "d", "text": "To allow several Item types per iterator"}
+   ],
+   "answer": "a",
+   "explanation": "With Iterator<T>, one type could implement it for several T, and every call would have to say which."},
+  {"id": "af-02", "topic": "advanced-features", "lesson": "advanced-traits", "type": "single-choice",
+   "prompt": "How do you make Cents(350) + Cents(280) work?",
+   "options": [
+     {"id": "a", "text": "Implement std::ops::Add for Cents, with type Output = Cents"},
+     {"id": "b", "text": "Derive Add"},
+     {"id": "c", "text": "Write a + macro"},
+     {"id": "d", "text": "It works automatically for tuple structs"}
+   ],
+   "answer": "a",
+   "explanation": "Each operator has a trait in std::ops; a + b calls a.add(b)."},
+  {"id": "af-03", "topic": "advanced-features", "lesson": "advanced-traits", "type": "single-choice",
+   "prompt": "You want Display for Vec<String>, which the orphan rule forbids. What's the usual fix?",
+   "options": [
+     {"id": "a", "text": "A newtype: struct Notes(Vec<String>), then impl Display for Notes"},
+     {"id": "b", "text": "unsafe impl Display"},
+     {"id": "c", "text": "A type alias for Vec<String>"},
+     {"id": "d", "text": "It can't be done"}
+   ],
+   "answer": "a",
+   "explanation": "The wrapper is your type, so implementing a foreign trait for it is allowed; it costs nothing at run time."},
+  {"id": "af-04", "topic": "advanced-features", "lesson": "advanced-types-and-functions", "type": "single-choice",
+   "prompt": "In match text.parse() { Ok(n) => n, Err(_) => continue }, why do the arms' types agree?",
+   "options": [
+     {"id": "a", "text": "continue returns 0"},
+     {"id": "b", "text": "continue has the never type !, which fits wherever any type is expected"},
+     {"id": "c", "text": "match ignores types"},
+     {"id": "d", "text": "They don't; it's a compile error"}
+   ],
+   "answer": "b",
+   "explanation": "Expressions that never produce a value (continue, return, panic!) have type !. Since Rust 1.100, ! can be named anywhere."},
+  {"id": "af-05", "topic": "advanced-features", "lesson": "advanced-types-and-functions", "type": "single-choice",
+   "prompt": "type Cents = u32; and a variable grams: u32. Does cents + grams compile?",
+   "options": [
+     {"id": "a", "text": "Yes: a type alias is the same type, just another name"},
+     {"id": "b", "text": "No: aliases are new types"},
+     {"id": "c", "text": "Only with as"},
+     {"id": "d", "text": "Only in release builds"}
+   ],
+   "answer": "a",
+   "explanation": "Use a newtype when you want the compiler to keep the two apart."},
+  {"id": "af-06", "topic": "advanced-features", "lesson": "advanced-types-and-functions", "type": "single-choice",
+   "prompt": "fn framed<T: Display>(value: &T) rejects a &str argument. What's missing?",
+   "options": [
+     {"id": "a", "text": "?Sized: T would be str, which has no size known when compiling"},
+     {"id": "b", "text": "Clone"},
+     {"id": "c", "text": "A lifetime"},
+     {"id": "d", "text": "Nothing; it works"}
+   ],
+   "answer": "a",
+   "explanation": "Generic parameters are Sized by default; T: ?Sized allows unsized types behind a reference."},
+  {"id": "af-07", "topic": "advanced-features", "lesson": "macros", "type": "single-choice",
+   "prompt": "What does $( ... ),* mean in a macro_rules! pattern?",
+   "options": [
+     {"id": "a", "text": "Repeat the part zero or more times, separated by commas"},
+     {"id": "b", "text": "Multiply the values"},
+     {"id": "c", "text": "Match any single token"},
+     {"id": "d", "text": "A comment"}
+   ],
+   "answer": "a",
+   "explanation": "+ instead of * means one or more; the same $(...)* in the template repeats the output."},
+  {"id": "af-08", "topic": "advanced-features", "lesson": "macros", "type": "match-pair",
+   "prompt": "Match each procedural macro kind to an example you've used.",
+   "pairs": [
+     {"left": "derive", "right": "#[derive(Debug)]"},
+     {"left": "attribute", "right": "#[tokio::main]"},
+     {"left": "declarative (macro_rules!)", "right": "vec![1, 2, 3]"}
+   ],
+   "explanation": "vec! is declarative; derive and attribute macros are procedural, defined in proc-macro crates."},
+  {"id": "af-09", "topic": "advanced-features", "lesson": "unsafe-rust", "type": "single-choice",
+   "prompt": "What does an unsafe block switch off?",
+   "options": [
+     {"id": "a", "text": "The borrow checker"},
+     {"id": "b", "text": "Nothing: it allows five extra operations, like dereferencing raw pointers, and every other check stays on"},
+     {"id": "c", "text": "Type checking"},
+     {"id": "d", "text": "All warnings"}
+   ],
+   "answer": "b",
+   "explanation": "You become responsible for those five operations being correct; references keep their rules."},
+  {"id": "af-10", "topic": "advanced-features", "lesson": "unsafe-rust", "type": "multiple-choice",
+   "prompt": "Which are rules of the 2024 edition? Select all that apply.",
+   "options": [
+     {"id": "a", "text": "Foreign functions are declared in unsafe extern blocks"},
+     {"id": "b", "text": "Unsafe operations inside an unsafe fn need their own unsafe block (warned otherwise)"},
+     {"id": "c", "text": "References to static mut are refused by default"},
+     {"id": "d", "text": "Raw pointers can't be created"}
+   ],
+   "answer": ["a", "b", "c"],
+   "explanation": "Creating raw pointers is safe in every edition; using them needs unsafe."}
+]

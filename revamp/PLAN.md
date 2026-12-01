@@ -66,6 +66,11 @@ comes from a real run (decision 1 in §7).
   `Vec<!>` compiles on 1.100; edition 2024 denies references to `static mut` and requires
   `#[unsafe(no_mangle)]`. Next: steps 6–8 (home copy with quiz preview, README, authoring prompt, full
   check, then publish on your OK).
+- **Steps 6–7 done (2026-12-01):** home copy (headline, featured code from the ownership lesson, quiz
+  preview), README with a not-affiliated note, `prompts/rust-authoring-prompt.md` with the
+  volatile-facts table. Browser check: home, lessons page with the three tracks, "Next" across chapter
+  and track boundaries (none after the last lesson), a quick quiz, dark mode at 375 px. Only step 8
+  (publish) is left, on your OK.
 - **Shell note:** a sequence diagram's minimum width is 9 rem per actor + 3 rem, so a 3-actor
   diagram (480 px) scrolls inside its own box on a phone (302 px column). Same in the Docker course;
   a shell change, if wanted, goes on its own branch.

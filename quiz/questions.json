@@ -5053,5 +5053,258 @@
     ],
     "answer": "a",
     "explanation": "Raw strings are handy for JSON and other text full of quotes or backslashes."
+  },
+  {
+    "id": "fp-01",
+    "topic": "final-project",
+    "lesson": "single-threaded-server",
+    "type": "ordering",
+    "prompt": "Put the parts of an HTTP response in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "Status line: HTTP/1.1 200 OK"
+      },
+      {
+        "id": "b",
+        "text": "Headers, such as Content-Length"
+      },
+      {
+        "id": "c",
+        "text": "An empty line (\\r\\n\\r\\n ends the headers)"
+      },
+      {
+        "id": "d",
+        "text": "The body"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "HTTP lines end with \\r\\n; the blank line separates the headers from the body."
+  },
+  {
+    "id": "fp-02",
+    "topic": "final-project",
+    "lesson": "single-threaded-server",
+    "type": "single-choice",
+    "prompt": "The body is \"<h1>Corner Café</h1>...\". What must Content-Length be?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The number of characters"
+      },
+      {
+        "id": "b",
+        "text": "The number of bytes, body.len(): é counts as two"
+      },
+      {
+        "id": "c",
+        "text": "The number of lines"
+      },
+      {
+        "id": "d",
+        "text": "Any number; browsers ignore it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "String::len counts UTF-8 bytes, which is what HTTP needs."
+  },
+  {
+    "id": "fp-03",
+    "topic": "final-project",
+    "lesson": "single-threaded-server",
+    "type": "single-choice",
+    "prompt": "With the single-threaded server, a fast request arrives during a 3-second /slow request. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's answered at once"
+      },
+      {
+        "id": "b",
+        "text": "It waits until the slow request is finished"
+      },
+      {
+        "id": "c",
+        "text": "It's refused"
+      },
+      {
+        "id": "d",
+        "text": "Both are answered in parallel"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The loop handles one connection at a time; in a test run the fast request took 2.65 s."
+  },
+  {
+    "id": "fp-04",
+    "topic": "final-project",
+    "lesson": "thread-pool",
+    "type": "single-choice",
+    "prompt": "Why a fixed pool of 4 workers instead of thread::spawn for every request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Threads can't handle network connections"
+      },
+      {
+        "id": "b",
+        "text": "A flood of requests can't start unlimited threads; extra jobs wait in the channel"
+      },
+      {
+        "id": "c",
+        "text": "Pools are required by TcpListener"
+      },
+      {
+        "id": "d",
+        "text": "Four threads are always faster"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The pool caps resource use and reuses threads instead of starting one per request."
+  },
+  {
+    "id": "fp-05",
+    "topic": "final-project",
+    "lesson": "thread-pool",
+    "type": "single-choice",
+    "prompt": "Why does a worker take its job with let job = receiver.lock().unwrap().recv().unwrap(); rather than while let ... = receiver.lock()...?",
+    "options": [
+      {
+        "id": "a",
+        "text": "let is faster to type"
+      },
+      {
+        "id": "b",
+        "text": "The lock guard is dropped at the end of the let, so the mutex is free while the job runs"
+      },
+      {
+        "id": "c",
+        "text": "while let can't be used with channels"
+      },
+      {
+        "id": "d",
+        "text": "There's no difference"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With while let the guard lives for the whole body; a test showed the fast request waiting 2.64 s again."
+  },
+  {
+    "id": "fp-06",
+    "topic": "final-project",
+    "lesson": "thread-pool",
+    "type": "single-choice",
+    "prompt": "What is a Job in the thread pool?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Box<dyn FnOnce() + Send + 'static>: a boxed closure that can run once on another thread"
+      },
+      {
+        "id": "b",
+        "text": "A TcpStream"
+      },
+      {
+        "id": "c",
+        "text": "A thread"
+      },
+      {
+        "id": "d",
+        "text": "A String with the request"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Each closure has its own type, so jobs are boxed trait objects sent through the channel."
+  },
+  {
+    "id": "fp-07",
+    "topic": "final-project",
+    "lesson": "cafe-order-server",
+    "type": "ordering",
+    "prompt": "Put the graceful shutdown in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "main's loop ends and pool goes out of scope"
+      },
+      {
+        "id": "b",
+        "text": "ThreadPool's drop takes and drops the sender, closing the channel"
+      },
+      {
+        "id": "c",
+        "text": "Each worker's recv() returns Err and its loop breaks"
+      },
+      {
+        "id": "d",
+        "text": "drop joins every worker thread"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Drop, channels and join together let every worker finish its current job before the program ends."
+  },
+  {
+    "id": "fp-08",
+    "topic": "final-project",
+    "lesson": "cafe-order-server",
+    "type": "single-choice",
+    "prompt": "Why does route check the stock and lower it under the same lock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So two requests can't both sell the last mocha (a race condition)"
+      },
+      {
+        "id": "b",
+        "text": "Mutexes can only be locked once"
+      },
+      {
+        "id": "c",
+        "text": "For speed only"
+      },
+      {
+        "id": "d",
+        "text": "The compiler requires it"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Safe Rust prevents data races, but the check-then-act logic must still happen under one lock."
+  },
+  {
+    "id": "fp-09",
+    "topic": "final-project",
+    "lesson": "cafe-order-server",
+    "type": "single-choice",
+    "prompt": "Why is route a plain function in lib.rs rather than code inside handle_connection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So it can be unit-tested without a network"
+      },
+      {
+        "id": "b",
+        "text": "Functions in main.rs can't use Mutex"
+      },
+      {
+        "id": "c",
+        "text": "Libraries run faster"
+      },
+      {
+        "id": "d",
+        "text": "TcpStream can't be matched"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The tests call route with a request line and a stock map, and check the status and stock."
   }
 ]

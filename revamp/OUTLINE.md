@@ -221,8 +221,8 @@ _A multithreaded order server for the café, built with the standard library onl
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 20.1 | **A single-threaded web server** | `single-threaded-server` | How-to | TcpListener; reading the request line; sending the menu page; why one slow request blocks everyone. | Book 21.1 | ⬜ |
-| 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
-| 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
+| 20.1 | **A single-threaded web server** | `single-threaded-server` | How-to | TcpListener; reading the request line; sending the menu page; why one slow request blocks everyone. | Book 21.1 | ✅ |
+| 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ✅ |
+| 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ✅ |
 
-**20 chapters, 70 lessons**, 67 written.
+**20 chapters, 70 lessons**, 70 written.

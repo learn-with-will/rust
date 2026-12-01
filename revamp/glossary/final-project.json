@@ -1,0 +1,6 @@
+[
+  {"term": "HTTP", "aliases": ["request line", "status line"], "definition": "The text protocol of the web: a request starts with a line like GET / HTTP/1.1; a response with a status line, headers, a blank line and the body.", "definedIn": "single-threaded-server"},
+  {"term": "TcpListener", "aliases": ["TcpStream"], "definition": "The standard type that listens on a network port; each accepted connection is a TcpStream.", "definedIn": "single-threaded-server"},
+  {"term": "thread pool", "aliases": ["ThreadPool", "worker"], "definition": "A fixed set of threads that wait for jobs, run one, then wait for the next.", "definedIn": "thread-pool"},
+  {"term": "graceful shutdown", "aliases": [], "definition": "Stopping a server so that every worker finishes its current job: close the channel, then join the threads.", "definedIn": "cafe-order-server"}
+]

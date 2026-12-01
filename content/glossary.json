@@ -55,6 +55,33 @@
     "definedIn": "methods"
   },
   {
+    "term": "async",
+    "aliases": [
+      "async fn",
+      ".await",
+      "async/await"
+    ],
+    "definition": "Code that can pause while it waits so other work runs meanwhile. async fn returns a future; .await waits for it.",
+    "definedIn": "futures-and-async-await"
+  },
+  {
+    "term": "async block",
+    "aliases": [
+      "async move"
+    ],
+    "definition": "An anonymous future written async { ... }; async move takes ownership of what it uses.",
+    "definedIn": "async-with-tokio"
+  },
+  {
+    "term": "async runtime",
+    "aliases": [
+      "runtime",
+      "Tokio"
+    ],
+    "definition": "The library that drives futures, such as Tokio. Rust's standard library doesn't include one.",
+    "definedIn": "futures-and-async-await"
+  },
+  {
     "term": "atomic type",
     "aliases": [
       "AtomicU32",
@@ -225,6 +252,14 @@
     ],
     "definition": "A message about code that compiles but is probably a mistake, such as a field that is never read.",
     "definedIn": "structs"
+  },
+  {
+    "term": "concurrency",
+    "aliases": [
+      "parallelism"
+    ],
+    "definition": "Concurrency: handling several things that overlap in time. Parallelism: doing several things at the same instant.",
+    "definedIn": "futures-and-async-await"
   },
   {
     "term": "constant",
@@ -495,6 +530,15 @@
     ],
     "definition": "Conversion traits: implement From<A> for B, and A gets .into() for free.",
     "definedIn": "standard-traits"
+  },
+  {
+    "term": "future",
+    "aliases": [
+      "futures",
+      "Future"
+    ],
+    "definition": "A value representing work that finishes later. Lazy: a runtime polls it only once it is awaited or spawned.",
+    "definedIn": "futures-and-async-await"
   },
   {
     "term": "garbage collector",
@@ -832,10 +876,28 @@
     "definedIn": "match"
   },
   {
+    "term": "Pin",
+    "aliases": [
+      "Box::pin"
+    ],
+    "definition": "A pointer that guarantees the value won't move in memory, needed for futures once polling starts.",
+    "definedIn": "future-trait"
+  },
+  {
     "term": "pointer",
     "aliases": [],
     "definition": "A value that holds the address of other data in memory.",
     "definedIn": "stack-and-heap"
+  },
+  {
+    "term": "poll",
+    "aliases": [
+      "Poll",
+      "Pending",
+      "Ready"
+    ],
+    "definition": "The Future trait's method: it returns Poll::Ready(value) when done or Poll::Pending to be woken later.",
+    "definedIn": "future-trait"
   },
   {
     "term": "profile",
@@ -1015,6 +1077,12 @@
     "definedIn": "box-and-deref"
   },
   {
+    "term": "spawn_blocking",
+    "aliases": [],
+    "definition": "Tokio's function for running blocking or heavy work on a separate pool of threads.",
+    "definedIn": "async-with-tokio"
+  },
+  {
     "term": "stack",
     "aliases": [],
     "definition": "An area of memory where values are added and removed last-in, first-out. Fast, but values need a size known when compiling.",
@@ -1034,6 +1102,14 @@
     "aliases": [],
     "definition": "An instruction that produces no value, such as let total = 5; or any expression followed by a semicolon.",
     "definedIn": "functions"
+  },
+  {
+    "term": "stream",
+    "aliases": [
+      "streams"
+    ],
+    "definition": "A sequence of values that arrive asynchronously, like an async iterator.",
+    "definedIn": "future-trait"
   },
   {
     "term": "String",
@@ -1062,6 +1138,14 @@
     ],
     "definition": "Filling the remaining fields of a new instance from another with ..other. It moves the fields it takes.",
     "definedIn": "structs"
+  },
+  {
+    "term": "task",
+    "aliases": [
+      "tokio::spawn"
+    ],
+    "definition": "A future handed to the runtime with tokio::spawn, run on its own like a lightweight thread.",
+    "definedIn": "async-with-tokio"
   },
   {
     "term": "temporary value",

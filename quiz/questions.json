@@ -4094,5 +4094,247 @@
     ],
     "answer": "b",
     "explanation": "The Rustonomicon: safe Rust guarantees an absence of data races, but does not prevent general race conditions."
+  },
+  {
+    "id": "as-01",
+    "topic": "async",
+    "lesson": "futures-and-async-await",
+    "type": "single-choice",
+    "prompt": "brew(\"espresso\", 1); is called in an async function without .await. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The espresso is brewed in the background"
+      },
+      {
+        "id": "b",
+        "text": "Nothing runs: the future is created and dropped, and the compiler warns"
+      },
+      {
+        "id": "c",
+        "text": "A compile error"
+      },
+      {
+        "id": "d",
+        "text": "The program waits for it at the end"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Futures are lazy: they do nothing until awaited (or spawned as a task)."
+  },
+  {
+    "id": "as-02",
+    "topic": "async",
+    "lesson": "futures-and-async-await",
+    "type": "single-choice",
+    "prompt": "Why does async fn main() fail with E0752 in a project without Tokio?",
+    "options": [
+      {
+        "id": "a",
+        "text": "main can't return anything"
+      },
+      {
+        "id": "b",
+        "text": "Rust's standard library has no async runtime to run the future"
+      },
+      {
+        "id": "c",
+        "text": "async is not stable"
+      },
+      {
+        "id": "d",
+        "text": "main must be named start"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Add a runtime crate such as Tokio and mark main with #[tokio::main]."
+  },
+  {
+    "id": "as-03",
+    "topic": "async",
+    "lesson": "futures-and-async-await",
+    "type": "single-choice",
+    "prompt": "Two futures wait 0.3 s and 0.2 s. About how long does tokio::join!(a, b) take?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.5 s"
+      },
+      {
+        "id": "b",
+        "text": "0.3 s"
+      },
+      {
+        "id": "c",
+        "text": "0.2 s"
+      },
+      {
+        "id": "d",
+        "text": "0.1 s"
+      }
+    ],
+    "answer": "b",
+    "explanation": "join! waits for both concurrently, so the total is the longest wait, not the sum."
+  },
+  {
+    "id": "as-04",
+    "topic": "async",
+    "lesson": "async-with-tokio",
+    "type": "single-choice",
+    "prompt": "Why should a Tokio task never call std::thread::sleep?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It doesn't compile in async code"
+      },
+      {
+        "id": "b",
+        "text": "It blocks the whole thread, so every task waiting to run on it waits too"
+      },
+      {
+        "id": "c",
+        "text": "It sleeps for the wrong time"
+      },
+      {
+        "id": "d",
+        "text": "It cancels the task"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Use tokio::time::sleep, or move blocking work to spawn_blocking."
+  },
+  {
+    "id": "as-05",
+    "topic": "async",
+    "lesson": "async-with-tokio",
+    "type": "single-choice",
+    "prompt": "timeout(Duration::from_millis(200), supplier_reply()).await and the supplier takes 500 ms. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It waits the full 500 ms"
+      },
+      {
+        "id": "b",
+        "text": "It returns Err after 200 ms and the inner future is dropped (cancelled)"
+      },
+      {
+        "id": "c",
+        "text": "It panics"
+      },
+      {
+        "id": "d",
+        "text": "It returns Ok with an empty value"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In async Rust, dropping a future is how work is cancelled."
+  },
+  {
+    "id": "as-06",
+    "topic": "async",
+    "lesson": "async-with-tokio",
+    "type": "single-choice",
+    "prompt": "tokio::spawn(async { println!(\"{order}\") }) fails with E0373. What's the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "async move { ... }, so the task owns order"
+      },
+      {
+        "id": "b",
+        "text": "Add .await after spawn"
+      },
+      {
+        "id": "c",
+        "text": "Make order mut"
+      },
+      {
+        "id": "d",
+        "text": "Use join! instead"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A spawned task may outlive the code that started it, exactly like a thread."
+  },
+  {
+    "id": "as-07",
+    "topic": "async",
+    "lesson": "future-trait",
+    "type": "match-pair",
+    "prompt": "Match each part of the Future trait to its role.",
+    "pairs": [
+      {
+        "left": "poll",
+        "right": "Tries to make progress"
+      },
+      {
+        "left": "Poll::Ready(value)",
+        "right": "The future has finished"
+      },
+      {
+        "left": "Poll::Pending",
+        "right": "Not yet; it will be woken to be polled again"
+      },
+      {
+        "left": "Output",
+        "right": "The type of the final value"
+      }
+    ],
+    "explanation": ".await polls a future and pauses the async function while it's pending."
+  },
+  {
+    "id": "as-08",
+    "topic": "async",
+    "lesson": "future-trait",
+    "type": "single-choice",
+    "prompt": "What does Pin guarantee about a future?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs on one thread"
+      },
+      {
+        "id": "b",
+        "text": "It won't move in memory once polling has started"
+      },
+      {
+        "id": "c",
+        "text": "It finishes quickly"
+      },
+      {
+        "id": "d",
+        "text": "It can't be cancelled"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Futures from async fn can hold references into themselves, so they must stay put."
+  },
+  {
+    "id": "as-09",
+    "topic": "async",
+    "lesson": "future-trait",
+    "type": "single-choice",
+    "prompt": "Since which Rust version can traits contain async fn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.0"
+      },
+      {
+        "id": "b",
+        "text": "1.75"
+      },
+      {
+        "id": "c",
+        "text": "1.100"
+      },
+      {
+        "id": "d",
+        "text": "Not yet"
+      }
+    ],
+    "answer": "b",
+    "explanation": "async fn and return-position impl Trait in traits were stabilized in Rust 1.75."
   }
 ]

@@ -181,9 +181,9 @@ _Waiting for many things at once without a thread for each._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 16.1 | **Futures and async/await** | `futures-and-async-await` | Concept | async fn and .await; futures are lazy; no runtime in std; concurrency vs. parallelism. | Book 17.1, 17.6; Async Book | ⬜ |
-| 16.2 | **Async with Tokio** | `async-with-tokio` | How-to | #[tokio::main], tokio::spawn, join!, sleep and timeout; blocking calls and spawn_blocking. | Book 17.2, 17.3; Tokio docs | ⬜ |
-| 16.3 | **The Future trait** | `future-trait` | Concept | Future and poll; Pin in plain words; streams; async functions in traits. | Book 17.4, 17.5 | ⬜ |
+| 16.1 | **Futures and async/await** | `futures-and-async-await` | Concept | async fn and .await; futures are lazy; no runtime in std; concurrency vs. parallelism. | Book 17.1, 17.6; Async Book | ✅ |
+| 16.2 | **Async with Tokio** | `async-with-tokio` | How-to | #[tokio::main], tokio::spawn, join!, sleep and timeout; blocking calls and spawn_blocking. | Book 17.2, 17.3; Tokio docs | ✅ |
+| 16.3 | **The Future trait** | `future-trait` | Concept | Future and poll; Pin in plain words; streams; async functions in traits. | Book 17.4, 17.5 | ✅ |
 
 ### 17. Trait objects and patterns
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 55 written.
+**20 chapters, 70 lessons**, 58 written.

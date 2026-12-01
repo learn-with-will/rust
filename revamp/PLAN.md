@@ -53,6 +53,19 @@ comes from a real run (decision 1 in §7).
   `target\debuguild\<pkg>/<hash>\out\`; edition 2024 prints a merged-doctests line;
   `needless_range_loop` doesn't fire when two arrays share the index; a virtual workspace without
   `resolver` warns; `cargo new` inside a workspace adds the member itself.
+- **Track 3 written (2026-11-30 to 2026-12-01, "Continue Track 3"):** chapters 14–20, 23 lessons;
+  **all 70 lessons, 199 quiz questions**; `validate --strict` passes; all Track 3 pages fit at 375 px
+  (two tables became lists, two groups of file blocks separated). `check.py` matches 230 outputs in 64
+  lessons; it gained `UNORDERED` for thread output whose order varies. The six project lessons come from
+  lab programs (price-calculator, cafe-till, cafe-cli, server1-3; plus cafe-clap for 19.2's excerpt), all
+  rustfmt- and Clippy-clean; servers were exercised with `curl` (timings by curl's own timer).
+  Crates used: tokio 1.54.1 (`full`), serde 1.0.229 + serde_json 1.0.154, clap 4.6.10, rand 0.10.4.
+  Corrections found by running: the RefCell panic text is "RefCell already borrowed"; `menu!()` with an
+  empty `$(...)*` expansion triggers an unused-`mut` warning (lesson now uses a separate empty rule);
+  `while let` on `lock()` really holds the lock during the job (fast request 2.64 s vs 0.003 s);
+  `Vec<!>` compiles on 1.100; edition 2024 denies references to `static mut` and requires
+  `#[unsafe(no_mangle)]`. Next: steps 6–8 (home copy with quiz preview, README, authoring prompt, full
+  check, then publish on your OK).
 - **Shell note:** a sequence diagram's minimum width is 9 rem per actor + 3 rem, so a 3-actor
   diagram (480 px) scrolls inside its own box on a phone (302 px column). Same in the Docker course;
   a shell change, if wanted, goes on its own branch.

@@ -158,11 +158,8 @@ returns a handle you can await. That's how threads and async work together.
 
 ## Tasks and threads
 
-| | Thread | Tokio task |
-|---|---|---|
-| started with | `thread::spawn` | `tokio::spawn` |
-| run by | the operating system | the runtime |
-| suits | computing | waiting |
+- A **thread** is started with `thread::spawn`, run by the operating system, and suits computing.
+- A **Tokio task** is started with `tokio::spawn`, run by the runtime, and suits waiting.
 
 Tasks are cheap enough to start one per web order, by the thousand. Each thread needs its own memory
 and the operating system's attention. The Book's advice from lesson 16.1 still holds: async for waiting,

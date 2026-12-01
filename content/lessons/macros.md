@@ -116,11 +116,10 @@ definition, which helps, but complex macros quickly become hard to follow. The s
 receive the code as a stream of tokens and return new tokens. They come in three kinds, and you've used
 each:
 
-| Kind | Looks like | Example |
-|---|---|---|
-| derive | `#[derive(Name)]` on a struct or enum | `#[derive(Debug)]`, Serde's `Serialize` (lesson 19.1) |
-| attribute | `#[name]` on an item | `#[tokio::main]` (lesson 16.1) |
-| function-like | `name!(...)` | macros in crates that parse their own syntax |
+- **Derive macros** are written `#[derive(Name)]` on a struct or enum: `#[derive(Debug)]`, or Serde's
+  `Serialize` (lesson 19.1).
+- **Attribute macros** are written `#[name]` on an item: `#[tokio::main]` (lesson 16.1).
+- **Function-like macros** are called like `name!(...)`, as in crates that parse their own syntax.
 
 Writing one needs a separate crate of the special `proc-macro` type and usually the `syn` and `quote`
 crates; the Rust Book's chapter 20.5 walks through a derive macro. For most programs, using them is

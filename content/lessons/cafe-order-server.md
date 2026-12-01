@@ -63,6 +63,8 @@ pub struct ThreadPool {
 }
 ```
 
+`new` stores the sender wrapped in `Some`:
+
 ```rust
 // src/lib.rs (part 2 of 7)
 impl ThreadPool {
@@ -264,6 +266,8 @@ fn main() {
         (String::from("mocha"), 1),
     ])));
 ```
+
+The `limit` is read from the first argument (lesson 13.1). Then the listener and the pool:
 
 ```rust
 // src/main.rs (part 2 of 3)

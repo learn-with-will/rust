@@ -191,9 +191,9 @@ _Values of different types behind one trait, and every kind of pattern._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 17.1 | **Trait objects** | `trait-objects` | Concept | Is Rust object-oriented?; Vec<Box<dyn Priced>>; static vs. dynamic dispatch; dyn compatibility; generics or trait objects. | Book 18.1, 18.2; Reference: traits | ⬜ |
-| 17.2 | **Patterns** | `patterns` | Concept | Every place patterns appear; refutable and irrefutable; destructuring; ranges, |, guards, @, .. | Book 19 | ⬜ |
-| 17.3 | **The state pattern** | `state-pattern` | Concept | An order's life as trait-object states and as types the compiler checks; trade-offs. | Book 18.3 | ⬜ |
+| 17.1 | **Trait objects** | `trait-objects` | Concept | Is Rust object-oriented?; Vec<Box<dyn Priced>>; static vs. dynamic dispatch; dyn compatibility; generics or trait objects. | Book 18.1, 18.2; Reference: traits | ✅ |
+| 17.2 | **Patterns** | `patterns` | Concept | Every place patterns appear; refutable and irrefutable; destructuring; ranges, |, guards, @, .. | Book 19 | ✅ |
+| 17.3 | **The state pattern** | `state-pattern` | Concept | An order's life as trait-object states and as types the compiler checks; trade-offs. | Book 18.3 | ✅ |
 
 ### 18. Advanced features
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 58 written.
+**20 chapters, 70 lessons**, 61 written.

@@ -1,0 +1,88 @@
+[
+  {"id": "tp-01", "topic": "trait-objects-and-patterns", "lesson": "trait-objects", "type": "single-choice",
+   "prompt": "An order must hold MenuItem and Combo values together, and new Priced types may come later. Which type fits?",
+   "options": [
+     {"id": "a", "text": "Vec<T> with T: Priced"},
+     {"id": "b", "text": "Vec<Box<dyn Priced>>"},
+     {"id": "c", "text": "Vec<dyn Priced>"},
+     {"id": "d", "text": "Vec<impl Priced>"}
+   ],
+   "answer": "b",
+   "explanation": "A generic Vec<T> holds one type. dyn Priced has no fixed size, so it goes behind a pointer such as Box."},
+  {"id": "tp-02", "topic": "trait-objects-and-patterns", "lesson": "trait-objects", "type": "match-pair",
+   "prompt": "Match each kind of dispatch to how it works.",
+   "pairs": [
+     {"left": "Static dispatch", "right": "Generics: a copy per type, method chosen when compiling"},
+     {"left": "Dynamic dispatch", "right": "dyn Trait: method looked up in a vtable while running"}
+   ],
+   "explanation": "Dynamic dispatch costs a little at run time in exchange for mixing types."},
+  {"id": "tp-03", "topic": "trait-objects-and-patterns", "lesson": "trait-objects", "type": "single-choice",
+   "prompt": "trait Duplicate { fn duplicate(&self) -> Self; } can't be used as Box<dyn Duplicate>. Why?",
+   "options": [
+     {"id": "a", "text": "Traits can't have methods returning values"},
+     {"id": "b", "text": "Returning Self needs the concrete type, which a trait object hides: the trait isn't dyn compatible"},
+     {"id": "c", "text": "Box can't hold traits"},
+     {"id": "d", "text": "duplicate must be pub"}
+   ],
+   "answer": "b",
+   "explanation": "Error E0038. The Reference calls this dyn compatibility (formerly object safety)."},
+  {"id": "tp-04", "topic": "trait-objects-and-patterns", "lesson": "trait-objects", "type": "single-choice",
+   "prompt": "Which object-oriented feature does Rust NOT have?",
+   "options": [
+     {"id": "a", "text": "Data with methods"},
+     {"id": "b", "text": "Encapsulation with private fields"},
+     {"id": "c", "text": "Inheritance of a struct's fields by another struct"},
+     {"id": "d", "text": "Polymorphism"}
+   ],
+   "answer": "c",
+   "explanation": "Shared behaviour comes from traits with default methods; polymorphism from generics and trait objects."},
+  {"id": "tp-05", "topic": "trait-objects-and-patterns", "lesson": "patterns", "type": "single-choice",
+   "prompt": "Why does let Some(name) = special; fail when special is an Option?",
+   "options": [
+     {"id": "a", "text": "let can't destructure"},
+     {"id": "b", "text": "The pattern is refutable (None doesn't fit), and let needs an irrefutable pattern"},
+     {"id": "c", "text": "name is already used"},
+     {"id": "d", "text": "Options can't be matched"}
+   ],
+   "answer": "b",
+   "explanation": "Error E0005. Use let ... else, if let or match for refutable patterns."},
+  {"id": "tp-06", "topic": "trait-objects-and-patterns", "lesson": "patterns", "type": "match-pair",
+   "prompt": "Match each pattern to what it matches.",
+   "pairs": [
+     {"left": "n @ 1..=3", "right": "A value from 1 to 3, bound to n"},
+     {"left": "Some(n) if n > 10", "right": "Some with a value over 10"},
+     {"left": "Drink { name, .. }", "right": "Any Drink, ignoring other fields"},
+     {"left": "\"croissant\" | \"scone\"", "right": "Either of two values"}
+   ],
+   "explanation": "Patterns combine ranges, guards, bindings, alternatives and destructuring."},
+  {"id": "tp-07", "topic": "trait-objects-and-patterns", "lesson": "patterns", "type": "single-choice",
+   "prompt": "What does while let Some(next) = queue.pop() do?",
+   "options": [
+     {"id": "a", "text": "Pops one item"},
+     {"id": "b", "text": "Repeats while pop() returns Some, so it empties the vector from the end"},
+     {"id": "c", "text": "Loops forever"},
+     {"id": "d", "text": "Doesn't compile"}
+   ],
+   "answer": "b",
+   "explanation": "while let repeats as long as the pattern fits; pop returns None once the vector is empty."},
+  {"id": "tp-08", "topic": "trait-objects-and-patterns", "lesson": "state-pattern", "type": "single-choice",
+   "prompt": "In the type-state version, why can't code serve an unpaid order?",
+   "options": [
+     {"id": "a", "text": "serve checks a status field and panics"},
+     {"id": "b", "text": "PlacedOrder has no serve method; only PaidOrder does, so the call doesn't compile"},
+     {"id": "c", "text": "serve returns an error"},
+     {"id": "d", "text": "It can"}
+   ],
+   "answer": "b",
+   "explanation": "Each state is its own type with only the allowed methods; pay(self) consumes PlacedOrder and returns PaidOrder."},
+  {"id": "tp-09", "topic": "trait-objects-and-patterns", "lesson": "state-pattern", "type": "single-choice",
+   "prompt": "Why do the trait-object state methods take self: Box<Self>?",
+   "options": [
+     {"id": "a", "text": "To take ownership of the boxed state, so it can be replaced by the next state"},
+     {"id": "b", "text": "To make them faster"},
+     {"id": "c", "text": "Because traits can't take &self"},
+     {"id": "d", "text": "To allow calling them twice"}
+   ],
+   "answer": "a",
+   "explanation": "The old state is consumed and a new Box<dyn State> is returned."}
+]

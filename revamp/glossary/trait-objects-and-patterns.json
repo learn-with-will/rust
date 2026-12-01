@@ -1,0 +1,9 @@
+[
+  {"term": "trait object", "aliases": ["dyn Trait", "Box<dyn Trait>"], "definition": "A value of type dyn Trait behind a pointer: some type implementing the trait, decided at run time.", "definedIn": "trait-objects"},
+  {"term": "dynamic dispatch", "aliases": ["static dispatch", "vtable"], "definition": "Choosing the method to call at run time through a table of methods (vtable), as trait objects do. Generics use static dispatch.", "definedIn": "trait-objects"},
+  {"term": "dyn compatible", "aliases": ["dyn compatibility", "object safe"], "definition": "A trait that can be used as a trait object; for example, its methods may not return Self.", "definedIn": "trait-objects"},
+  {"term": "refutable pattern", "aliases": ["irrefutable", "refutability"], "definition": "A pattern that might not match, like Some(x). Irrefutable patterns always match and are required by let, parameters and for.", "definedIn": "patterns"},
+  {"term": "match guard", "aliases": ["guard"], "definition": "An extra if condition on a match arm: Some(n) if n > 10.", "definedIn": "patterns"},
+  {"term": "@ binding", "aliases": [], "definition": "name @ pattern: binds a value to a name while also testing it against a pattern, as in n @ 1..=3.", "definedIn": "patterns"},
+  {"term": "state pattern", "aliases": ["type state"], "definition": "A design where each state of a value has its own behaviour; in Rust, either trait-object states or one type per state.", "definedIn": "state-pattern"}
+]

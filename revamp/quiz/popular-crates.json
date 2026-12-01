@@ -1,0 +1,81 @@
+[
+  {"id": "pc-01", "topic": "popular-crates", "lesson": "serde", "type": "single-choice",
+   "prompt": "Why does the café need both serde and serde_json?",
+   "options": [
+     {"id": "a", "text": "serde describes how values are taken apart; serde_json reads and writes the JSON format"},
+     {"id": "b", "text": "serde_json is an older version of serde"},
+     {"id": "c", "text": "serde only works for numbers"},
+     {"id": "d", "text": "They are the same crate"}
+   ],
+   "answer": "a",
+   "explanation": "Serde is format-independent; each format, like JSON, has its own crate."},
+  {"id": "pc-02", "topic": "popular-crates", "lesson": "serde", "type": "single-choice",
+   "prompt": "#[derive(Serialize)] isn't found, although serde is in Cargo.toml. What's missing?",
+   "options": [
+     {"id": "a", "text": "The derive feature: serde = { version = ..., features = [\"derive\"] }"},
+     {"id": "b", "text": "A use std::serde line"},
+     {"id": "c", "text": "serde_json"},
+     {"id": "d", "text": "The nightly compiler"}
+   ],
+   "answer": "a",
+   "explanation": "cargo add serde --features derive switches the derive macros on."},
+  {"id": "pc-03", "topic": "popular-crates", "lesson": "serde", "type": "single-choice",
+   "prompt": "serde_json::from_str::<MenuItem>(r#\"{\"name\": \"mocha\"}\"#) when price is required. What happens?",
+   "options": [
+     {"id": "a", "text": "price becomes 0"},
+     {"id": "b", "text": "It returns Err: missing field `price` at line 1 column 17"},
+     {"id": "c", "text": "It panics"},
+     {"id": "d", "text": "It doesn't compile"}
+   ],
+   "answer": "b",
+   "explanation": "Parsing returns a Result; declare the field as Option<u32> to make it optional."},
+  {"id": "pc-04", "topic": "popular-crates", "lesson": "serde", "type": "single-choice",
+   "prompt": "What does #[serde(rename = \"price\")] on the field price_cents do?",
+   "options": [
+     {"id": "a", "text": "Uses the name price in JSON while the Rust field stays price_cents"},
+     {"id": "b", "text": "Renames the Rust field"},
+     {"id": "c", "text": "Converts cents to euros"},
+     {"id": "d", "text": "Skips the field"}
+   ],
+   "answer": "a",
+   "explanation": "Attributes like rename decouple the data format from your Rust names."},
+  {"id": "pc-05", "topic": "popular-crates", "lesson": "clap", "type": "match-pair",
+   "prompt": "Match each part of a Clap definition to what it creates.",
+   "pairs": [
+     {"left": "#[derive(Subcommand)] enum variant", "right": "A subcommand such as cafe bill"},
+     {"left": "A plain field: file: PathBuf", "right": "A positional argument"},
+     {"left": "#[arg(long)] cents: bool", "right": "An option written --cents"},
+     {"left": "/// comment above a field", "right": "Its text in --help"}
+   ],
+   "explanation": "Clap's derive API turns types and doc comments into a full command-line interface."},
+  {"id": "pc-06", "topic": "popular-crates", "lesson": "clap", "type": "single-choice",
+   "prompt": "A user runs cafe bill menu.csv without any order lines (items is required). What does Clap do?",
+   "options": [
+     {"id": "a", "text": "Calls main with an empty list"},
+     {"id": "b", "text": "Prints which argument is missing and the usage, and exits with code 2"},
+     {"id": "c", "text": "Panics"},
+     {"id": "d", "text": "Asks the user interactively"}
+   ],
+   "answer": "b",
+   "explanation": "Cli::parse() handles wrong calls itself; exit code 2 is the usual code for a usage error."},
+  {"id": "pc-07", "topic": "popular-crates", "lesson": "clap", "type": "single-choice",
+   "prompt": "Why did switching the café tool to Clap need no change in src/lib.rs?",
+   "options": [
+     {"id": "a", "text": "Clap edits lib.rs automatically"},
+     {"id": "b", "text": "The logic lives in the library; only the thin main.rs handled arguments"},
+     {"id": "c", "text": "lib.rs is ignored by Clap"},
+     {"id": "d", "text": "It did need changes"}
+   ],
+   "answer": "b",
+   "explanation": "Keeping main.rs thin (lesson 11.2) makes the outside layer easy to replace, and the library's tests still pass."},
+  {"id": "pc-08", "topic": "popular-crates", "lesson": "serde", "type": "single-choice",
+   "prompt": "What is r#\"{\"name\": \"mocha\"}\"# in Rust?",
+   "options": [
+     {"id": "a", "text": "A raw string literal: quotes inside need no escaping"},
+     {"id": "b", "text": "A macro"},
+     {"id": "c", "text": "A comment"},
+     {"id": "d", "text": "A JSON type"}
+   ],
+   "answer": "a",
+   "explanation": "Raw strings are handy for JSON and other text full of quotes or backslashes."}
+]

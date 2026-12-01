@@ -212,8 +212,8 @@ _Two crates almost every Rust program uses: Serde and Clap._
 
 | # | Lesson | Slug | Kind | Content | Source | Status |
 |---|---|---|---|---|---|---|
-| 19.1 | **Serde** | `serde` | How-to | derive(Serialize, Deserialize); the menu as JSON with serde_json; renamed fields; errors from bad JSON. | serde.rs; docs.rs serde_json | ⬜ |
-| 19.2 | **Clap** | `clap` | How-to | The command-line tool rebuilt with clap's derive API: subcommands, options, generated --help. | docs.rs clap | ⬜ |
+| 19.1 | **Serde** | `serde` | How-to | derive(Serialize, Deserialize); the menu as JSON with serde_json; renamed fields; errors from bad JSON. | serde.rs; docs.rs serde_json | ✅ |
+| 19.2 | **Clap** | `clap` | How-to | The command-line tool rebuilt with clap's derive API: subcommands, options, generated --help. | docs.rs clap | ✅ |
 
 ### 20. Final project
 
@@ -225,4 +225,4 @@ _A multithreaded order server for the café, built with the standard library onl
 | 20.2 | **A thread pool** | `thread-pool` | How-to | Worker threads fed through a channel; Arc<Mutex<Receiver>>; why not a thread per request. | Book 21.2 | ⬜ |
 | 20.3 | **Project: the café order server** | `cafe-order-server` | Project | Menu page and an order route, shared stock, graceful shutdown with Drop, tests, curl and a browser. | Book 21.3 | ⬜ |
 
-**20 chapters, 70 lessons**, 65 written.
+**20 chapters, 70 lessons**, 67 written.

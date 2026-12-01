@@ -220,6 +220,16 @@
     "definedIn": "strings"
   },
   {
+    "term": "Clap",
+    "aliases": [
+      "clap",
+      "Parser",
+      "Subcommand"
+    ],
+    "definition": "A crate that parses command-line arguments from types described with derive(Parser) and derive(Subcommand).",
+    "definedIn": "clap"
+  },
+  {
     "term": "Clippy",
     "aliases": [
       "cargo clippy"
@@ -1000,6 +1010,15 @@
     "definedIn": "future-trait"
   },
   {
+    "term": "positional argument",
+    "aliases": [
+      "option",
+      "flag"
+    ],
+    "definition": "A command-line argument identified by its position; options such as --cents are identified by name.",
+    "definedIn": "clap"
+  },
+  {
     "term": "procedural macro",
     "aliases": [
       "proc macro"
@@ -1039,6 +1058,14 @@
     ],
     "definition": "A pointer without Rust's guarantees; safe to create, unsafe to dereference.",
     "definedIn": "unsafe-rust"
+  },
+  {
+    "term": "raw string",
+    "aliases": [
+      "r#\"...\"#"
+    ],
+    "definition": "A string literal written r#\"...\"# in which quotes and backslashes need no escaping.",
+    "definedIn": "serde"
   },
   {
     "term": "Rc<T>",
@@ -1179,6 +1206,32 @@
     ],
     "definition": "Marker traits: Send means a value may move to another thread; Sync means references to it may be shared between threads.",
     "definedIn": "send-and-sync"
+  },
+  {
+    "term": "Serde",
+    "aliases": [
+      "serde",
+      "Serialize",
+      "Deserialize"
+    ],
+    "definition": "The standard Rust crate for converting values to and from data formats, with derive macros Serialize and Deserialize.",
+    "definedIn": "serde"
+  },
+  {
+    "term": "serde_json",
+    "aliases": [
+      "JSON"
+    ],
+    "definition": "The crate that reads and writes JSON for Serde: to_string, to_string_pretty and from_str.",
+    "definedIn": "serde"
+  },
+  {
+    "term": "serialization",
+    "aliases": [
+      "deserialization"
+    ],
+    "definition": "Turning a value into a storable or sendable format such as JSON; deserialization is the way back.",
+    "definedIn": "serde"
   },
   {
     "term": "shadowing",

@@ -1,0 +1,8 @@
+[
+  {"term": "Serde", "aliases": ["serde", "Serialize", "Deserialize"], "definition": "The standard Rust crate for converting values to and from data formats, with derive macros Serialize and Deserialize.", "definedIn": "serde"},
+  {"term": "serialization", "aliases": ["deserialization"], "definition": "Turning a value into a storable or sendable format such as JSON; deserialization is the way back.", "definedIn": "serde"},
+  {"term": "serde_json", "aliases": ["JSON"], "definition": "The crate that reads and writes JSON for Serde: to_string, to_string_pretty and from_str.", "definedIn": "serde"},
+  {"term": "raw string", "aliases": ["r#\"...\"#"], "definition": "A string literal written r#\"...\"# in which quotes and backslashes need no escaping.", "definedIn": "serde"},
+  {"term": "Clap", "aliases": ["clap", "Parser", "Subcommand"], "definition": "A crate that parses command-line arguments from types described with derive(Parser) and derive(Subcommand).", "definedIn": "clap"},
+  {"term": "positional argument", "aliases": ["option", "flag"], "definition": "A command-line argument identified by its position; options such as --cents are identified by name.", "definedIn": "clap"}
+]

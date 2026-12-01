@@ -39,13 +39,13 @@ channels, shared stock in `Arc<Mutex<...>>`, Tokio tasks, and the `cafe-server` 
 
 ## Verification contract
 
-- Every `// src/main.rs` (and multi-file) example is compiled and run with `rust-lab/check.py`, which
+- Every `// src/main.rs` (and multi-file) example is compiled and run with `revamp/tools/check.py`, which
   runs the `cargo` command shown before each output block and compares the output line by line.
   It ignores only run-dependent details: thread ids, timings, build hashes, the project folder.
 - Compiler output is copied from real runs on Windows; the lessons say once that macOS and Linux show
   `/` and no `.exe`. Errors may be cut at the end, never in the middle.
 - Project lessons (price calculator, café till, café CLI, the three server stages) come from lab
-  programs that are rustfmt- and Clippy-clean and were run with real input (servers with `curl`).
+  programs (built outside this repo; their code is exactly the lesson's parts put together) that are rustfmt- and Clippy-clean and were run with real input (servers with `curl`).
 - Any compiler warning an example produces is either shown and explained, or the example is changed.
 - No speed numbers beyond the measured server timings, which name how they were measured.
 
